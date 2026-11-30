@@ -22,3 +22,7 @@ res["published_at_kst"] = f"{kst:%Y-%m-%d %H:%M}"
 json.dump(res, open(f"{d}/result.json", "w"), ensure_ascii=False, indent=1)
 res["remaining"] = len(q) - 1
 print(json.dumps(res, ensure_ascii=False))
+try:  # 프로필 링크용 상품 모음 페이지 갱신
+    import build_site; build_site.main()
+except Exception as e:
+    print(json.dumps({"build_site_error": str(e)}))

@@ -49,7 +49,13 @@ def run(p):
         main_params.update(media_type="IMAGE", image_url=p["image_url"])
     else:
         main_params.update(media_type="TEXT")
-    post_id = publish(main_params)
+    topic = p.get("topic") or ("육아" if p.get("style") == "T" else "육아템")
+    try:  # 주제 태그(글당 1개)로 주제 피드 노출
+        post_id = publish({**main_params, "topic_tag": topic})
+    except RuntimeError as e:
+        if "topic" not in str(e).lower():
+            raise
+        post_id = publish(main_params)
     reply_id = None
     if p.get("reply"):
         time.sleep(10)

@@ -10,7 +10,8 @@ product.json:
   "hook": "큰 문구\n두 줄", "hl": "강조", "hook_img": 1,
   "slides": [[2, "설명\n두 줄", "강조"], [5, "사이즈표", "저장", true], ...],   # [이미지번호, 문구, 강조, contain?]
   "cta": "링크는 댓글에", "cta_hl": "댓글", "cta_img": 3,
-  "text": "본문 (반말, 기준 날짜 표기 금지)"
+  "text": "본문 (docs/STYLE.md)", "style": "A~E",
+  "name": "상품 모음 페이지에 쓸 짧은 이름", "desc": "한 줄 설명"
 }
 이미지 번호는 gallery 순서(1부터). 결과 미디어는 videos/<slug>.mp4 또는 images/<slug>/N.jpg.
 """
@@ -50,6 +51,19 @@ def main(path):
                        check=True, capture_output=True)
         n = len(spec["slides"]) + 2
         post["carousel"] = [f"{BASE}images/{slug}/{i}.jpg" for i in range(1, n + 1)]
+    # 상품 모음 페이지용: 카탈로그 + 썸네일
+    cat_path = f"{ROOT}/data/catalog.json"
+    cat = json.load(open(cat_path)) if os.path.exists(cat_path) else {}
+    cat[slug] = {"name": p.get("name", slug), "desc": p.get("desc", ""), "link": p["link"]}
+    json.dump(cat, open(cat_path, "w"), ensure_ascii=False, indent=1)
+    os.makedirs(f"{ROOT}/thumbs", exist_ok=True)
+    if p["format"] == "video":
+        vf = ["-ss", "0.9", "-i", f"{ROOT}/videos/{slug}.mp4", "-frames:v", "1", "-vf", "crop=1080:1080:0:700,scale=400:400"]
+    else:
+        vf = ["-i", f"{ROOT}/images/{slug}/1.jpg", "-vf", "crop=920:920:80:430,scale=400:400"]
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", *vf, f"{ROOT}/thumbs/{slug}.jpg"], check=True)
+    if p.get("style"):
+        post["style"] = p["style"]
     q = f"{ROOT}/queue"; os.makedirs(q, exist_ok=True)
     nums = [int(f.split("-")[0]) for f in os.listdir(q) if f[:2].isdigit()]
     # 번호는 기존 대기열·게시 기록과 겹치지 않게 증가
