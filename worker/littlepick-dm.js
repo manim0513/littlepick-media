@@ -1,0 +1,151 @@
+// 리틀픽 인스타 댓글 → 즉시 카드 DM (Cloudflare Workers 무료 플랜)
+//
+// 인스타 웹훅(comments)이 댓글을 알려주면, 그 게시물의 상품 카드를 댓글 작성자에게 바로 DM(private reply)으로 보냄.
+// 게시물 → 상품 정보는 GitHub Pages 의 ig/dm_map.json 에서 읽음(scripts/build_dm_map.py 가 만듦).
+//
+// Cloudflare 설정(대시보드 → Worker → 설정 → 변수 및 비밀):
+//   IG_TOKEN      (비밀) 인스타 토큰(EAA..., graph.facebook.com 용)
+//   VERIFY_TOKEN  (비밀) Meta 웹훅 '확인 토큰'과 같은 아무 문자열
+//   APP_SECRET    (비밀, 권장) Meta 앱 시크릿: 웹훅 서명 확인용
+//   DM_KV         (KV 바인딩, 권장) 같은 사람·같은 게시물 1회만 보내기 + 최근 기록
+//
+// 주소: GET  /webhook  → Meta 확인(hub.challenge)
+//       POST /webhook  → 댓글 알림 처리
+//       GET  /status?key=<VERIFY_TOKEN> → 최근 처리 기록 20개(KV 있을 때)
+
+const API = "https://graph.facebook.com/v23.0";
+const IG_ID = "17841415991773293"; // @littlepicks.life
+const MAP_URL = "https://manim0513.github.io/littlepick-media/ig/dm_map.json";
+const DISCLOSURE = "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다";
+const TEXT_MSG = (link) =>
+  `댓글 남겨주셔서 감사해요! 말씀하신 제품 링크예요 👇\n${link}\n\n(${DISCLOSURE})`;
+
+export default {
+  async fetch(req, env, ctx) {
+    const url = new URL(req.url);
+    if (url.pathname === "/webhook" && req.method === "GET") {
+      const q = url.searchParams;
+      if (q.get("hub.mode") === "subscribe" && env.VERIFY_TOKEN && q.get("hub.verify_token") === env.VERIFY_TOKEN) {
+        return new Response(q.get("hub.challenge") || "", { status: 200 });
+      }
+      return new Response("forbidden", { status: 403 });
+    }
+    if (url.pathname === "/webhook" && req.method === "POST") {
+      const raw = await req.text();
+      if (env.APP_SECRET && !(await validSig(raw, req.headers.get("x-hub-signature-256"), env.APP_SECRET))) {
+        return new Response("bad signature", { status: 401 });
+      }
+      let body;
+      try { body = JSON.parse(raw); } catch { return new Response("bad json", { status: 400 }); }
+      ctx.waitUntil(handle(body, env).catch((e) => log(env, { error: String(e) })));
+      return new Response("ok", { status: 200 }); // Meta 에는 바로 200
+    }
+    if (url.pathname === "/status") {
+      if (!env.VERIFY_TOKEN || url.searchParams.get("key") !== env.VERIFY_TOKEN) return new Response("forbidden", { status: 403 });
+      const logs = env.DM_KV ? (await env.DM_KV.get("log", "json")) || [] : [];
+      return Response.json({ ok: true, token: !!env.IG_TOKEN, app_secret: !!env.APP_SECRET, kv: !!env.DM_KV, log: logs });
+    }
+    return new Response("littlepick dm ok");
+  },
+};
+
+// 두 가지 모양 모두 처리: entry[].changes[] (Facebook 로그인) / entry[].field+value (인스타 로그인)
+function commentEvents(body) {
+  const out = [];
+  for (const e of body.entry || []) {
+    const changes = e.changes || (e.field ? [{ field: e.field, value: e.value }] : []);
+    for (const ch of changes) {
+      if (ch.field !== "comments" || !ch.value) continue;
+      const v = ch.value;
+      out.push({
+        owner: String(e.id || ""),
+        cid: String(v.id || v.comment_id || ""),
+        from: String(v.from?.id || ""),
+        user: v.from?.username || "",
+        media: String(v.media?.id || ""),
+        text: v.text || "",
+        parent: v.parent_id || null,
+      });
+    }
+  }
+  return out;
+}
+
+async function handle(body, env) {
+  const events = commentEvents(body);
+  if (!events.length) return;
+  const map = await loadMap();
+  for (const ev of events) {
+    const r = { at: new Date().toISOString(), cid: ev.cid, user: ev.user, media: ev.media };
+    if (!ev.cid || !ev.media) { r.skip = "no id"; await log(env, r); continue; }
+    if (ev.from === IG_ID || ev.from === ev.owner || ev.user === "littlepicks.life") { r.skip = "own"; await log(env, r); continue; }
+    const item = map[ev.media];
+    if (!item) { r.skip = "unknown media"; await log(env, r); continue; }
+    if (item.keyword && !norm(ev.text).includes(norm(item.keyword))) { r.skip = "keyword"; await log(env, r); continue; }
+    const key = `u:${ev.media}:${ev.from || ev.user}`;
+    if (env.DM_KV && (await env.DM_KV.get(key))) { r.skip = "already sent"; await log(env, r); continue; }
+    if (env.DM_KV && (await env.DM_KV.get(`c:${ev.cid}`))) { r.skip = "dup event"; await log(env, r); continue; }
+    if (env.DM_KV) await env.DM_KV.put(`c:${ev.cid}`, "1", { expirationTtl: 86400 * 8 });
+    try {
+      let kind = "card";
+      let res = await send(env, ev.cid, card(item));
+      if (res.error) {
+        const msg = res.error.message || "";
+        if (/permission|token|session/i.test(msg)) throw new Error(msg);
+        kind = "text";
+        res = await send(env, ev.cid, { text: TEXT_MSG(item.link) });
+        if (res.error) throw new Error(res.error.message || JSON.stringify(res.error));
+      }
+      if (env.DM_KV) await env.DM_KV.put(key, ev.cid, { expirationTtl: 86400 * 90 });
+      r.sent = kind; r.slug = item.slug;
+    } catch (e) {
+      r.error = String(e.message || e);
+    }
+    await log(env, r);
+  }
+}
+
+function card(item) {
+  const el = {
+    title: (item.name || "추천 제품").slice(0, 80),
+    subtitle: DISCLOSURE.slice(0, 80),
+    buttons: [{ type: "web_url", url: item.link, title: "바로가기" }],
+  };
+  if (item.image) el.image_url = item.image;
+  return { attachment: { type: "template", payload: { template_type: "generic", elements: [el] } } };
+}
+
+async function send(env, cid, message) {
+  const r = await fetch(`${API}/${IG_ID}/messages`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.IG_TOKEN}` },
+    body: JSON.stringify({ recipient: { comment_id: cid }, message }),
+  });
+  return r.json().catch(() => ({ error: { message: `HTTP ${r.status}` } }));
+}
+
+async function loadMap() {
+  const r = await fetch(MAP_URL, { cf: { cacheTtl: 60, cacheEverything: true } });
+  return r.ok ? r.json() : {};
+}
+
+async function validSig(raw, header, secret) {
+  if (!header || !header.startsWith("sha256=")) return false;
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  const mac = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(raw));
+  const hex = [...new Uint8Array(mac)].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const got = header.slice(7);
+  if (got.length !== hex.length) return false;
+  let diff = 0;
+  for (let i = 0; i < hex.length; i++) diff |= hex.charCodeAt(i) ^ got.charCodeAt(i);
+  return diff === 0;
+}
+
+function norm(s) { return String(s || "").replace(/\s+/g, "").toLowerCase(); }
+
+async function log(env, r) {
+  if (!env.DM_KV) return;
+  const logs = (await env.DM_KV.get("log", "json")) || [];
+  logs.unshift(r);
+  await env.DM_KV.put("log", JSON.stringify(logs.slice(0, 20)));
+}

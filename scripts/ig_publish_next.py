@@ -4,7 +4,7 @@
 """
 import datetime, json, os, shutil, sys
 sys.path.insert(0, os.path.dirname(__file__))
-import ig_post
+import ig_post, build_dm_map
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QD = f"{ROOT}/ig/queue"
@@ -19,5 +19,6 @@ d = f"{ROOT}/ig/posts/{kst:%Y-%m-%d}-{slug}"; os.makedirs(d, exist_ok=True)
 shutil.move(path, f"{d}/post.json")
 res["published_at_kst"] = f"{kst:%Y-%m-%d %H:%M}"
 json.dump(res, open(f"{d}/result.json", "w"), ensure_ascii=False, indent=1)
+build_dm_map.build()  # 즉시 DM 서버가 새 게시물을 알도록
 res["remaining"] = len(q) - 1
 print(json.dumps(res, ensure_ascii=False))
