@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""같은 영상 하나를 인스타 릴스 + Threads 에 함께 게시하고 기록까지 정리.
+"""규칙: docs/RULEBOOK.md
+같은 영상 하나를 인스타 릴스 + Threads 에 함께 게시하고 기록까지 정리.
 
 사용: post_both.py specs/both/<slug>.json [--only ig|threads] [--dry-run]
 spec 예:
@@ -7,7 +8,8 @@ spec 예:
  "slug": "sleep-vest",
  "video_url": "https://manim0513.github.io/littlepick-media/videos/reels/sleep-vest.mp4",
  "coupang_link": "https://link.coupang.com/a/...",
- "ig_caption": "...존댓말... 👉 프로필 링크에서 {no}번 ...",
+ "style": "A",
+ "ig_caption": "댓글에 \"나도\" 남겨주시면 링크 DM으로 보내드려요 💛\n👉 프로필 링크에서 {no}번\n...",
  "threads_text": "...반말 본문, 링크 없이...",
  "threads_reply": "이 포스팅은 쿠팡 파트너스 활동의 일환으로,\n이에 따른 일정액의 수수료를 제공받습니다.\n{link}"
 }
@@ -25,36 +27,75 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AD = "이 포스팅은 쿠팡 파트너스 활동의 일환으로,\n이에 따른 일정액의 수수료를 제공받습니다.\n{link}"
 
 
-def check_rules(ig_caption, th_text, th_reply, link):
-    """플랫폼별 규칙 검사. 어기면 게시하지 않고 멈춤."""
+# 규칙 원문: docs/RULEBOOK.md (여기 검사와 룰북을 같이 고칠 것)
+STYLE_LEN = {"A": (210, 270), "B": (150, 240), "C": (150, 240), "E": (150, 240)}
+FAKE_USE = r"써봤|써보니|써 보니|써봤는데|내돈내산|우리 아기|우리 애|우리 딸|우리 아들|우리 집 애|직접 사서|저는 이거|제가 써|하나만 끼고|매일 쓰는"
+DATE_MARK = r"기준\)|\(\s*\d{1,2}\s*/\s*\d{1,2}|오늘 기준"
+AD_WORDS = r"파트너스|광고|협찬|수수료|제공받"
+
+
+def recent_threads(n):
+    """최근 Threads 게시글(post.json) n개, 오래된 것 → 최근 순."""
+    files = sorted(glob.glob(f"{ROOT}/posts/*/post.json"))[-n:]
+    return [json.load(open(f)) for f in files]
+
+
+def check_rules(ig_caption, th_text, th_reply, link, style=None, only=None):
+    """docs/RULEBOOK.md 의 자동 검사 규칙. 어기면 게시하지 않고 멈춤."""
     err = []
-    # Threads: 반말, 광고·파트너스 언급 금지, 기준 날짜 금지, 링크는 댓글에 1번, 써본 척 금지, 원래 길이
-    if re.search(r"https?://|link\.coupang", th_text):
-        err.append("Threads 본문에 링크가 있어요(댓글에만)")
-    if re.search(r"파트너스|광고|협찬|수수료|제공받", th_text):
-        err.append("Threads 본문에 광고·파트너스 언급이 있어요")
-    if re.search(r"기준\)|\(\s*\d{1,2}\s*/\s*\d{1,2}|오늘 기준", th_text):
-        err.append("Threads 본문에 기준 날짜 표기가 있어요")
-    ends = [re.sub(r"[^가-힣]+$", "", ln) for ln in th_text.splitlines()]
-    if any(e.endswith(("요", "니다")) for e in ends if e):
-        err.append("Threads 본문에 존댓말 문장 끝이 있어요(반말로)")
-    if re.search(r"써봤|써보니|써 보니|내돈내산|우리 아기|우리 애|직접 사서", th_text):
-        err.append("Threads 본문이 써본 척/아기 키우는 척처럼 보여요")
-    if not 150 <= len(th_text) <= 360:
-        err.append(f"Threads 본문 길이 {len(th_text)}자(원래 길이 약 220~260자)")
-    if th_reply.count(link) != 1 or len(re.findall(r"https?://", th_reply)) != 1:
-        err.append("Threads 댓글에 쿠팡 링크가 정확히 1번 있어야 해요")
-    if "파트너스" not in th_reply:
-        err.append("Threads 댓글에 대가성 문구가 없어요")
-    # 인스타: 대가성 첫 줄, 존댓말, 프로필 링크 번호, 댓글→DM 안내
-    if not ig_caption.startswith("이 포스팅은 쿠팡 파트너스"):
-        err.append("인스타 캡션 첫 줄이 대가성 문구가 아니에요")
-    if "{no}" in ig_caption or not re.search(r"프로필 링크에서 \d+번", ig_caption):
-        err.append("인스타 캡션에 '프로필 링크에서 N번'이 없어요")
-    if not ("댓글" in ig_caption and "DM" in ig_caption):
-        err.append("인스타 캡션에 '댓글 남겨주시면 링크 DM' 안내가 없어요")
-    if not re.search(r"(요|니다)", ig_caption):
-        err.append("인스타 캡션이 존댓말이 아닌 것 같아요")
+    if only != "ig":
+        # Threads: 반말, 본문에 링크·광고 언급·기준 날짜 금지, 써본 척 금지, 형식·길이, 링크는 댓글 1번
+        if re.search(r"https?://|link\.coupang", th_text):
+            err.append("Threads 본문에 링크가 있어요(댓글에만)")
+        if re.search(AD_WORDS, th_text):
+            err.append("Threads 본문에 광고·파트너스 언급이 있어요")
+        if re.search(DATE_MARK, th_text):
+            err.append("Threads 본문에 기준 날짜 표기가 있어요")
+        ends = [re.sub(r"[^가-힣]+$", "", ln) for ln in th_text.splitlines()]
+        if any(e.endswith(("요", "니다")) for e in ends if e):
+            err.append("Threads 본문에 존댓말 문장 끝이 있어요(반말로)")
+        if re.search(FAKE_USE, th_text):
+            err.append("Threads 본문이 써본 척/아기 키우는 척처럼 보여요")
+        if style not in STYLE_LEN:
+            err.append(f"Threads 형식(style)이 A/B/C/E 중 하나여야 해요(지금 {style})")
+        else:
+            lo, hi = STYLE_LEN[style]
+            if not lo <= len(th_text) <= hi:
+                err.append(f"Threads {style}형 길이 {len(th_text)}자(범위 {lo}~{hi}자)")
+            if style in [p.get("style") for p in recent_threads(2)]:
+                err.append(f"Threads 직전 2개 글에 {style}형이 있어요(다른 형식으로)")
+        if "1위" in th_text and any("1위" in p.get("text", "") for p in recent_threads(3)):
+            err.append("Threads '랭킹 1위'가 직전 3개 글에 이미 있어요(4개 중 1개 이하)")
+        if th_reply.count(link) != 1 or len(re.findall(r"https?://", th_reply)) != 1:
+            err.append("Threads 댓글에 쿠팡 링크가 정확히 1번 있어야 해요")
+        if "파트너스" not in th_reply:
+            err.append("Threads 댓글에 대가성 문구가 없어요")
+    if only != "threads":
+        # 인스타: 존댓말, 첫 2줄 댓글 유도+N번, ✔ 3줄, 끝 해시태그 3~6개, 대가성·링크는 캡션 밖(DM 카드)
+        lines = [ln for ln in ig_caption.strip().splitlines() if ln.strip()]
+        head = "\n".join(lines[:2])
+        if "댓글" not in head:
+            err.append("인스타 캡션 첫 줄이 댓글 유도가 아니에요")
+        if "{no}" in ig_caption or not re.search(r"프로필 링크에서 \d+번", head):
+            err.append("인스타 캡션 첫 2줄에 '프로필 링크에서 N번'이 없어요")
+        if ig_caption.count("✔") != 3:
+            err.append(f"인스타 캡션 ✔ 체크리스트가 3줄이 아니에요({ig_caption.count('✔')}줄)")
+        body = [ln for ln in lines if not ln.lstrip().startswith("#")]
+        if not body or "댓글" not in body[-1]:
+            err.append("인스타 캡션 마지막(해시태그 앞) 줄이 댓글 유도가 아니에요")
+        tags = re.findall(r"#\S+", ig_caption)
+        if not (3 <= len(tags) <= 6) or not lines[-1].lstrip().startswith("#"):
+            err.append(f"인스타 해시태그는 맨 끝에 3~6개예요(지금 {len(tags)}개)")
+        if re.search(AD_WORDS, ig_caption):
+            err.append("인스타 캡션에 대가성·광고 문구가 있어요(DM 카드에만)")
+        if re.search(r"https?://|link\.coupang", ig_caption):
+            err.append("인스타 캡션에 링크가 있어요(눌리지 않아요, DM으로)")
+        if re.search(DATE_MARK, ig_caption):
+            err.append("인스타 캡션에 기준 날짜 표기가 있어요")
+        if re.search(FAKE_USE, ig_caption):
+            err.append("인스타 캡션이 써본 척/아기 키우는 척처럼 보여요")
+        if not re.search(r"(요|니다)", ig_caption):
+            err.append("인스타 캡션이 존댓말이 아닌 것 같아요")
     return err
 
 
@@ -103,9 +144,10 @@ def main():
     th_post = {"text": fill(spec["threads_text"]), "video_url": url,
                "reply": fill(spec.get("threads_reply") or AD)}
     if spec.get("style"):
-        th_post["style"] = spec["style"]  # docs/STYLE.md 형식 순환 기록
-    err = check_rules(ig_post["caption"], th_post["text"], th_post["reply"], link)
-    if err and not (only == "ig" and all(e.startswith("Threads") for e in err)):
+        th_post["style"] = spec["style"]  # docs/RULEBOOK.md 형식 순환 기록
+    err = check_rules(ig_post["caption"], th_post["text"], th_post["reply"], link,
+                      spec.get("style"), only)
+    if err:
         sys.exit("규칙 위반으로 멈춰요:\n- " + "\n- ".join(err))
     out = {"slug": slug, "no": no}
     kst = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=9)
