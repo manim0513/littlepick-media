@@ -1,0 +1,33 @@
+{
+ "hook": "크리스마스 사진\n내복 한 벌로 끝",
+ "hl": "내복 한 벌",
+ "hook_image": "/home/user/littlepick-media/.cache/xmas-pajama/1.img",
+ "slides": [
+  {
+   "image": "/home/user/littlepick-media/.cache/xmas-pajama/6.img",
+   "caption": "레드·그린 두 가지라\n형제 맞춤도 가능",
+   "hl": "형제 맞춤",
+   "contain": false
+  },
+  {
+   "image": "/home/user/littlepick-media/.cache/xmas-pajama/4.img",
+   "caption": "면 100%\n그대로 잠옷으로",
+   "hl": "면 100%",
+   "contain": false
+  },
+  {
+   "image": "/home/user/littlepick-media/.cache/xmas-pajama/5.img",
+   "caption": "사이즈는 90~160",
+   "hl": "90~160",
+   "contain": true
+  }
+ ],
+ "cta": "링크는 댓글 확인",
+ "cta_hl": "댓글",
+ "cta_image": "/home/user/littlepick-media/.cache/xmas-pajama/1.img",
+ "mark": [
+  255,
+  205,
+  150
+ ]
+}

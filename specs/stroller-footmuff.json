@@ -1,0 +1,39 @@
+{
+ "hook": "유모차 담요\n자꾸 흘러내리면",
+ "hl": "흘러내리면",
+ "hook_image": "/home/user/littlepick-media/.cache/stroller-footmuff/3.img",
+ "slides": [
+  {
+   "image": "/home/user/littlepick-media/.cache/stroller-footmuff/2.img",
+   "caption": "쏙 넣고 지퍼 올리면\n담요 걱정 끝",
+   "hl": "지퍼",
+   "contain": false
+  },
+  {
+   "image": "/home/user/littlepick-media/.cache/stroller-footmuff/4.img",
+   "caption": "5점식 벨트 구멍이 있어서\n안전벨트 그대로",
+   "hl": "5점식 벨트",
+   "contain": false
+  },
+  {
+   "image": "/home/user/littlepick-media/.cache/stroller-footmuff/6.img",
+   "caption": "양면이라 뒤집어 쓰고\n세탁도 가능",
+   "hl": "양면",
+   "contain": false
+  },
+  {
+   "image": "/home/user/littlepick-media/.cache/stroller-footmuff/5.img",
+   "caption": "색은 5가지",
+   "hl": "5가지",
+   "contain": false
+  }
+ ],
+ "cta": "우리 집 유모차 색에 맞춰 고르기\n링크는 댓글에",
+ "cta_hl": "댓글",
+ "cta_image": "/home/user/littlepick-media/.cache/stroller-footmuff/2.img",
+ "mark": [
+  160,
+  232,
+  205
+ ]
+}

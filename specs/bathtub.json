@@ -1,0 +1,39 @@
+{
+ "hook": "아기 목욕 끝나고\n욕조 둘 데 없을 때",
+ "hl": "둘 데 없을 때",
+ "hook_image": "/home/user/littlepick-media/.cache/bathtub/6.img",
+ "slides": [
+  {
+   "image": "/home/user/littlepick-media/.cache/bathtub/2.img",
+   "caption": "쓰고 나면\n납작하게 접힘",
+   "hl": "납작하게",
+   "contain": false
+  },
+  {
+   "image": "/home/user/littlepick-media/.cache/bathtub/8.img",
+   "caption": "벽에 걸어두면\n보관 끝",
+   "hl": "걸어두면",
+   "contain": false
+  },
+  {
+   "image": "/home/user/littlepick-media/.cache/bathtub/4.img",
+   "caption": "물 받고 빼기도\n간단하게",
+   "hl": "간단하게",
+   "contain": false
+  },
+  {
+   "image": "/home/user/littlepick-media/.cache/bathtub/9.img",
+   "caption": "사이즈는 여기",
+   "hl": "사이즈",
+   "contain": true
+  }
+ ],
+ "cta": "찾아둔 링크는 댓글에",
+ "cta_hl": "댓글",
+ "cta_image": "/home/user/littlepick-media/.cache/bathtub/5.img",
+ "mark": [
+  255,
+  190,
+  200
+ ]
+}
