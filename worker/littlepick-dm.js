@@ -3,7 +3,7 @@
 // 인스타 웹훅(comments)이 댓글을 알려주면, 그 게시물의 상품 카드를 댓글 작성자에게 바로 DM(private reply)으로 보냄.
 // 게시물 → 상품 정보는 GitHub Pages 의 ig/dm_map.json 에서 읽음(scripts/build_dm_map.py 가 만듦).
 //
-// Cloudflare 설정(대시보드 → Worker → 설정 → 변수 및 비밀):
+// 배포·비밀값은 GitHub Actions(.github/workflows/deploy-worker.yml)가 넣음:
 //   IG_TOKEN      (비밀) 인스타 토큰(EAA..., graph.facebook.com 용)
 //   VERIFY_TOKEN  (비밀) Meta 웹훅 '확인 토큰'과 같은 아무 문자열
 //   APP_SECRET    (비밀, 권장) Meta 앱 시크릿: 웹훅 서명 확인용
