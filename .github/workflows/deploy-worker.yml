@@ -1,0 +1,62 @@
+name: 인스타 즉시 DM 서버 배포
+
+on:
+  push:
+    branches: [main]
+    paths: ["worker/**", ".github/workflows/deploy-worker.yml"]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Cloudflare 계정·주소·KV 준비
+        working-directory: worker
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::CLOUDFLARE_API_TOKEN 시크릿이 없어요"; exit 1; }
+          CF=https://api.cloudflare.com/client/v4
+          H=(-H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json")
+          ACC=$(curl -s "${H[@]}" "$CF/accounts" | jq -r '.result[0].id')
+          test -n "$ACC" -a "$ACC" != null || { echo "::error::계정을 못 찾았어요(토큰 권한 확인)"; exit 1; }
+          echo "CLOUDFLARE_ACCOUNT_ID=$ACC" >> "$GITHUB_ENV"
+          SUB=$(curl -s "${H[@]}" "$CF/accounts/$ACC/workers/subdomain" | jq -r '.result.subdomain // empty')
+          if [ -z "$SUB" ]; then
+            for s in littlepick littlepick-media littlepick-$RANDOM; do
+              SUB=$(curl -s -X PUT "${H[@]}" "$CF/accounts/$ACC/workers/subdomain" -d "{\"subdomain\":\"$s\"}" | jq -r '.result.subdomain // empty')
+              [ -n "$SUB" ] && break
+            done
+          fi
+          echo "SUB=$SUB" >> "$GITHUB_ENV"
+          KV=$(curl -s "${H[@]}" "$CF/accounts/$ACC/storage/kv/namespaces?per_page=100" | jq -r '.result[] | select(.title=="littlepick-dm") | .id' | head -1)
+          if [ -z "$KV" ]; then
+            KV=$(curl -s -X POST "${H[@]}" "$CF/accounts/$ACC/storage/kv/namespaces" -d '{"title":"littlepick-dm"}' | jq -r '.result.id')
+          fi
+          printf '\n[[kv_namespaces]]\nbinding = "DM_KV"\nid = "%s"\n' "$KV" >> wrangler.toml
+          cat wrangler.toml
+      - name: 배포
+        working-directory: worker
+        run: npx --yes wrangler@4.20.0 deploy
+      - name: 비밀값 넣기
+        working-directory: worker
+        env:
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          APP_SECRET: ${{ secrets.IG_APP_SECRET }}
+          VERIFY_TOKEN: ${{ secrets.DM_VERIFY_TOKEN }}
+        run: |
+          set -euo pipefail
+          jq -n --arg a "$IG_TOKEN" --arg b "$APP_SECRET" --arg c "$VERIFY_TOKEN" \
+            '{IG_TOKEN:$a, APP_SECRET:$b, VERIFY_TOKEN:$c} | with_entries(select(.value != ""))' > /tmp/secrets.json
+          if [ "$(jq length /tmp/secrets.json)" -gt 0 ]; then npx --yes wrangler@4.20.0 secret bulk /tmp/secrets.json; fi
+          rm -f /tmp/secrets.json
+      - name: 주소 확인
+        run: |
+          URL="https://littlepick-dm.$SUB.workers.dev"
+          echo "웹훅 콜백 주소: $URL/webhook" | tee -a "$GITHUB_STEP_SUMMARY"
+          sleep 5; curl -s "$URL" || true
