@@ -1,0 +1,13 @@
+{"voice":"ko-KR-SunHiNeural","rate":"+15%",
+ "music":{"file":"music/lofi-goodnight.mp3","start":20,"volume":0.16},
+ "hook":"아기방 가습기\n세척 귀찮아서 안 쓰지?",
+ "lines":[
+  {"say":"아기방 가습기, 세척 귀찮아서 안 쓰게 되지?","shots":[{"video":"clips/6941197.mp4","start":3,"move":"in"}]},
+  {"say":"겨울엔 틀어야 하는 거 / 아는데 / 물때 끼고 / 손이 안 들어가서 / 결국 방치하게 되잖아.","shots":[{"video":"clips/6941383.mp4","start":2,"move":"in"},{"video":"clips/7652806.mp4","start":0.5,"move":"out"},{"image":"images-src/humidifier/7.jpg","layout":"card","move":"punch"}]},
+  {"say":"그래서 고를 땐 / 딱 세 개만 보면 돼.","shots":[{"image":"images-src/humidifier/3.jpg","layout":"card","move":"in"},{"video":"clips/7652909.mp4","start":1,"move":"in"}]},
+  {"say":"첫째, / 물통이 통째로 분리돼서 / 손 넣고 싹 닦이는지.","shots":[{"image":"images-src/humidifier/4.jpg","layout":"full","focus":0.8,"move":"punch"},{"image":"images-src/humidifier/4.jpg","layout":"card","move":"in"}]},
+  {"say":"둘째, / 위에서 물 붓는 / 상부 급수인지.","shots":[{"image":"images-src/humidifier/6.jpg","layout":"card","move":"punch"}]},
+  {"say":"셋째, / 5리터라서 / 밤새 틀어도 / 물 걱정 없는지.","shots":[{"image":"images-src/humidifier/8.jpg","layout":"card","move":"left"},{"video":"clips/6941382.mp4","start":5,"move":"in"}]},
+  {"say":"이 세 개 다 되는 게 / 쿠팡 아기방 가습기 / 랭킹 1위더라.","shots":[{"image":"images-src/humidifier/2.jpg","layout":"card","move":"punch"},{"video":"clips/7653056.mp4","start":1,"move":"in"}]},
+  {"say":"댓글 남기면 / 링크 DM으로 보내줄게.","shots":[{"video":"clips/7653025.mp4","start":4,"move":"in"},{"image":"images-src/humidifier/1.jpg","layout":"card","move":"punch"}]}
+ ]}
