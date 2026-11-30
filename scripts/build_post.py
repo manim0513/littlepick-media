@@ -36,6 +36,8 @@ def main(path):
                         "contain": bool(s[3]) if len(s) > 3 else False} for s in p["slides"]],
             "cta": p.get("cta", "링크는 댓글에"), "cta_hl": p.get("cta_hl", "댓글"),
             "cta_image": img(p.get("cta_img", 1))}
+    marks = [[255, 226, 77], [255, 190, 200], [160, 232, 205], [190, 215, 255], [255, 205, 150]]
+    spec["mark"] = p.get("mark") or marks[sum(map(ord, slug)) % len(marks)]  # 형광펜 색 순환
     os.makedirs(f"{ROOT}/specs", exist_ok=True)
     json.dump(spec, open(f"{ROOT}/specs/{slug}.json", "w"), ensure_ascii=False, indent=1)
     mm = os.path.join(ROOT, "scripts", "make_media.py")

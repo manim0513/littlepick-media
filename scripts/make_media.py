@@ -162,4 +162,6 @@ def carousel(spec, out_dir):
 if __name__ == "__main__":
     kind, spec_path, out = sys.argv[1:4]
     spec = json.load(open(spec_path))
+    if spec.get("mark"):  # 형광펜 색 (글마다 다르게)
+        MARK = tuple(spec["mark"])
     (video if kind == "video" else carousel)(spec, out)
