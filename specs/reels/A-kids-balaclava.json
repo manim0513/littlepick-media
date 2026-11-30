@@ -1,0 +1,99 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 20,
+  "volume": 0.14
+ },
+ "hook": "아이 목도리\n5분이면 풀리죠?",
+ "lines": [
+  {
+   "say": "아이 목도리, 5분이면 풀리지 않나요?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-balaclava-1.mp4",
+     "start": 0.5
+    }
+   ]
+  },
+  {
+   "say": "모자는 벗어 던지고 / 찬바람에 / 볼은 빨개지고요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-balaclava-2.mp4",
+     "start": 0.5
+    },
+    {
+     "video": "/tmp/claude-0/flow/kids-balaclava-1.mp4",
+     "start": 4.5
+    }
+   ]
+  },
+  {
+   "say": "그래서 요즘은 / 모자랑 넥워머를 합친 / 바라클라바를 씌워요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-kids-balaclava/1.jpg",
+     "layout": "card"
+    },
+    {
+     "image": "/tmp/claude-0/prod-kids-balaclava/4.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "추운 날은 / 코까지 올리고, / 덜 추우면 / 후드처럼 내리면 돼요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-kids-balaclava/3.jpg",
+     "layout": "card"
+    },
+    {
+     "image": "/tmp/claude-0/prod-kids-balaclava/6.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "안쪽이 이중 기모라 / 따뜻하고, / 끈으로 얼굴 둘레도 / 조절돼요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-kids-balaclava/8.jpg",
+     "layout": "card"
+    },
+    {
+     "image": "/tmp/claude-0/prod-kids-balaclava/7.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "후기가 850개 넘게 쌓인 / 제품이에요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-kids-balaclava/10.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/kids-balaclava-2.mp4",
+     "start": 4.5
+    }
+   ]
+  },
+  {
+   "say": "댓글 남겨주시면 / 링크 DM으로 보내드려요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-kids-balaclava/2.jpg",
+     "layout": "card"
+    }
+   ]
+  }
+ ],
+ "flow_prompts": [
+  "Photorealistic vertical smartphone video, cold windy winter day on a Korean apartment playground. A 5-year-old East Asian child in a puffer jacket, the knitted scarf keeps loosening and slipping off as the child runs, child pulls off the beanie and tosses it. Handheld, natural light, no text.",
+  "Photorealistic vertical smartphone video, close-up of a 5-year-old East Asian child's red cold cheeks in winter wind, a parent's hands re-wrapping a loose scarf around the child's neck, breath visible, natural handheld, no text."
+ ]
+}
