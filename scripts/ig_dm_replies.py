@@ -19,8 +19,21 @@ STATE = f"{ROOT}/ig/dm_state.json"
 WINDOW = datetime.timedelta(days=7)
 DRY = "--dry-run" in sys.argv
 
-MSG = ("댓글 고마워! 링크 여기 있어 👇\n{link}\n\n"
-       "(쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받아)")
+DISCLOSURE = "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다"
+PAGES = "https://manim0513.github.io/littlepick-media"
+# 카드가 안 될 때 보내는 글자 DM
+MSG = ("댓글 남겨주셔서 감사해요! 말씀하신 제품 링크예요 👇\n{link}\n\n(" + DISCLOSURE + ")")
+CATALOG = {}
+
+
+def card(slug, link):
+    """상품 사진 + 이름 + 대가성 문구 + '바로가기' 버튼 카드 (Instagram generic template)."""
+    info = CATALOG.get(slug, {})
+    el = {"title": (info.get("name") or "추천 제품")[:80], "subtitle": DISCLOSURE[:80],
+          "buttons": [{"type": "web_url", "url": link, "title": "바로가기"}]}
+    if os.path.exists(f"{ROOT}/thumbs/{slug}.jpg"):
+        el["image_url"] = f"{PAGES}/thumbs/{slug}.jpg"
+    return {"attachment": {"type": "template", "payload": {"template_type": "generic", "elements": [el]}}}
 
 
 def curl(args):
@@ -47,6 +60,12 @@ def get_all(path, **params):
     return items
 
 
+def send(uid, cid, message):
+    body = {"recipient": {"comment_id": cid}, "message": message}
+    return curl(["-XPOST", f"{API}/{uid}/messages", "-H", "Content-Type: application/json",
+                 "-d", json.dumps(body, ensure_ascii=False)])
+
+
 def ts(s):  # 2026-11-27T08:00:00+0000
     return datetime.datetime.strptime(s, "%Y-%m-%dT%H:%M:%S%z")
 
@@ -61,6 +80,11 @@ def main():
     me = get(IG_ID, fields="id,username")
     uid, myname = IG_ID, me.get("username")
 
+    global CATALOG
+    try:
+        CATALOG = json.load(open(f"{ROOT}/data/catalog.json"))
+    except FileNotFoundError:
+        CATALOG = {}
     sent, skipped, errors = [], 0, []
     done_users = {(v.get("media"), v.get("user")) for v in state["replied"].values()}
     for d in sorted(glob.glob(f"{ROOT}/ig/posts/*/")):
@@ -70,6 +94,7 @@ def main():
         except FileNotFoundError:
             continue
         kw, link, mid = post.get("dm_keyword"), post.get("coupang_link"), res.get("media_id")
+        slug = os.path.basename(d.rstrip("/")).split("-", 3)[-1]  # 2026-11-27-<slug>
         if not (link and mid):
             continue
         comments = get_all(f"{mid}/comments", fields="id,text,timestamp,from,username", limit=50)
@@ -85,15 +110,20 @@ def main():
             if kw and norm(kw) not in norm(c.get("text", "")):
                 skipped += 1
                 continue
-            body = {"recipient": {"comment_id": cid}, "message": {"text": MSG.format(link=link)}}
             if DRY:
-                sent.append({"comment": cid, "user": who, "dry_run": True}); continue
+                sent.append({"comment": cid, "user": who, "dry_run": True, "card": card(slug, link)}); continue
             try:
-                r = curl(["-XPOST", f"{API}/{uid}/messages", "-H", "Content-Type: application/json",
-                          "-d", json.dumps(body, ensure_ascii=False)])
+                kind = "card"
+                try:
+                    r = send(uid, cid, card(slug, link))
+                except RuntimeError as ce:
+                    if "permission" in str(ce).lower():
+                        raise
+                    kind = f"text (card failed: {ce})"
+                    r = send(uid, cid, {"text": MSG.format(link=link)})
                 state["replied"][cid] = {"user": who, "media": mid, "at": now.isoformat(timespec="seconds"),
-                                         "message_id": r.get("message_id")}
-                sent.append({"comment": cid, "user": who})
+                                         "message_id": r.get("message_id"), "kind": kind[:4]}
+                sent.append({"comment": cid, "user": who, "kind": kind})
                 done_users.add((mid, who))
             except RuntimeError as e:
                 errors.append({"comment": cid, "error": str(e)})
