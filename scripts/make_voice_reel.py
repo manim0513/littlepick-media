@@ -18,14 +18,14 @@ shots 옵션은 make_reel.py 와 같음(move, focus, layout, dark, start, speed)
 """
 import asyncio, json, os, subprocess, sys, tempfile
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_reel import W, H, FPS, camera, base_plate, clip_frames  # noqa: E402
 
 SR = 24000
 NANUM = "/usr/share/fonts/truetype/nanum/"
-SUB_FONT = NANUM + "NanumSquareRoundEB.ttf"
+SUB_FONT = NANUM + "NanumBarunpenB.ttf"  # 참고 릴스 자막(펜 손글씨체)과 가장 비슷한 무료 폰트
 HOOK_FONT = NANUM + "NanumSquareEB.ttf"
 HOOK_COLORS = [(255, 255, 255), (60, 230, 255)]  # 1줄 흰색, 2줄 하늘색
 
@@ -110,13 +110,15 @@ def outlined(d, xy, text, f, fill, stroke):
 
 def sub_layer(text):
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
-    size = 72; f = ImageFont.truetype(SUB_FONT, size)
+    size = 80; f = ImageFont.truetype(SUB_FONT, size)
     while d.textlength(text, font=f) > W - 140:
         size -= 4; f = ImageFont.truetype(SUB_FONT, size)
-    tw = d.textlength(text, font=f)
-    # 살짝 그림자 + 굵은 검정 테두리(참고 릴스 말자막 느낌)
-    d.text(((W - tw) / 2 + 4, 470 + 6), text, font=f, fill=(0, 0, 0, 140), stroke_width=9, stroke_fill=(0, 0, 0, 140))
-    outlined(d, ((W - tw) / 2, 470), text, f, (255, 255, 255), 9)
+    x = (W - d.textlength(text, font=f)) / 2; y = 470
+    # 참고 릴스처럼: 흰 펜 손글씨 + 얇은 어두운 테두리 + 번진 그림자
+    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(sh).text((x + 3, y + 5), text, font=f, fill=(0, 0, 0, 200), stroke_width=7, stroke_fill=(0, 0, 0, 200))
+    layer.alpha_composite(sh.filter(ImageFilter.GaussianBlur(7)))
+    d.text((x, y), text, font=f, fill=(255, 255, 255, 255), stroke_width=3, stroke_fill=(30, 30, 30, 230))
     return layer
 
 
