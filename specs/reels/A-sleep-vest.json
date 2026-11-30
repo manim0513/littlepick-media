@@ -83,7 +83,7 @@
    ]
   },
   {
-   "say": "댓글 남겨주시면 / 링크 DM으로 보내드려요.",
+   "say": "궁금하시면 / 댓글 남겨주세요.",
    "shots": [
     {
      "image": "/tmp/claude-0/prod-sleep-vest/5.jpg",
