@@ -9,7 +9,7 @@ spec 예:
  "video_url": "https://manim0513.github.io/littlepick-media/videos/reels/sleep-vest.mp4",
  "coupang_link": "https://link.coupang.com/a/...",
  "style": "A",
- "ig_caption": "댓글에 \"나도\" 남겨주시면 링크 DM으로 보내드려요 💛\n👉 프로필 링크에서 {no}번\n...",
+ "ig_caption": "링크 필요하시면 댓글 하나만 남겨주세요 💛\n👉 프로필 링크에서 {no}번\n...",
  "threads_text": "...반말 본문, 링크 없이...",
  "threads_reply": "이 포스팅은 쿠팡 파트너스 활동의 일환으로,\n이에 따른 일정액의 수수료를 제공받습니다.\n{link}"
 }
