@@ -18,11 +18,44 @@ spec 예:
   옛 Threads 대기열(queue/)에 같은 상품이 있으면 지움(나중에 같은 상품 중복 게시 방지), git add.
   → 그다음 main 에 push 해야 즉시 DM 서버와 모음 페이지에 반영됨.
 """
-import datetime, glob, json, os, subprocess, sys, urllib.request
+import datetime, glob, json, os, re, subprocess, sys, urllib.request
 sys.path.insert(0, os.path.dirname(__file__))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AD = "이 포스팅은 쿠팡 파트너스 활동의 일환으로,\n이에 따른 일정액의 수수료를 제공받습니다.\n{link}"
+
+
+def check_rules(ig_caption, th_text, th_reply, link):
+    """플랫폼별 규칙 검사. 어기면 게시하지 않고 멈춤."""
+    err = []
+    # Threads: 반말, 광고·파트너스 언급 금지, 기준 날짜 금지, 링크는 댓글에 1번, 써본 척 금지, 원래 길이
+    if re.search(r"https?://|link\.coupang", th_text):
+        err.append("Threads 본문에 링크가 있어요(댓글에만)")
+    if re.search(r"파트너스|광고|협찬|수수료|제공받", th_text):
+        err.append("Threads 본문에 광고·파트너스 언급이 있어요")
+    if re.search(r"기준\)|\(\s*\d{1,2}\s*/\s*\d{1,2}|오늘 기준", th_text):
+        err.append("Threads 본문에 기준 날짜 표기가 있어요")
+    ends = [re.sub(r"[^가-힣]+$", "", ln) for ln in th_text.splitlines()]
+    if any(e.endswith(("요", "니다")) for e in ends if e):
+        err.append("Threads 본문에 존댓말 문장 끝이 있어요(반말로)")
+    if re.search(r"써봤|써보니|써 보니|내돈내산|우리 아기|우리 애|직접 사서", th_text):
+        err.append("Threads 본문이 써본 척/아기 키우는 척처럼 보여요")
+    if not 150 <= len(th_text) <= 360:
+        err.append(f"Threads 본문 길이 {len(th_text)}자(원래 길이 약 220~260자)")
+    if th_reply.count(link) != 1 or len(re.findall(r"https?://", th_reply)) != 1:
+        err.append("Threads 댓글에 쿠팡 링크가 정확히 1번 있어야 해요")
+    if "파트너스" not in th_reply:
+        err.append("Threads 댓글에 대가성 문구가 없어요")
+    # 인스타: 대가성 첫 줄, 존댓말, 프로필 링크 번호, 댓글→DM 안내
+    if not ig_caption.startswith("이 포스팅은 쿠팡 파트너스"):
+        err.append("인스타 캡션 첫 줄이 대가성 문구가 아니에요")
+    if "{no}" in ig_caption or not re.search(r"프로필 링크에서 \d+번", ig_caption):
+        err.append("인스타 캡션에 '프로필 링크에서 N번'이 없어요")
+    if not ("댓글" in ig_caption and "DM" in ig_caption):
+        err.append("인스타 캡션에 '댓글 남겨주시면 링크 DM' 안내가 없어요")
+    if not re.search(r"(요|니다)", ig_caption):
+        err.append("인스타 캡션이 존댓말이 아닌 것 같아요")
+    return err
 
 
 def catalog_no(slug, save=True):
@@ -69,8 +102,11 @@ def main():
                "coupang_link": link}
     th_post = {"text": fill(spec["threads_text"]), "video_url": url,
                "reply": fill(spec.get("threads_reply") or AD)}
-    if "{link}" not in (spec.get("threads_reply") or AD) or link in th_post["text"]:
-        sys.exit("Threads 는 링크를 본문이 아니라 댓글(threads_reply)에 1번만 넣어야 해요.")
+    if spec.get("style"):
+        th_post["style"] = spec["style"]  # docs/STYLE.md 형식 순환 기록
+    err = check_rules(ig_post["caption"], th_post["text"], th_post["reply"], link)
+    if err and not (only == "ig" and all(e.startswith("Threads") for e in err)):
+        sys.exit("규칙 위반으로 멈춰요:\n- " + "\n- ".join(err))
     out = {"slug": slug, "no": no}
     kst = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=9)
     if dry:
