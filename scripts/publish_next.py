@@ -24,5 +24,7 @@ res["remaining"] = len(q) - 1
 print(json.dumps(res, ensure_ascii=False))
 try:  # 프로필 링크용 상품 모음 페이지 갱신
     import build_site; build_site.main()
+    # 예약 실행이 커밋할 때 빠지지 않도록 미리 스테이징
+    subprocess.run(["git", "-C", ROOT, "add", "-A", "queue", "posts", "index.html"], check=False)
 except Exception as e:
     print(json.dumps({"build_site_error": str(e)}))
