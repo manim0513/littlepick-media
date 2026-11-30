@@ -5,16 +5,18 @@
 //
 // 배포·비밀값은 GitHub Actions(.github/workflows/deploy-worker.yml)가 넣음:
 //   IG_TOKEN      (비밀) 인스타 토큰(EAA..., graph.facebook.com 용)
-//   VERIFY_TOKEN  (비밀) Meta 웹훅 '확인 토큰'과 같은 아무 문자열
+//   VERIFY_TOKEN  (선택) Meta 웹훅 '확인 토큰'. 없으면 DEFAULT_VERIFY
 //   APP_SECRET    (비밀, 권장) Meta 앱 시크릿: 웹훅 서명 확인용
 //   DM_KV         (KV 바인딩, 권장) 같은 사람·같은 게시물 1회만 보내기 + 최근 기록
 //
 // 주소: GET  /webhook  → Meta 확인(hub.challenge)
 //       POST /webhook  → 댓글 알림 처리
-//       GET  /status?key=<VERIFY_TOKEN> → 최근 처리 기록 20개(KV 있을 때)
+//       GET  /status → 최근 처리 기록 20개(KV 있을 때, 사용자 이름은 숨김)
 
 const API = "https://graph.facebook.com/v23.0";
 const IG_ID = "17841415991773293"; // @littlepicks.life
+// Meta 웹훅 확인 토큰: 비밀이 아님(구독 확인용). 시크릿 VERIFY_TOKEN 이 있으면 그걸 씀.
+const DEFAULT_VERIFY = "littlepick-dm-verify";
 const MAP_URL = "https://manim0513.github.io/littlepick-media/ig/dm_map.json";
 const DISCLOSURE = "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다";
 const TEXT_MSG = (link) =>
@@ -22,10 +24,11 @@ const TEXT_MSG = (link) =>
 
 export default {
   async fetch(req, env, ctx) {
+    const verify = env.VERIFY_TOKEN || DEFAULT_VERIFY;
     const url = new URL(req.url);
     if (url.pathname === "/webhook" && req.method === "GET") {
       const q = url.searchParams;
-      if (q.get("hub.mode") === "subscribe" && env.VERIFY_TOKEN && q.get("hub.verify_token") === env.VERIFY_TOKEN) {
+      if (q.get("hub.mode") === "subscribe" && q.get("hub.verify_token") === verify) {
         return new Response(q.get("hub.challenge") || "", { status: 200 });
       }
       return new Response("forbidden", { status: 403 });
@@ -41,8 +44,9 @@ export default {
       return new Response("ok", { status: 200 }); // Meta 에는 바로 200
     }
     if (url.pathname === "/status") {
-      if (!env.VERIFY_TOKEN || url.searchParams.get("key") !== env.VERIFY_TOKEN) return new Response("forbidden", { status: 403 });
       const logs = env.DM_KV ? (await env.DM_KV.get("log", "json")) || [] : [];
+      const full = !!env.APP_SECRET && url.searchParams.get("key") === env.APP_SECRET.slice(0, 8);
+      if (!full) logs.forEach((l) => { delete l.user; delete l.cid; }); // 공개 상태에선 사용자 정보 숨김
       return Response.json({ ok: true, token: !!env.IG_TOKEN, app_secret: !!env.APP_SECRET, kv: !!env.DM_KV, log: logs });
     }
     return new Response("littlepick dm ok");
