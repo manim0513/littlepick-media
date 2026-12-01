@@ -97,7 +97,12 @@ def main():
         slug = os.path.basename(d.rstrip("/")).split("-", 3)[-1]  # 2026-11-27-<slug>
         if not (link and mid):
             continue
-        comments = get_all(f"{mid}/comments", fields="id,text,timestamp,from,username", limit=50)
+        try:
+            comments = get_all(f"{mid}/comments", fields="id,text,timestamp,from,username", limit=50)
+        except RuntimeError as e:
+            if "does not exist" in str(e):  # 삭제·보관한 게시물은 건너뜀
+                continue
+            raise
         for c in comments:
             cid = c["id"]
             who = (c.get("from") or {}).get("username") or c.get("username")

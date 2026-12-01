@@ -1,0 +1,99 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 20,
+  "volume": 0.14
+ },
+ "hook": "아기가 밤마다\n이불 차고 자나요?",
+ "lines": [
+  {
+   "say": "아기가 밤마다 이불 차고 자나요?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/sleep-vest-1.mp4",
+     "start": 0.5
+    }
+   ]
+  },
+  {
+   "say": "새벽에 몇 번씩 / 깨서 덮어주게 되죠.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/sleep-vest-2.mp4",
+     "start": 0.5
+    },
+    {
+     "video": "/tmp/claude-0/flow/sleep-vest-1.mp4",
+     "start": 4
+    }
+   ]
+  },
+  {
+   "say": "그래서 요즘은 / 입는 이불, / 수면조끼를 많이 입혀요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-sleep-vest/1.jpg",
+     "layout": "card"
+    },
+    {
+     "image": "/tmp/claude-0/prod-sleep-vest/6.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "3중 거즈라 / 보일러 틀어도 / 답답하지 않고,",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-sleep-vest/7.jpg",
+     "layout": "card"
+    },
+    {
+     "image": "/tmp/claude-0/prod-sleep-vest/8.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "엉덩이까지 덮어서 / 배가 안 나와요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-sleep-vest/9.jpg",
+     "layout": "card"
+    },
+    {
+     "image": "/tmp/claude-0/prod-sleep-vest/10.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "쿠팡 수면조끼 / 랭킹 1위 제품이에요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-sleep-vest/2.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/sleep-vest-2.mp4",
+     "start": 4.5
+    }
+   ]
+  },
+  {
+   "say": "궁금하시면 / 댓글 남겨주세요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-sleep-vest/5.jpg",
+     "layout": "card"
+    }
+   ]
+  }
+ ],
+ "flow_prompts": [
+  "Photorealistic vertical smartphone video, night, dim warm nightlight in a Korean apartment nursery. A 1-year-old East Asian baby sleeping in a wooden crib kicks off the thin blanket, blanket slides off, baby's belly exposed. Handheld, natural, cozy, no text.",
+  "Photorealistic vertical smartphone video, early dawn blue light, a tired East Asian mother's hands gently pulling a blanket back over a sleeping baby in a crib, close-up of hands and blanket, natural handheld, no faces in focus, no text."
+ ]
+}
