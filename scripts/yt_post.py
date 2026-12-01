@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """유튜브 쇼츠 업로드 (YouTube Data API v3, 재개 가능 업로드).
 
-토큰: 클라우드 환경 변수 YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (코드에 넣지 않음).
+토큰: GitHub 시크릿 YT_CREDENTIALS({"YT_CLIENT_ID","YT_CLIENT_SECRET","YT_REFRESH_TOKEN"} JSON, Actions 에서 실행)
+      또는 환경 변수 YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN. 공개 저장소에 절대 넣지 않음.
       처음 한 번 scripts/yt_auth.py 로 발급.
 사용: yt_post.py post.json
 post.json: {"title": "... #Shorts", "description": "...", "video_url": "https://...mp4",
@@ -22,7 +23,16 @@ API = "https://www.googleapis.com/youtube/v3"
 CATEGORY = "26"  # Howto & Style (육아·생활 추천)
 
 
+def creds():
+    """YT_CREDENTIALS(JSON 한 덩어리, GitHub 시크릿) 또는 YT_CLIENT_ID/SECRET/REFRESH_TOKEN 각각."""
+    if os.environ.get("YT_CREDENTIALS"):
+        for k, v in json.loads(os.environ["YT_CREDENTIALS"]).items():
+            os.environ.setdefault(k, v)
+    return all(os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"))
+
+
 def token():
+    creds()
     miss = [k for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN") if not os.environ.get(k)]
     if miss:
         raise RuntimeError("유튜브 토큰이 없어요: " + ", ".join(miss))
@@ -52,6 +62,11 @@ def local_video(url):
         if os.path.exists(p):
             return p, False
     fd, p = tempfile.mkstemp(suffix=".mp4"); os.close(fd)
+    if url.startswith(PAGES):  # 작업 브랜치에 없으면 main 의 파일
+        r = subprocess.run(["git", "-C", ROOT, "show", f"origin/main:{url[len(PAGES):]}"],
+                           stdout=open(p, "wb"), stderr=subprocess.DEVNULL)
+        if r.returncode == 0 and os.path.getsize(p) > 0:
+            return p, True
     subprocess.run(["curl", "-sfL", "-o", p, url], check=True)
     return p, True
 

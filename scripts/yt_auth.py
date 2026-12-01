@@ -5,13 +5,13 @@
       (테스트 상태면 리프레시 토큰이 7일 뒤 만료), OAuth 클라이언트 유형 '데스크톱 앱'.
 1) YT_CLIENT_ID=... python3 yt_auth.py url
    → 나온 주소를 브라우저에서 열고 유튜브 채널 계정으로 허용.
-   → 마지막에 http://localhost:8765/?code=... 로 넘어가며 '연결할 수 없음'이 떠도 정상.
+   → 마지막에 http://localhost:8765/?code=... 로 넘어가며 (웹 클라이언트면 YT_REDIRECT=Pages 주소, '연결할 수 없음'이 떠도 정상.
 2) YT_CLIENT_ID=... YT_CLIENT_SECRET=... python3 yt_auth.py code '<그 주소 전체 또는 code 값>'
    → refresh_token 출력. 클라우드 환경 변수 YT_REFRESH_TOKEN 에 저장(저장소에 넣지 말 것).
 """
 import json, os, sys, urllib.parse, urllib.request
 
-REDIRECT = "http://localhost:8765/"
+REDIRECT = os.environ.get("YT_REDIRECT", "http://localhost:8765/")
 SCOPES = "https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.force-ssl"
 
 if sys.argv[1] == "url":

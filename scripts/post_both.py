@@ -3,7 +3,8 @@
 같은 영상 하나를 인스타 릴스 + Threads (+ 유튜브 쇼츠) 에 함께 게시하고 기록까지 정리.
 
 사용: post_both.py specs/both/<slug>.json [--only ig|threads|yt] [--dry-run]
-유튜브는 환경 변수 YT_REFRESH_TOKEN 이 있을 때만 함께 올림(없으면 인스타·Threads 만, 예전과 같음).
+유튜브: 토큰(환경 변수 YT_*)이 있으면 바로, 없으면 yt/queue/ 에 넣고 main push 때 GitHub Actions
+(.github/workflows/yt-upload.yml, 시크릿 YT_CREDENTIALS)가 업로드. spec 에 "skip_yt": true 면 빼기.
 spec 예:
 {
  "slug": "sleep-vest",
@@ -184,7 +185,7 @@ def main():
         th_post["style"] = spec["style"]  # docs/RULEBOOK.md 형식 순환 기록
     err = check_rules(ig_post["caption"], th_post["text"], th_post["reply"], link,
                       spec.get("style"), only)
-    use_yt = only == "yt" or (only is None and bool(os.environ.get("YT_REFRESH_TOKEN")))
+    use_yt = only in (None, "yt") and not spec.get("skip_yt")  # 유튜브는 기본 포함
     if use_yt:
         title, desc, tags = yt_from_ig(ig_post["caption"], no, spec)
         yt_post = {"title": title, "description": desc, "tags": list(dict.fromkeys(tags + ["육아템", "육아"])),
@@ -212,14 +213,19 @@ def main():
             import threads_post as tp
             res = tp.run(th_post); record("threads", slug, th_post, res, kst); out["threads"] = res
     if use_yt:
-        if posted("yt", slug):
-            out["yt"] = "이미 게시됨(건너뜀)"
-        else:
-            import yt_post as yt
+        import yt_post as yt
+        qfile = f"{ROOT}/yt/queue/{kst:%Y-%m-%d}-{slug}.json"
+        if posted("yt", slug) or os.path.exists(qfile):
+            out["yt"] = "이미 게시됨/대기 중(건너뜀)"
+        elif yt.creds():  # 토큰이 있는 곳이면 바로 업로드
             try:
                 res = yt.run(yt_post); record("yt", slug, yt_post, res, kst); out["yt"] = res
             except Exception as e:  # 유튜브 실패가 인스타·Threads 기록을 막지 않게
                 out["yt_error"] = str(e)[:300]
+        else:  # 클라우드 세션: 대기열에 넣으면 main push 때 GitHub Actions 가 업로드
+            os.makedirs(os.path.dirname(qfile), exist_ok=True)
+            json.dump(yt_post, open(qfile, "w"), ensure_ascii=False, indent=1)
+            out["yt"] = f"대기열에 넣음({os.path.basename(qfile)}): main 에 push 하면 Actions 가 업로드"
     for q in glob.glob(f"{ROOT}/queue/*-{slug}.json"):  # 옛 Threads 대기열의 같은 상품 제거
         os.remove(q); out.setdefault("removed_from_queue", []).append(os.path.basename(q))
     import build_dm_map, build_site

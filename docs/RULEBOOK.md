@@ -113,7 +113,7 @@
 | 제목·설명 기본값: 인스타 캡션 훅 줄 + #Shorts, 설명은 훅+✔3줄+모음 번호+해시태그 | spec 의 yt_title·yt_description 으로 바꿀 수 있음 |
 | 채널 프로필 링크 = 상품 모음 페이지 | 쇼츠에서 눌리는 유일한 링크 경로 |
 
-- post_both 는 환경 변수 YT_REFRESH_TOKEN 이 있을 때만 유튜브도 올립니다. `--only yt` 로 유튜브만 따로 올릴 수 있습니다. 유튜브가 실패해도 인스타·Threads 기록은 그대로 남습니다.
+- post_both 는 유튜브용 `yt/queue/<날짜>-<slug>.json` 을 만들고, 기록과 함께 **main 에 push 하면 GitHub Actions(yt-upload)가 GitHub 시크릿으로 업로드**합니다(토큰은 컨테이너·저장소에 두지 않음). `--only yt` 로 유튜브만, spec `"skip_yt": true` 로 유튜브 빼기. 유튜브가 실패해도 인스타·Threads 기록은 그대로 남습니다.
 - API 검토(audit) 통과 전에는 유튜브가 업로드를 '비공개'로 잠급니다. 결과의 privacy 로 확인합니다.
 
 ## 5. 바뀐 점 기록
