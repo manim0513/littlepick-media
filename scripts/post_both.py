@@ -36,6 +36,21 @@ STYLE_LEN = {"A": (210, 270), "B": (150, 240), "C": (150, 240), "E": (150, 240)}
 FAKE_USE = r"써봤|써보니|써 보니|써봤는데|내돈내산|우리 아기|우리 애|우리 딸|우리 아들|우리 집 애|직접 사서|저는 이거|제가 써|하나만 끼고|매일 쓰는"
 DATE_MARK = r"기준\)|\(\s*\d{1,2}\s*/\s*\d{1,2}|오늘 기준"
 AD_WORDS = r"파트너스|광고|협찬|수수료|제공받"
+LINK_RE = r"https://link\.coupang\.com/a/[A-Za-z0-9]+"  # 쿠팡 파트너스 단축 링크(내 계정에서 만든 것)
+
+
+def check_link(slug, link, no, ig_caption):
+    """수익 집계 보호: 파트너스 단축 링크 형식, catalog 링크와 일치, 캡션 번호와 모음 페이지 번호 일치."""
+    err = []
+    if not re.fullmatch(LINK_RE, link or ""):
+        err.append(f"coupang_link 가 파트너스 단축 링크(link.coupang.com/a/...)가 아니에요: {link}")
+    cat = json.load(open(f"{ROOT}/data/catalog.json")).get(slug, {})
+    if cat.get("link") and cat["link"] != link:
+        err.append(f"coupang_link 가 data/catalog.json 의 {slug} 링크와 달라요(모음 페이지·DM 링크가 어긋나요)")
+    nums = re.findall(r"프로필 링크에서 (\d+)번", ig_caption)
+    if any(int(n) != no for n in nums):
+        err.append(f"인스타 캡션 번호({', '.join(nums)}번)가 모음 페이지 번호({no}번)와 달라요")
+    return err
 
 
 def recent_threads(n):
@@ -185,6 +200,7 @@ def main():
         th_post["style"] = spec["style"]  # docs/RULEBOOK.md 형식 순환 기록
     err = check_rules(ig_post["caption"], th_post["text"], th_post["reply"], link,
                       spec.get("style"), only)
+    err += check_link(slug, link, no, ig_post["caption"])
     use_yt = only in (None, "yt") and not spec.get("skip_yt")  # 유튜브는 기본 포함
     if use_yt:
         title, desc, tags = yt_from_ig(ig_post["caption"], no, spec)
