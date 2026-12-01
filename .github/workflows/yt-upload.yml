@@ -1,0 +1,32 @@
+name: 유튜브 쇼츠 업로드
+
+on:
+  push:
+    branches: [main]
+    paths: ["yt/queue/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: yt-upload
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    env:
+      YT_CREDENTIALS: ${{ secrets.YT_CREDENTIALS }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 대기열 업로드
+        run: python3 scripts/yt_queue.py
+      - name: 기록 저장
+        run: |
+          git config user.name "littlepick-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A yt
+          git diff --cached --quiet && exit 0
+          git commit -m "유튜브 쇼츠 업로드 기록"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
