@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """규칙: docs/RULEBOOK.md
-같은 영상 하나를 인스타 릴스 + Threads 에 함께 게시하고 기록까지 정리.
+같은 영상 하나를 인스타 릴스 + Threads (+ 유튜브 쇼츠) 에 함께 게시하고 기록까지 정리.
 
-사용: post_both.py specs/both/<slug>.json [--only ig|threads] [--dry-run]
+사용: post_both.py specs/both/<slug>.json [--only ig|threads|yt] [--dry-run]
+유튜브는 환경 변수 YT_REFRESH_TOKEN 이 있을 때만 함께 올림(없으면 인스타·Threads 만, 예전과 같음).
 spec 예:
 {
  "slug": "sleep-vest",
@@ -11,7 +12,9 @@ spec 예:
  "style": "A",
  "ig_caption": "링크 필요하시면 댓글 하나만 남겨주세요 💛\n👉 프로필 링크에서 {no}번\n...",
  "threads_text": "...반말 본문, 링크 없이...",
- "threads_reply": "이 포스팅은 쿠팡 파트너스 활동의 일환으로,\n이에 따른 일정액의 수수료를 제공받습니다.\n{link}"
+ "threads_reply": "이 포스팅은 쿠팡 파트너스 활동의 일환으로,\n이에 따른 일정액의 수수료를 제공받습니다.\n{link}",
+ "yt_title": "(선택) 쇼츠 제목 100자 이내. 없으면 인스타 캡션 훅 줄 + #Shorts",
+ "yt_description": "(선택) 없으면 훅 + ✔3줄 + '채널 프로필 링크 → 상품 모음 {no}번' + 해시태그"
 }
 - {no}: data/catalog.json 의 상품 번호(없으면 새 번호를 미리 붙임), {link}: coupang_link.
 - 영상은 main 의 GitHub Pages 주소여야 함(브랜치 raw 주소는 브랜치가 지워지면 끊김).
@@ -99,6 +102,37 @@ def check_rules(ig_caption, th_text, th_reply, link, style=None, only=None):
     return err
 
 
+def yt_from_ig(caption, no, spec):
+    """유튜브 쇼츠 제목·설명. 쇼츠는 설명·댓글 링크가 안 눌려서 링크 대신 프로필 모음 페이지 번호로 안내."""
+    lines = [ln.strip() for ln in caption.strip().splitlines() if ln.strip()]
+    body = [ln for ln in lines[2:] if not ln.startswith("#")]
+    hook = body[0] if body else lines[0]
+    title = spec.get("yt_title") or f"{hook} #Shorts"
+    checks = [ln for ln in lines if ln.startswith("✔")]
+    tags = [t for t in re.findall(r"#(\S+)", lines[-1])] if lines[-1].startswith("#") else []
+    desc = spec.get("yt_description") or "\n".join(
+        [hook, ""] + checks + ["", f"👉 상품 정보는 채널 프로필 링크 → 상품 모음 {no}번", "",
+                               " ".join(["#Shorts"] + [f"#{t}" for t in tags])])
+    return title.replace("{no}", str(no)), desc.replace("{no}", str(no)), tags
+
+
+def check_yt(title, desc):
+    """docs/RULEBOOK.md 5장 유튜브 쇼츠 규칙."""
+    err = []
+    if len(title) > 100:
+        err.append(f"유튜브 제목이 100자를 넘어요({len(title)}자)")
+    for name, t in (("제목", title), ("설명", desc)):
+        if re.search(r"https?://|link\.coupang", t):
+            err.append(f"유튜브 {name}에 링크가 있어요(쇼츠는 안 눌림, 프로필 모음 페이지 번호로)")
+        if re.search(DATE_MARK, t):
+            err.append(f"유튜브 {name}에 기준 날짜 표기가 있어요")
+        if re.search(FAKE_USE, t):
+            err.append(f"유튜브 {name}이 써본 척처럼 보여요")
+    if re.search(AD_WORDS, title):
+        err.append("유튜브 제목에 광고·파트너스 언급이 있어요(유료 광고 표시는 자동으로 켜져요)")
+    return err
+
+
 def catalog_no(slug, save=True):
     path = f"{ROOT}/data/catalog.json"
     cat = json.load(open(path))
@@ -111,13 +145,16 @@ def catalog_no(slug, save=True):
     return cat[slug]["no"]
 
 
+BASE = {"ig": "ig/posts", "threads": "posts", "yt": "yt/posts"}
+
+
 def posted(kind, slug):
-    base = f"{ROOT}/ig/posts" if kind == "ig" else f"{ROOT}/posts"
+    base = f"{ROOT}/{BASE[kind]}"
     return sorted(glob.glob(f"{base}/*-{slug}/result.json"))
 
 
 def record(kind, slug, post, res, kst):
-    base = f"{ROOT}/ig/posts" if kind == "ig" else f"{ROOT}/posts"
+    base = f"{ROOT}/{BASE[kind]}"
     d = f"{base}/{kst:%Y-%m-%d}-{slug}"
     os.makedirs(d, exist_ok=True)
     json.dump(post, open(f"{d}/post.json", "w"), ensure_ascii=False, indent=1)
@@ -147,12 +184,19 @@ def main():
         th_post["style"] = spec["style"]  # docs/RULEBOOK.md 형식 순환 기록
     err = check_rules(ig_post["caption"], th_post["text"], th_post["reply"], link,
                       spec.get("style"), only)
+    use_yt = only == "yt" or (only is None and bool(os.environ.get("YT_REFRESH_TOKEN")))
+    if use_yt:
+        title, desc, tags = yt_from_ig(ig_post["caption"], no, spec)
+        yt_post = {"title": title, "description": desc, "tags": list(dict.fromkeys(tags + ["육아템", "육아"])),
+                   "video_url": url, "privacy": spec.get("yt_privacy", "public"),
+                   "comment": th_post["reply"], "coupang_link": link}
+        err = (err if only != "yt" else []) + check_yt(title, desc)
     if err:
         sys.exit("규칙 위반으로 멈춰요:\n- " + "\n- ".join(err))
     out = {"slug": slug, "no": no}
     kst = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=9)
     if dry:
-        out.update(ig=ig_post, threads=th_post)
+        out.update(ig=ig_post, threads=th_post, **({"yt": yt_post} if use_yt else {}))
         print(json.dumps(out, ensure_ascii=False, indent=1)); return
     if only in (None, "ig"):
         if posted("ig", slug):
@@ -167,11 +211,20 @@ def main():
         else:
             import threads_post as tp
             res = tp.run(th_post); record("threads", slug, th_post, res, kst); out["threads"] = res
+    if use_yt:
+        if posted("yt", slug):
+            out["yt"] = "이미 게시됨(건너뜀)"
+        else:
+            import yt_post as yt
+            try:
+                res = yt.run(yt_post); record("yt", slug, yt_post, res, kst); out["yt"] = res
+            except Exception as e:  # 유튜브 실패가 인스타·Threads 기록을 막지 않게
+                out["yt_error"] = str(e)[:300]
     for q in glob.glob(f"{ROOT}/queue/*-{slug}.json"):  # 옛 Threads 대기열의 같은 상품 제거
         os.remove(q); out.setdefault("removed_from_queue", []).append(os.path.basename(q))
     import build_dm_map, build_site
     build_dm_map.build(); build_site.main()
-    subprocess.run(["git", "-C", ROOT, "add", "-A", "ig", "posts", "queue", "data", "index.html"], check=False)
+    subprocess.run(["git", "-C", ROOT, "add", "-A", "ig", "posts", "yt", "queue", "data", "index.html"], check=False)
     print(json.dumps(out, ensure_ascii=False))
 
 
