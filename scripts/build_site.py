@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """프로필 링크용 상품 모음 페이지(index.html) 생성.
-data/catalog.json(slug → name, desc, link, no) 중 이미 게시된(posts/, ig/posts/) 상품만, 최신순으로.
+data/catalog.json(slug → name, desc, link, no) 중 이미 게시된(posts/, ig/posts/) 상품만, 번호 큰 순(새 상품이 위)으로.
 no = 상품 고유 번호(처음 게시된 순서로 한 번 붙으면 바뀌지 않음). 인스타 캡션의 "프로필 링크에서 N번"에 씀.
 썸네일: thumbs/<slug>.jpg
 """
@@ -25,11 +25,8 @@ def main():
         if not cat[slug].get("no"):
             cat[slug]["no"] = nxt; nxt += 1
     json.dump(cat, open(f"{ROOT}/data/catalog.json", "w"), ensure_ascii=False, indent=1)
-    posted = []
-    for d in reversed(dirs):
-        slug = d[11:]
-        if slug in cat and slug not in posted:
-            posted.append(slug)
+    # 번호 큰 순(= 새로 소개한 순). 같은 상품을 다시 올려도 자리가 바뀌지 않아 번호 순서가 항상 일정함
+    posted = sorted({d[11:] for d in dirs if d[11:] in cat}, key=lambda s: -cat[s]["no"])
     cards = []
     for s in posted:
         c = cat[s]; thumb = f"thumbs/{s}.jpg" if os.path.exists(f"{ROOT}/thumbs/{s}.jpg") else ""
@@ -56,7 +53,7 @@ h1{{font-size:24px;margin:8px 0 4px}}h1 em{{font-style:normal;background:linear-
 footer{{margin-top:24px;font-size:13px;color:var(--sub)}}footer a{{color:inherit}}
 </style></head><body><main>
 <h1>리틀픽 <em>추천템 모음</em></h1>
-<p class="sub">스레드·인스타에서 소개한 육아·생활템을 최신순으로 모았어요. 게시물에 적힌 번호로 찾아보세요.</p>
+<p class="sub">스레드·인스타에서 소개한 육아·생활템을 새로 소개한 순서(번호 큰 순)로 모았어요. 게시물에 적힌 번호로 찾아보세요.</p>
 <p class="ad">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 {chr(10).join(cards)}
 <footer><a href="https://www.instagram.com/littlepicks.life/">Instagram</a> · <a href="https://www.threads.com/@littlepicks.life">Threads</a> @littlepicks.life</footer>
