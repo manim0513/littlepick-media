@@ -1,0 +1,107 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 20,
+  "volume": 0.14
+ },
+ "hook": "겨울 산책길\n장갑 자꾸 벗죠?",
+ "lines": [
+  {
+   "say": "겨울 산책길에 / 장갑 자꾸 벗죠?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/handlebar-muff-1.mp4",
+     "start": 0.5
+    }
+   ]
+  },
+  {
+   "say": "손잡이 미끄럽다고 / 벗어버리고, / 잃어버리고요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-handlebar-muff/7.jpg",
+     "layout": "card"
+    },
+    {
+     "image": "/tmp/claude-0/prod-handlebar-muff/4.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "그래서 요즘은 / 손잡이에 끼우는 / 핸드머프를 많이 써요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/handlebar-muff-1.mp4",
+     "start": 2.5
+    },
+    {
+     "image": "/tmp/claude-0/prod-handlebar-muff/3.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "손만 쏙 넣으면 / 장갑 없이도 / 따뜻해요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/handlebar-muff-1.mp4",
+     "start": 4.3
+    }
+   ]
+  },
+  {
+   "say": "입구는 뽀글이라 / 바람이 / 덜 들어오고,",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-handlebar-muff/1.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/handlebar-muff-1.mp4",
+     "start": 6
+    }
+   ]
+  },
+  {
+   "say": "킥보드, 자전거, 유모차 / 손잡이에 / 다 끼울 수 있어요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-handlebar-muff/2.jpg",
+     "layout": "card"
+    },
+    {
+     "image": "/tmp/claude-0/prod-handlebar-muff/5.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "유아 방한장갑 / 랭킹 1위, / 가격은 1만원대예요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-handlebar-muff/8.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/handlebar-muff-1.mp4",
+     "start": 1.5
+    }
+   ]
+  },
+  {
+   "say": "궁금하시면 / 댓글 남겨주세요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-handlebar-muff/6.jpg",
+     "layout": "card"
+    }
+   ]
+  }
+ ],
+ "flow_prompts": [
+  "handlebar-muff-2 ref pink: mom hands in muffs pushing stroller, snowy park"
+ ]
+}
