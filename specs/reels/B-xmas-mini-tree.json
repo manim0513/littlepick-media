@@ -1,0 +1,108 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 20,
+  "volume": 0.14
+ },
+ "hook": "큰 트리 부담되면\n미니트리 어떠세요?",
+ "lines": [
+  {
+   "say": "큰 트리 부담되면, / 미니트리 어떠세요?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-mini-tree-1.mp4",
+     "start": 0.3
+    }
+   ]
+  },
+  {
+   "say": "거실에 큰 트리 두면 / 자리도 차지하고 / 치우기도 번거롭죠.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-mini-tree-2.mp4",
+     "start": 0.3
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-mini-tree-1.mp4",
+     "start": 2.0
+    }
+   ]
+  },
+  {
+   "say": "그래서 요즘은 / 식탁이나 아이 방에 / 미니트리를 많이 둬요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-xmas-mini-tree/1.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-mini-tree-1.mp4",
+     "start": 3.5
+    }
+   ]
+  },
+  {
+   "say": "전구랑 장식이 / 다 들어있는 풀세트라 / 따로 살 게 없어요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-xmas-mini-tree/2.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-mini-tree-1.mp4",
+     "start": 5.0
+    }
+   ]
+  },
+  {
+   "say": "아이랑 같이 / 오너먼트를 달면 / 그게 또 추억이 되고요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-mini-tree-1.mp4",
+     "start": 6.2
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-mini-tree-1.mp4",
+     "start": 1.2
+    }
+   ]
+  },
+  {
+   "say": "밤에 불을 끄면 / 아이 방이 / 은은하게 반짝여요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-mini-tree-2.mp4",
+     "start": 2.5
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-mini-tree-2.mp4",
+     "start": 5.0
+    }
+   ]
+  },
+  {
+   "say": "가격은 1만원대라 / 부담도 없어요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-xmas-mini-tree/1.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-mini-tree-2.mp4",
+     "start": 6.5
+    }
+   ]
+  },
+  {
+   "say": "궁금하시면 / 댓글 남겨주세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-mini-tree-2.mp4",
+     "start": 4.0
+    }
+   ]
+  }
+ ]
+}

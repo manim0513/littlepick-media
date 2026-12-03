@@ -1,0 +1,108 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 20,
+  "volume": 0.14
+ },
+ "hook": "크리스마스 사진\n내복 한 벌로 끝",
+ "lines": [
+  {
+   "say": "크리스마스 사진, / 내복 한 벌로 끝내세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-pajama-1.mp4",
+     "start": 0.3
+    }
+   ]
+  },
+  {
+   "say": "사진 찍으려고 / 비싼 옷 사면 / 한 번 입고 끝나잖아요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-xmas-pajama/2.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-pajama-1.mp4",
+     "start": 2.0
+    }
+   ]
+  },
+  {
+   "say": "루돌프 얼굴이 들어간 / 줄무늬 내복이라 / 그대로 포토존이 돼요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-xmas-pajama/1.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-pajama-1.mp4",
+     "start": 1.0
+    }
+   ]
+  },
+  {
+   "say": "면 100%라 / 사진 찍고 나서 / 잠옷으로 입혀요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-xmas-pajama/3.jpg",
+     "layout": "card"
+    },
+    {
+     "image": "/tmp/claude-0/prod-xmas-pajama/4.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "레드, 그린 두 가지라 / 형제 맞춤도 / 가능해요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-xmas-pajama/6.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-pajama-1.mp4",
+     "start": 3.5
+    }
+   ]
+  },
+  {
+   "say": "사이즈는 / 90부터 160까지 / 나와요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-xmas-pajama/5.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-pajama-1.mp4",
+     "start": 5.0
+    }
+   ]
+  },
+  {
+   "say": "가격은 / 1만원대 초반이에요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-xmas-pajama/1.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-pajama-1.mp4",
+     "start": 6.3
+    }
+   ]
+  },
+  {
+   "say": "궁금하시면 / 댓글 남겨주세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-pajama-1.mp4",
+     "start": 4.5
+    }
+   ]
+  }
+ ]
+}

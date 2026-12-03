@@ -1,0 +1,108 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 20,
+  "volume": 0.14
+ },
+ "hook": "크리스마스까지\n매일 하나씩 열어요",
+ "lines": [
+  {
+   "say": "크리스마스까지, / 매일 하나씩 열어요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/advent-calendar-1.mp4",
+     "start": 0.3
+    }
+   ]
+  },
+  {
+   "say": "크리스마스 언제 오냐고 / 아이가 매일 / 물어보지 않나요?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/advent-calendar-1.mp4",
+     "start": 2.0
+    },
+    {
+     "image": "/tmp/claude-0/prod-advent-calendar/7.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "이럴 때 / 어드벤트 캘린더가 / 딱이에요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-advent-calendar/2.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/advent-calendar-1.mp4",
+     "start": 3.5
+    }
+   ]
+  },
+  {
+   "say": "1부터 24까지 / 칸을 하나씩 열면 / 블록 부품이 나와요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/advent-calendar-1.mp4",
+     "start": 5.0
+    },
+    {
+     "image": "/tmp/claude-0/prod-advent-calendar/4.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "매일 조금씩 조립하면 / 크리스마스 기차가 / 완성돼요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-advent-calendar/3.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/advent-calendar-2.mp4",
+     "start": 0.5
+    }
+   ]
+  },
+  {
+   "say": "다 만든 기차는 / 아빠랑 같이 / 굴리며 놀 수 있어요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/advent-calendar-2.mp4",
+     "start": 2.5
+    },
+    {
+     "video": "/tmp/claude-0/flow/advent-calendar-2.mp4",
+     "start": 4.5
+    }
+   ]
+  },
+  {
+   "say": "가격은 4만원대, / 크리스마스 선물로도 / 좋아요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-advent-calendar/6.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/advent-calendar-2.mp4",
+     "start": 6.3
+    }
+   ]
+  },
+  {
+   "say": "궁금하시면 / 댓글 남겨주세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/advent-calendar-1.mp4",
+     "start": 6.5
+    }
+   ]
+  }
+ ]
+}
