@@ -252,7 +252,7 @@ def main():
         os.remove(q); out.setdefault("removed_from_queue", []).append(os.path.basename(q))
     import build_dm_map, build_site
     build_dm_map.build(); build_site.main()
-    subprocess.run(["git", "-C", ROOT, "add", "-A", "ig", "posts", "yt", "queue", "data", "index.html"], check=False)
+    subprocess.run(["git", "-C", ROOT, "add", "-A", "ig", "posts", "yt", "queue", "data", "thumbs", "index.html"], check=False)
     print(json.dumps(out, ensure_ascii=False))
 
 
