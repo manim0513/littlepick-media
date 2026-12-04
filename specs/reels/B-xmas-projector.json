@@ -1,0 +1,108 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 20,
+  "volume": 0.14
+ },
+ "hook": "불 끄면\n방이 크리스마스로",
+ "lines": [
+  {
+   "say": "불을 끄면, / 방 전체가 / 크리스마스로 바뀌어요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-projector-1.mp4",
+     "start": 0.3
+    }
+   ]
+  },
+  {
+   "say": "트리 꾸미기는 / 자리도 차지하고 / 손도 많이 가죠.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-projector-2.mp4",
+     "start": 0.3
+    },
+    {
+     "image": "/tmp/claude-0/prod-xmas-projector/2.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "이럴 땐 / 크리스마스 무드 / 프로젝터 하나면 돼요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-xmas-projector/1.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-projector-2.mp4",
+     "start": 2.0
+    }
+   ]
+  },
+  {
+   "say": "눈꽃, 루돌프, 산타가 / 천장 가득 / 펼쳐져요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-projector-1.mp4",
+     "start": 2.0
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-projector-2.mp4",
+     "start": 4.0
+    }
+   ]
+  },
+  {
+   "say": "빙글빙글 돌아가서 / 아이들이 / 손으로 따라가며 놀아요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-projector-1.mp4",
+     "start": 4.0
+    },
+    {
+     "image": "/tmp/claude-0/prod-xmas-projector/3.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "잠들기 전에 켜두면 / 수면등으로도 / 딱이에요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-projector-1.mp4",
+     "start": 5.5
+    },
+    {
+     "image": "/tmp/claude-0/prod-xmas-projector/4.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "가격은 / 1만원도 안 돼요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-xmas-projector/1.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-projector-2.mp4",
+     "start": 6.2
+    }
+   ]
+  },
+  {
+   "say": "궁금하시면 / 댓글 남겨주세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-projector-1.mp4",
+     "start": 6.3
+    }
+   ]
+  }
+ ]
+}

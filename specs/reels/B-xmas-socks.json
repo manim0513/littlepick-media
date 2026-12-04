@@ -1,0 +1,108 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 20,
+  "volume": 0.14
+ },
+ "hook": "크리스마스 양말\n5켤레에 만원 안 돼요",
+ "lines": [
+  {
+   "say": "크리스마스 양말, / 다섯 켤레에 / 만 원도 안 돼요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-socks-1.mp4",
+     "start": 0.3
+    }
+   ]
+  },
+  {
+   "say": "크리스마스 사진 찍을 때 / 발끝까지 / 맞추고 싶지 않나요?",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-xmas-socks/1.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-socks-1.mp4",
+     "start": 1.5
+    }
+   ]
+  },
+  {
+   "say": "산타, 눈사람, 루돌프가 / 들어간 양말이 / 다섯 켤레 세트예요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-xmas-socks/2.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-socks-1.mp4",
+     "start": 0.8
+    }
+   ]
+  },
+  {
+   "say": "색이 다 달라서 / 형제끼리 / 골라 신기 좋아요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-xmas-socks/3.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-socks-1.mp4",
+     "start": 2.5
+    }
+   ]
+  },
+  {
+   "say": "포장 상자도 예뻐서 / 작은 선물로 / 나눠주기도 좋고요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-xmas-socks/1.jpg",
+     "layout": "card"
+    },
+    {
+     "image": "/tmp/claude-0/prod-xmas-socks/3.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "12월 내내 / 매일 바꿔 신으면 / 그것도 재미예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-socks-1.mp4",
+     "start": 3.3
+    },
+    {
+     "image": "/tmp/claude-0/prod-xmas-socks/2.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "가격은 / 1만원도 안 돼요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-xmas-socks/1.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-socks-1.mp4",
+     "start": 1.0
+    }
+   ]
+  },
+  {
+   "say": "궁금하시면 / 댓글 남겨주세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-socks-1.mp4",
+     "start": 2.0
+    }
+   ]
+  }
+ ]
+}

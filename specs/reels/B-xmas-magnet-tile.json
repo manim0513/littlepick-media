@@ -1,0 +1,108 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 20,
+  "volume": 0.14
+ },
+ "hook": "크리스마스 선물\n집중력까지 챙기는 법",
+ "lines": [
+  {
+   "say": "크리스마스 선물, / 집중력까지 / 챙겨보세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-magnet-tile-1.mp4",
+     "start": 0.3
+    }
+   ]
+  },
+  {
+   "say": "금방 질리는 장난감 말고 / 오래 가지고 놀 걸 / 찾고 계시죠?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-magnet-tile-2.mp4",
+     "start": 0.3
+    },
+    {
+     "image": "/tmp/claude-0/prod-xmas-magnet-tile/1.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "요즘은 / 크리스마스 마그네틱타일을 / 많이 골라요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-xmas-magnet-tile/3.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-magnet-tile-1.mp4",
+     "start": 2.0
+    }
+   ]
+  },
+  {
+   "say": "자석이라 / 툭 붙이기만 하면 / 집이 뚝딱 완성돼요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-magnet-tile-1.mp4",
+     "start": 3.5
+    },
+    {
+     "image": "/tmp/claude-0/prod-xmas-magnet-tile/6.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "벽난로, 굴뚝, 창문 그림이 / 들어 있어서 / 크리스마스 마을이 돼요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-xmas-magnet-tile/4.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-magnet-tile-2.mp4",
+     "start": 2.0
+    }
+   ]
+  },
+  {
+   "say": "형제가 같이 / 높이 쌓으면서 / 한참 놀아요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-magnet-tile-2.mp4",
+     "start": 4.0
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-magnet-tile-2.mp4",
+     "start": 6.0
+    }
+   ]
+  },
+  {
+   "say": "보관함까지 있고 / 가격은 / 1만원대예요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-xmas-magnet-tile/2.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-magnet-tile-1.mp4",
+     "start": 5.0
+    }
+   ]
+  },
+  {
+   "say": "궁금하시면 / 댓글 남겨주세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-magnet-tile-1.mp4",
+     "start": 6.3
+    }
+   ]
+  }
+ ]
+}
