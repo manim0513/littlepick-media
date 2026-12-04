@@ -6,10 +6,40 @@
 ig/posts/*/post.json(coupang_link) + result.json(media_id) + data/catalog.json(이름) + thumbs/<slug>.jpg
 새 릴스를 게시한 뒤 이 스크립트를 돌리고 main 에 push 하면 1~2분 뒤 반영됨.
 """
-import glob, json, os
+import glob, io, json, os, subprocess, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = "https://manim0513.github.io/littlepick-media"
+
+
+def ensure_thumb(slug):
+    """DM 카드 사진(thumbs/<slug>.jpg)이 없으면 만들어 둠. 성공하면 True.
+
+    1순위: products/<slug>.json 의 쿠팡 상품 사진 첫 장(자막 없는 깨끗한 사진)
+    2순위: videos/reels/<slug>.mp4 의 아래쪽(자막이 없는 부분) 한 장면
+    """
+    out = f"{ROOT}/thumbs/{slug}.jpg"
+    if os.path.exists(out):
+        return True
+    os.makedirs(f"{ROOT}/thumbs", exist_ok=True)
+    try:
+        from PIL import Image
+        g = json.load(open(f"{ROOT}/products/{slug}.json")).get("gallery") or []
+        if g:
+            url = f"https://thumbnail.coupangcdn.com/thumbnails/remote/720x720ex/{g[0]}"
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            im = Image.open(io.BytesIO(urllib.request.urlopen(req, timeout=30).read())).convert("RGB")
+            w, h = im.size; s = min(w, h)
+            im = im.crop(((w - s) // 2, (h - s) // 2, (w + s) // 2, (h + s) // 2)).resize((400, 400))
+            im.save(out, quality=90)
+            return True
+    except Exception:
+        pass
+    video = f"{ROOT}/videos/reels/{slug}.mp4"
+    if os.path.exists(video):
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "4", "-i", video, "-frames:v", "1",
+                        "-vf", "crop=1080:1080:0:840,scale=400:400", out], check=False)
+    return os.path.exists(out)
 
 
 def build():
@@ -30,7 +60,7 @@ def build():
         slug = os.path.basename(d.rstrip("/")).split("-", 3)[-1]  # 2026-11-27-<slug>
         info = catalog.get(slug, {})
         e = {"slug": slug, "name": info.get("name") or "추천 제품", "link": link}
-        if os.path.exists(f"{ROOT}/thumbs/{slug}.jpg"):
+        if ensure_thumb(slug):
             e["image"] = f"{PAGES}/thumbs/{slug}.jpg"
         if post.get("dm_keyword"):
             e["keyword"] = post["dm_keyword"]
