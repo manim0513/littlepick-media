@@ -67,7 +67,7 @@ def clip_frames(shot, dur):
     BW, BH = int(W * 1.25), int(H * 1.25)
     sp = shot.get("speed", 1.0)
     vf = (f"setpts=PTS/{sp},fps={FPS},scale={BW}:{BH}:force_original_aspect_ratio=increase,crop={BW}:{BH},"
-          f"eq=saturation=1.08:contrast=1.04")
+          f"eq=saturation=1.08:contrast=1.04,unsharp=5:5:0.8:5:5:0.0")
     pr = subprocess.Popen(["ffmpeg", "-loglevel", "quiet", "-ss", str(shot.get("start", 0)), "-i", shot["video"],
                            "-t", str((dur + 0.5) * sp), "-vf", vf, "-an", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
                           stdout=subprocess.PIPE)
@@ -96,8 +96,10 @@ def camera(plate, shot, p, t):
     elif mv == "right": z = 1.06; ox = -0.05 * (0.5 - p)
     elif mv == "punch":  # 처음 0.15초 크게 들어왔다가 안착
         k = min(1, t / 0.18); z = 1.18 - 0.12 * (1 - (1 - k) ** 3) + 0.03 * p
+    z *= shot.get("zoom", 1.0)  # 디테일 컷: 같은 클립의 다른 부분을 확대해 새 장면처럼
     cw = W * (BW / (W * 1.25)) / z; ch = H * (BH / (H * 1.25)) / z
-    cx = BW / 2 + ox * BW; cy = BH / 2
+    cx = BW * shot.get("cx", 0.5) + ox * BW; cy = BH * shot.get("cy", 0.5)
+    cx = min(max(cx, cw / 2), BW - cw / 2); cy = min(max(cy, ch / 2), BH - ch / 2)
     if shot.get("shake") and t < 0.35:
         a = (0.35 - t) / 0.35 * 18
         cx += a * math.sin(t * 90); cy += a * math.cos(t * 70)
