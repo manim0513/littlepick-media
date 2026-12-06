@@ -1,0 +1,108 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 20,
+  "volume": 0.14
+ },
+ "hook": "아이 첫 카메라\n크리스마스 선물로",
+ "lines": [
+  {
+   "say": "아이가 자꾸 / 휴대폰으로 / 사진 찍겠다고 하나요?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-camera-1.mp4",
+     "start": 0.2
+    }
+   ]
+  },
+  {
+   "say": "아이 손에 꼭 맞는 / 첫 카메라를 / 쥐여줘 보세요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-kids-camera/1.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/kids-camera-1.mp4",
+     "start": 2.5
+    }
+   ]
+  },
+  {
+   "say": "사진도, 영상도 / 버튼 하나로 / 찍을 수 있어요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-camera-1.mp4",
+     "start": 4.5
+    },
+    {
+     "image": "/tmp/claude-0/prod-kids-camera/5.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "귀여운 프레임과 / 필터가 많아서 / 트리 앞 사진이 더 예뻐요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-camera-2.mp4",
+     "start": 0.3
+    },
+    {
+     "image": "/tmp/claude-0/prod-kids-camera/2.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "찍은 사진은 / 뒤쪽 화면으로 / 바로 같이 볼 수 있고요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-camera-2.mp4",
+     "start": 2.0
+    },
+    {
+     "video": "/tmp/claude-0/flow/kids-camera-2.mp4",
+     "start": 4.0
+    }
+   ]
+  },
+  {
+   "say": "메모리카드까지 / 함께 들어 있어요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-kids-camera/8.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/kids-camera-2.mp4",
+     "start": 5.5
+    }
+   ]
+  },
+  {
+   "say": "크리스마스 선물로 좋은 / 3만원대 / 키즈 카메라예요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-kids-camera/1.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/kids-camera-1.mp4",
+     "start": 5.8
+    }
+   ]
+  },
+  {
+   "say": "궁금하시면 / 댓글 남겨주세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-camera-2.mp4",
+     "start": 6.2
+    }
+   ]
+  }
+ ]
+}

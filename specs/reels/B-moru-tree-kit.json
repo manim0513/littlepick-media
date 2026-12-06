@@ -1,0 +1,117 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 20,
+  "volume": 0.14
+ },
+ "hook": "추운 주말엔\n모루트리 만들기",
+ "lines": [
+  {
+   "say": "추운 주말, / 아이랑 집에서 / 뭐 하고 노세요?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/moru-tree-kit-1.mp4",
+     "start": 0.2
+    }
+   ]
+  },
+  {
+   "say": "식탁에서 같이 만드는 / 미니 크리스마스 트리예요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-moru-tree-kit/1.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/moru-tree-kit-1.mp4",
+     "start": 1.8
+    }
+   ]
+  },
+  {
+   "say": "초록 모루를 / 감아서 / 층층이 쌓아 올려요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/moru-tree-kit-1.mp4",
+     "start": 3.0
+    },
+    {
+     "image": "/tmp/claude-0/prod-moru-tree-kit/6.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "진주알과 빨간 리본까지 / 달면 완성이에요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/moru-tree-kit-1.mp4",
+     "start": 5.0
+    },
+    {
+     "video": "/tmp/claude-0/flow/moru-tree-kit-1.mp4",
+     "start": 6.5
+    }
+   ]
+  },
+  {
+   "say": "엄마랑 이야기하면서 / 만들다 보면 / 시간이 금방 가요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/moru-tree-kit-1.mp4",
+     "start": 1.0
+    }
+   ]
+  },
+  {
+   "say": "만들기 영상도 / 함께 제공돼서 / 처음이어도 쉬워요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-moru-tree-kit/7.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/moru-tree-kit-2.mp4",
+     "start": 0.3
+    }
+   ]
+  },
+  {
+   "say": "다 만들면 / 아이 방에 두는 / 장식이 되고요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/moru-tree-kit-2.mp4",
+     "start": 2.0
+    },
+    {
+     "video": "/tmp/claude-0/flow/moru-tree-kit-2.mp4",
+     "start": 6.0
+    }
+   ]
+  },
+  {
+   "say": "가격은 / 1만원대 초반이에요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-moru-tree-kit/1.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/moru-tree-kit-2.mp4",
+     "start": 3.5
+    }
+   ]
+  },
+  {
+   "say": "궁금하시면 / 댓글 남겨주세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/moru-tree-kit-1.mp4",
+     "start": 6.0
+    }
+   ]
+  }
+ ]
+}

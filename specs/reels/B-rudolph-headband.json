@@ -1,0 +1,117 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 20,
+  "volume": 0.14
+ },
+ "hook": "크리스마스 사진\n소품 하나면 돼요",
+ "lines": [
+  {
+   "say": "크리스마스 사진, / 소품 하나로 / 분위기가 달라져요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/rudolph-headband-1.mp4",
+     "start": 0.2
+    }
+   ]
+  },
+  {
+   "say": "반짝이는 / 빨간 사슴뿔 / 머리띠예요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-rudolph-headband/1.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/rudolph-headband-1.mp4",
+     "start": 1.5
+    }
+   ]
+  },
+  {
+   "say": "방울과 잎 장식이 / 달려 있어서 / 트리 앞에서 더 살아나요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/rudolph-headband-1.mp4",
+     "start": 3.0
+    },
+    {
+     "image": "/tmp/claude-0/prod-rudolph-headband/2.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "두 개 세트라 / 형제끼리 / 맞춰 쓰기 좋고요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/rudolph-headband-1.mp4",
+     "start": 4.2
+    },
+    {
+     "video": "/tmp/claude-0/flow/rudolph-headband-1.mp4",
+     "start": 2.2
+    }
+   ]
+  },
+  {
+   "say": "엄마랑 같이 써도 / 귀여워요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-rudolph-headband/2.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/rudolph-headband-1.mp4",
+     "start": 5.5
+    }
+   ]
+  },
+  {
+   "say": "파티 사진도, / 가족 사진도 / 이거 하나면 충분해요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/rudolph-headband-1.mp4",
+     "start": 5.0
+    }
+   ]
+  },
+  {
+   "say": "가벼운 머리띠라 / 아이 머리에 / 부담이 적어요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/rudolph-headband-1.mp4",
+     "start": 0.8
+    },
+    {
+     "image": "/tmp/claude-0/prod-rudolph-headband/1.jpg",
+     "layout": "card"
+    }
+   ]
+  },
+  {
+   "say": "2개 세트에 / 1만원도 안 돼요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-rudolph-headband/2.jpg",
+     "layout": "card"
+    },
+    {
+     "video": "/tmp/claude-0/flow/rudolph-headband-1.mp4",
+     "start": 6.3
+    }
+   ]
+  },
+  {
+   "say": "궁금하시면 / 댓글 남겨주세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/rudolph-headband-1.mp4",
+     "start": 3.6
+    }
+   ]
+  }
+ ]
+}
