@@ -108,6 +108,9 @@ def outlined(d, xy, text, f, fill, stroke):
     d.text(xy, text, font=f, fill=fill + (255,), stroke_width=stroke, stroke_fill=(0, 0, 0, 255))
 
 
+HIGHLIGHT = []
+
+
 def sub_layer(text):
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
     size = 80; f = ImageFont.truetype(SUB_FONT, size)
@@ -119,6 +122,11 @@ def sub_layer(text):
     ImageDraw.Draw(sh).text((x + 3, y + 5), text, font=f, fill=(0, 0, 0, 200), stroke_width=7, stroke_fill=(0, 0, 0, 200))
     layer.alpha_composite(sh.filter(ImageFilter.GaussianBlur(7)))
     d.text((x, y), text, font=f, fill=(255, 255, 255, 255), stroke_width=3, stroke_fill=(30, 30, 30, 230))
+    for kw in HIGHLIGHT:  # 가격·핵심 단어는 노란색으로 한 번 더 덮어 강조
+        i = text.find(kw)
+        if kw and i >= 0:
+            d.text((x + d.textlength(text[:i], font=f), y), kw, font=f, fill=(255, 214, 10, 255),
+                   stroke_width=3, stroke_fill=(30, 30, 30, 230))
     return layer
 
 
@@ -138,6 +146,7 @@ def hook_layer(text):
 # ---------- 조립 ----------
 def main(spec_path, out):
     spec = json.load(open(spec_path))
+    HIGHLIGHT[:] = spec.get("highlight", [])
     tmp = tempfile.mkdtemp()
     gap = spec.get("gap", 0.12)
     voice, rate = spec.get("voice", "ko-KR-SunHiNeural"), spec.get("rate", "+15%")
