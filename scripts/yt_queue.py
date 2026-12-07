@@ -5,7 +5,7 @@ post_both.py 가 유튜브 토큰이 없는 곳(클라우드 세션)에서는 yt
 그게 main 에 push 되면 Actions 가 GitHub 시크릿 YT_CREDENTIALS으로 올림.
 결과는 yt/posts/<날짜>-<slug>/{post,result}.json 에 기록하고 대기열 파일은 지움.
 """
-import datetime, glob, json, os, sys
+import datetime, glob, json, os, sys, urllib.error, urllib.request
 sys.path.insert(0, os.path.dirname(__file__))
 import yt_post
 
@@ -44,11 +44,13 @@ def check_comments(days=7):
         res = json.load(open(f))
         if res.get("privacy") != "public" or not res.get("video_id"):
             continue
+        r = urllib.request.Request(f"{yt_post.API}/commentThreads?part=id&maxResults=1&videoId={res['video_id']}",
+                                   headers={"Authorization": f"Bearer {tok}"})
         try:
-            yt_post.req("GET", f"{yt_post.API}/commentThreads?part=id&maxResults=1&videoId={res['video_id']}", tok)
-            state = "on"
-        except RuntimeError as e:
-            state = "off" if "commentsDisabled" in str(e) or "disabled comments" in str(e) else res.get("comments", "unknown")
+            urllib.request.urlopen(r, timeout=30); state = "on"
+        except urllib.error.HTTPError as e:
+            body = e.read().decode(errors="ignore")
+            state = "off" if "commentsDisabled" in body else res.get("comments", "unknown")
         if res.get("comments") != state:
             res["comments"] = state
             json.dump(res, open(f, "w"), ensure_ascii=False, indent=1)
