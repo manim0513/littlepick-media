@@ -1,0 +1,126 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 20,
+  "volume": 0.14
+ },
+ "hook": "1만원대 크리스마스\n쿠키 꾸미기 키트",
+ "lines": [
+  {
+   "say": "크리스마스에 / 아이랑 뭐 하고 놀지 / 고민되시죠?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/icing-cookie-kit-1.mp4",
+     "start": 0.2
+    }
+   ]
+  },
+  {
+   "say": "쿠키에 아이싱으로 / 직접 꾸미는 / 만들기 키트예요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-icing-cookie-kit/1.jpg",
+     "layout": "card",
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/icing-cookie-kit-2.mp4",
+     "start": 0.3,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "산타, 루돌프, 트리까지 / 모양이 여섯 가지라 / 고르는 재미가 있어요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-icing-cookie-kit/3.jpg",
+     "layout": "card",
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/icing-cookie-kit-2.mp4",
+     "start": 2.6,
+     "zoom": 1.2,
+     "cx": 0.42,
+     "cy": 0.5,
+     "move": "punch"
+    }
+   ]
+  },
+  {
+   "say": "짤주머니로 / 그림 그리듯 / 꾸미면 돼요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/icing-cookie-kit-1.mp4",
+     "start": 2.0,
+     "zoom": 1.2,
+     "cy": 0.6,
+     "move": "right"
+    },
+    {
+     "video": "/tmp/claude-0/flow/icing-cookie-kit-2.mp4",
+     "start": 5.0,
+     "move": "out"
+    }
+   ]
+  },
+  {
+   "say": "쿠키가 아이 손바닥만 해서 / 어린아이도 / 쉽게 꾸며요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/icing-cookie-kit-2.mp4",
+     "start": 3.8,
+     "zoom": 1.25,
+     "cx": 0.4,
+     "cy": 0.55,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "다 만들면 / 선물로 나눠 주기도 좋아요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/icing-cookie-kit-1.mp4",
+     "start": 4.9,
+     "move": "in"
+    },
+    {
+     "image": "/tmp/claude-0/prod-icing-cookie-kit/4.jpg",
+     "layout": "card",
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "1만원대로 / 크리스마스 체험 하나 끝.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/icing-cookie-kit-1.mp4",
+     "start": 6.2,
+     "zoom": 1.15,
+     "cy": 0.45,
+     "move": "left"
+    }
+   ]
+  },
+  {
+   "say": "궁금하시면 / 댓글 남겨주세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/icing-cookie-kit-2.mp4",
+     "start": 6.3,
+     "move": "in"
+    }
+   ]
+  }
+ ],
+ "highlight": [
+  "아이싱",
+  "여섯 가지",
+  "1만원대"
+ ]
+}

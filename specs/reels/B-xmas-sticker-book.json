@@ -1,0 +1,132 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 20,
+  "volume": 0.14
+ },
+ "hook": "1만원대 스티커북\n크리스마스 집꾸미기",
+ "lines": [
+  {
+   "say": "주말에 아이가 / 조용히 집중하는 / 놀이 찾으세요?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-sticker-book-1.mp4",
+     "start": 0.2
+    }
+   ]
+  },
+  {
+   "say": "스티커로 / 크리스마스 집을 / 꾸미는 스티커북이에요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-xmas-sticker-book/1.jpg",
+     "layout": "card",
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-sticker-book-1.mp4",
+     "start": 2.0,
+     "zoom": 1.2,
+     "cy": 0.65,
+     "move": "punch"
+    }
+   ]
+  },
+  {
+   "say": "작은 가구랑 선물, / 트리 스티커를 / 하나씩 붙여요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-sticker-book-1.mp4",
+     "start": 3.4,
+     "zoom": 1.3,
+     "cx": 0.5,
+     "cy": 0.7,
+     "move": "right"
+    },
+    {
+     "image": "/tmp/claude-0/prod-xmas-sticker-book/2.jpg",
+     "layout": "card",
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "손끝으로 / 하나씩 떼어 붙이느라 / 한참 집중해요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-sticker-book-1.mp4",
+     "start": 1.0,
+     "zoom": 1.25,
+     "cx": 0.5,
+     "cy": 0.72,
+     "move": "punch"
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-sticker-book-1.mp4",
+     "start": 4.2,
+     "zoom": 1.1,
+     "move": "left"
+    }
+   ]
+  },
+  {
+   "say": "다 붙이면 / 입체감 있는 / 미니어처 장면이 돼요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-xmas-sticker-book/2.jpg",
+     "layout": "card",
+     "move": "out"
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-sticker-book-1.mp4",
+     "start": 4.8,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "장식 하나 더 사는 대신 / 아이랑 같이 / 꾸며 보세요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-xmas-sticker-book/1.jpg",
+     "layout": "card",
+     "move": "out"
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-sticker-book-1.mp4",
+     "start": 7.0,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "1만원대 초반이라 / 작은 선물로도 좋아요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-sticker-book-1.mp4",
+     "start": 5.9,
+     "zoom": 1.15,
+     "cy": 0.5,
+     "move": "left"
+    }
+   ]
+  },
+  {
+   "say": "궁금하시면 / 댓글 남겨주세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-sticker-book-1.mp4",
+     "start": 6.8,
+     "move": "in"
+    }
+   ]
+  }
+ ],
+ "highlight": [
+  "크리스마스 집",
+  "미니어처",
+  "1만원대 초반"
+ ]
+}

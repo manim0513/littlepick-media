@@ -1,0 +1,122 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 20,
+  "volume": 0.14
+ },
+ "hook": "3만원 안 되는\n크리스마스 스노우볼",
+ "lines": [
+  {
+   "say": "아이 방에 / 크리스마스 분위기, / 하나로 내고 싶다면",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/snowball-orgel-1.mp4",
+     "start": 0.2
+    }
+   ]
+  },
+  {
+   "say": "흔들면 반짝이가 / 눈처럼 흩날리는 / 스노우볼 랜턴이에요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/snowball-orgel-2.mp4",
+     "start": 0.2,
+     "move": "in"
+    },
+    {
+     "image": "/tmp/claude-0/prod-snowball-orgel/1.jpg",
+     "layout": "card",
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "안에 산타가 들어 있고 / LED 불빛이 / 은은하게 켜져요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/snowball-orgel-1.mp4",
+     "start": 3.0,
+     "zoom": 1.2,
+     "cx": 0.6,
+     "cy": 0.6,
+     "move": "punch"
+    },
+    {
+     "video": "/tmp/claude-0/flow/snowball-orgel-2.mp4",
+     "start": 5.3,
+     "move": "out"
+    }
+   ]
+  },
+  {
+   "say": "책상이나 선반 위에 / 올려두기 / 딱 좋은 크기예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/snowball-orgel-2.mp4",
+     "start": 6.8,
+     "zoom": 1.1,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "오르골이라 / 잠들기 전에 / 같이 보기 좋아요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/snowball-orgel-1.mp4",
+     "start": 4.6,
+     "move": "in"
+    },
+    {
+     "image": "/tmp/claude-0/prod-snowball-orgel/7.jpg",
+     "layout": "card",
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "디자인도 / 여러 가지라 / 고르는 재미가 있어요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-snowball-orgel/3.jpg",
+     "layout": "card",
+     "move": "in"
+    },
+    {
+     "image": "/tmp/claude-0/prod-snowball-orgel/2.jpg",
+     "layout": "card",
+     "move": "out"
+    }
+   ]
+  },
+  {
+   "say": "3만원이 안 되는 / 크리스마스 선물이에요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/snowball-orgel-1.mp4",
+     "start": 6.0,
+     "zoom": 1.15,
+     "cy": 0.55,
+     "move": "left"
+    }
+   ]
+  },
+  {
+   "say": "궁금하시면 / 댓글 남겨주세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/snowball-orgel-2.mp4",
+     "start": 6.4,
+     "move": "in"
+    }
+   ]
+  }
+ ],
+ "highlight": [
+  "반짝이",
+  "LED 불빛",
+  "3만원이 안 되는"
+ ]
+}
