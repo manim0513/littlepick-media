@@ -127,6 +127,7 @@
 - 설정은 `accounts/accounts.json` 한 곳. 글·영상 규칙(0~4-1장)은 세 계정 모두 같습니다.
 - 게시: `post_both.py <spec> --account kitchen|home`. spec 은 `<계정>/specs/both/`, 상품 번호는 `<계정>/data/catalog.json`(계정마다 1번부터).
 - 키친·홈 토큰은 GitHub 시크릿(`THREADS_TOKEN_KITCHEN`, `IG_TOKEN_KITCHEN`, `YT_CREDENTIALS_KITCHEN`, 홈은 `_HOME`)에만 둡니다. 클라우드 세션에서 실행하면 `<계정>/outbox/` 에 요청만 남기고, main 에 push 하면 `post-account.yml` 이 게시·기록·push 합니다.
+- 예약 게시(클라우드 세션 없이): `post-account.yml` 이 키친 11:07·20:27, 홈 13:47·22:07(KST)에 `<계정>/specs/both/ready/<YYYYMMDD>-<n>-<slug>.json` 중 오늘 날짜까지의 맨 앞 하나를 꺼내 게시합니다. 제작 세션은 spec 을 ready 에 넣고 `<계정>/data/catalog.json` 에 상품(name, desc, link)을 넣은 뒤 main 에 push 하면 끝입니다. GitHub 예약 실행은 몇 분~수십 분 늦을 수 있습니다.
 - 같은 상품을 두 계정에 올리지 않습니다. 같은 날 세 계정 영상이 비슷한 구도·형식으로 겹치지 않게 합니다.
 - 모음 페이지: 육아 `/littlepick-media/`, 키친 `/littlepick-media/kitchen/`, 홈 `/littlepick-media/home/`.
 

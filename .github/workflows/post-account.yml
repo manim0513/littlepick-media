@@ -4,10 +4,17 @@ name: 키친·홈 게시
 # 여기서 계정별 GitHub 시크릿으로 인스타·Threads·유튜브에 게시하고 기록을 push 함.
 # 시크릿: THREADS_TOKEN_KITCHEN, IG_TOKEN_KITCHEN, YT_CREDENTIALS_KITCHEN (홈은 _HOME)
 
+# 정해진 시간에는 <계정>/specs/both/ready/ 맨 앞 영상을 꺼내 게시(클라우드 세션 없이).
+#   키친 11:07·20:27 KST, 홈 13:47·22:07 KST (GitHub 예약 실행은 몇 분~수십 분 늦을 수 있음)
 on:
   push:
     branches: [main]
     paths: ["kitchen/outbox/**", "home/outbox/**"]
+  schedule:
+    - cron: "7 2 * * *"    # 11:07 KST 키친
+    - cron: "27 11 * * *"  # 20:27 KST 키친
+    - cron: "47 4 * * *"   # 13:47 KST 홈
+    - cron: "7 13 * * *"   # 22:07 KST 홈
   workflow_dispatch:
 
 concurrency:
@@ -32,7 +39,13 @@ jobs:
           THREADS_TOKEN_HOME: ${{ secrets.THREADS_TOKEN_HOME }}
           IG_TOKEN_HOME: ${{ secrets.IG_TOKEN_HOME }}
           YT_CREDENTIALS_HOME: ${{ secrets.YT_CREDENTIALS_HOME }}
-        run: python3 scripts/post_outbox.py
+          SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          case "$SCHEDULE" in
+            "7 2 * * *"|"27 11 * * *") python3 scripts/post_outbox.py --take kitchen ;;
+            "47 4 * * *"|"7 13 * * *") python3 scripts/post_outbox.py --take home ;;
+            *) python3 scripts/post_outbox.py ;;
+          esac
       - name: 기록 저장
         if: always()
         run: |

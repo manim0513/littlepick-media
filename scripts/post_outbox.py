@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """키친·홈 게시 요청(<계정>/outbox/*.json)을 계정별 토큰으로 처리 (GitHub Actions: post-account.yml).
 
+--take <계정>: 예약 시간에 <계정>/specs/both/ready/ 의 맨 앞 spec(이름순, <YYYYMMDD>-<n>-<slug>.json)을
+  <계정>/specs/both/<slug>.json 으로 옮기고 요청 파일을 만든 뒤 바로 처리. 오늘 날짜보다 미래인 spec 은 꺼내지 않음.
 요청 파일: {"spec": "kitchen/specs/both/<slug>.json", "only": null|"ig"|"threads"|"yt"}
 계정 시크릿(THREADS_TOKEN_<X>, IG_TOKEN_<X>, YT_CREDENTIALS_<X>)을 THREADS_TOKEN, IG_TOKEN, YT_CREDENTIALS 로 넘겨
 post_both.py 를 돌림. 성공한 요청 파일은 지우고, 실패하면 남겨서 다음 push 때 다시 시도.
@@ -23,7 +25,30 @@ def subscribe_comments(token):
     print("댓글 웹훅 구독:", (r.stdout or r.stderr)[:200])
 
 
+def take(name):
+    """대기열 맨 앞 spec 을 꺼내 outbox 요청으로 만듦. 꺼낼 게 없으면 False."""
+    import datetime
+    acc = accounts.get(name)
+    kst = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=9)
+    ready = sorted(glob.glob(f"{acc['root']}/specs/both/ready/*.json"))
+    ready = [f for f in ready if os.path.basename(f)[:8] <= f"{kst:%Y%m%d}"]
+    if not ready:
+        print(f"[{name}] 게시할 영상이 대기열에 없어요"); return False
+    src = ready[0]
+    slug = json.load(open(src))["slug"]
+    dst = f"{acc['root']}/specs/both/{slug}.json"
+    subprocess.run(["git", "-C", ROOT, "mv", "-f", src, dst], check=True)
+    os.makedirs(f"{acc['root']}/outbox", exist_ok=True)
+    json.dump({"spec": os.path.relpath(dst, ROOT), "only": None},
+              open(f"{acc['root']}/outbox/{kst:%Y-%m-%d-%H%M}-{slug}.json", "w"), ensure_ascii=False, indent=1)
+    print(f"[{name}] 대기열에서 꺼냄: {os.path.basename(src)}")
+    return True
+
+
 def main():
+    args = sys.argv[1:]
+    if "--take" in args:
+        take(args[args.index("--take") + 1])
     fails = 0
     for name in ("kitchen", "home"):
         acc = accounts.get(name)
