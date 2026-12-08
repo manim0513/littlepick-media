@@ -5,6 +5,7 @@ name: 키친·홈 게시
 # 시크릿: THREADS_TOKEN_KITCHEN, IG_TOKEN_KITCHEN, YT_CREDENTIALS_KITCHEN (홈은 _HOME)
 
 # 정해진 시간에는 <계정>/specs/both/ready/ 맨 앞 영상을 꺼내 게시(클라우드 세션 없이).
+#   (수동 실행 때 보낼 게 없으면 계정별 토큰 점검만: 연결된 계정 이름 출력)
 #   키친 11:07·20:27 KST, 홈 13:47·22:07 KST (GitHub 예약 실행은 몇 분~수십 분 늦을 수 있음)
 on:
   push:

@@ -25,6 +25,38 @@ def subscribe_comments(token):
     print("댓글 웹훅 구독:", (r.stdout or r.stderr)[:200])
 
 
+def check(name, env):
+    """토큰이 살아 있는지와 어느 계정에 연결됐는지만 확인(게시 없음, 토큰은 출력 안 함)."""
+    import urllib.parse, urllib.request
+    acc = accounts.get(name)
+
+    def get(url, **q):
+        try:
+            return json.load(urllib.request.urlopen(url + "?" + urllib.parse.urlencode(q), timeout=30))
+        except Exception as e:
+            return {"error": getattr(e, "read", lambda: str(e).encode())()[:200].decode("utf-8", "replace")}
+    if env.get("THREADS_TOKEN"):
+        r = get("https://graph.threads.net/v1.0/me", fields="username", access_token=env["THREADS_TOKEN"])
+        print(f"[{name}] Threads:", r.get("username") or r)
+    if env.get("IG_TOKEN"):
+        t = env["IG_TOKEN"]
+        api = "https://graph.instagram.com/v23.0" if t.startswith("IG") else "https://graph.facebook.com/v23.0"
+        r = get(f"{api}/{acc['ig_id'] or 'me'}", fields="username", access_token=t)
+        print(f"[{name}] 인스타({t[:4]}…):", r.get("username") or r)
+    if env.get("YT_CREDENTIALS"):
+        c = json.loads(env["YT_CREDENTIALS"])
+        try:
+            data = urllib.parse.urlencode({"client_id": c["YT_CLIENT_ID"], "client_secret": c["YT_CLIENT_SECRET"],
+                                           "refresh_token": c["YT_REFRESH_TOKEN"], "grant_type": "refresh_token"}).encode()
+            at = json.load(urllib.request.urlopen("https://oauth2.googleapis.com/token", data, timeout=30))["access_token"]
+            req = urllib.request.Request("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",
+                                         headers={"Authorization": "Bearer " + at})
+            ch = json.load(urllib.request.urlopen(req, timeout=30))["items"][0]
+            print(f"[{name}] 유튜브:", ch["snippet"]["title"], ch["id"])
+        except Exception as e:
+            print(f"[{name}] 유튜브 확인 실패:", e)
+
+
 def take(name):
     """대기열 맨 앞 spec 을 꺼내 outbox 요청으로 만듦. 꺼낼 게 없으면 False."""
     import datetime
@@ -53,14 +85,16 @@ def main():
     for name in ("kitchen", "home"):
         acc = accounts.get(name)
         boxes = sorted(glob.glob(f"{acc['root']}/outbox/*.json"))
-        if not boxes:
-            continue
         sec = acc["secret"]
         env = dict(os.environ, LP_ACCOUNT=name)
         for k in ("THREADS_TOKEN", "IG_TOKEN", "YT_CREDENTIALS"):
             env.pop(k, None)
             if os.environ.get(f"{k}_{sec}"):
                 env[k] = os.environ[f"{k}_{sec}"]
+        if not boxes:
+            if "--take" not in args:  # 수동 실행인데 보낼 게 없으면 토큰 점검만
+                check(name, env)
+            continue
         have = {"threads": "THREADS_TOKEN" in env, "ig": "IG_TOKEN" in env, "yt": "YT_CREDENTIALS" in env}
         print(f"[{name}] 토큰:", have)
         if not (have["threads"] or have["ig"]):
