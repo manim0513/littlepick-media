@@ -4,16 +4,21 @@ data/catalog.json(slug → name, desc, link, no) 중 이미 게시된(posts/, ig
 no = 상품 고유 번호(처음 게시된 순서로 한 번 붙으면 바뀌지 않음). 인스타 캡션의 "프로필 링크에서 N번"에 씀.
 썸네일: thumbs/<slug>.jpg
 """
-import html, json, os
+import html, json, os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+import accounts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
-def main():
+def main(acc=None):
+    acc = acc or accounts.get()
+    ROOT = acc["root"]  # 계정 폴더(육아는 저장소 맨 위)
     cat = json.load(open(f"{ROOT}/data/catalog.json"))
-    dirs = [d for d in os.listdir(f"{ROOT}/posts")]
-    if os.path.isdir(f"{ROOT}/ig/posts"):
-        dirs += [d for d in os.listdir(f"{ROOT}/ig/posts")]
+    dirs = []
+    for sub in ("posts", "ig/posts", "yt/posts"):
+        if os.path.isdir(f"{ROOT}/{sub}"):
+            dirs += os.listdir(f"{ROOT}/{sub}")
     dirs = sorted(d for d in dirs if d[:4].isdigit())
     first = []  # 처음 게시된 순서
     for d in dirs:
@@ -36,8 +41,8 @@ def main():
   <i>보기 →</i></a>''')
     page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>리틀픽 추천템 모음</title>
-<meta name="description" content="리틀픽이 소개한 육아·생활 추천템 모음">
+<title>{acc["page_title"]}</title>
+<meta name="description" content="{acc["page_title"]}">
 <style>
 :root{{--bg:#fff;--ink:#191919;--sub:#8a847e;--line:#eee;--mark:#ffe24d}}
 @media (prefers-color-scheme:dark){{:root{{--bg:#121212;--ink:#f2f2f2;--sub:#9a958f;--line:#2a2a2a;--mark:#8a6f00}}}}
@@ -52,14 +57,14 @@ h1{{font-size:24px;margin:8px 0 4px}}h1 em{{font-style:normal;background:linear-
 .card i{{font-style:normal;font-size:13px;font-weight:700;white-space:nowrap}}
 footer{{margin-top:24px;font-size:13px;color:var(--sub)}}footer a{{color:inherit}}
 </style></head><body><main>
-<h1>리틀픽 <em>추천템 모음</em></h1>
-<p class="sub">스레드·인스타에서 소개한 육아·생활템을 새로 소개한 순서(번호 큰 순)로 모았어요. 게시물에 적힌 번호로 찾아보세요.</p>
+<h1>{acc["name"]} <em>추천템 모음</em></h1>
+<p class="sub">{acc["page_desc"]} 새로 소개한 순서(번호 큰 순)로 모았어요. 게시물에 적힌 번호로 찾아보세요.</p>
 <p class="ad">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 {chr(10).join(cards)}
-<footer><a href="https://www.instagram.com/littlepicks.life/">Instagram</a> · <a href="https://www.threads.com/@littlepicks.life">Threads</a> @littlepicks.life</footer>
+<footer><a href="https://www.instagram.com/{acc["ig_user"]}/">Instagram</a> · <a href="https://www.threads.com/@{acc["threads_user"]}">Threads</a> · <a href="https://www.youtube.com/{acc["youtube"]}">YouTube</a> @{acc["ig_user"]}</footer>
 </main></body></html>'''
     open(f"{ROOT}/index.html", "w").write(page)
-    print(f"index.html: {len(cards)}개")
+    print(f"{acc['rel']}index.html: {len(cards)}개")
 
 
 if __name__ == "__main__":

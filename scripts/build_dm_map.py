@@ -6,22 +6,24 @@
 ig/posts/*/post.json(coupang_link) + result.json(media_id) + data/catalog.json(이름) + thumbs/<slug>.jpg
 새 릴스를 게시한 뒤 이 스크립트를 돌리고 main 에 push 하면 1~2분 뒤 반영됨.
 """
-import glob, io, json, os, subprocess, urllib.request
+import glob, io, json, os, subprocess, sys, urllib.request
+sys.path.insert(0, os.path.dirname(__file__))
+import accounts
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = "https://manim0513.github.io/littlepick-media"
 
 
-def ensure_thumb(slug):
+def ensure_thumb(slug, acc_root=ROOT):
     """DM 카드 사진(thumbs/<slug>.jpg)이 없으면 만들어 둠. 성공하면 True.
 
     1순위: products/<slug>.json 의 쿠팡 상품 사진 첫 장(자막 없는 깨끗한 사진)
     2순위: videos/reels/<slug>.mp4 의 아래쪽(자막이 없는 부분) 한 장면
     """
-    out = f"{ROOT}/thumbs/{slug}.jpg"
+    out = f"{acc_root}/thumbs/{slug}.jpg"
     if os.path.exists(out):
         return True
-    os.makedirs(f"{ROOT}/thumbs", exist_ok=True)
+    os.makedirs(f"{acc_root}/thumbs", exist_ok=True)
     try:
         from PIL import Image
         g = json.load(open(f"{ROOT}/products/{slug}.json")).get("gallery") or []
@@ -42,13 +44,15 @@ def ensure_thumb(slug):
     return os.path.exists(out)
 
 
-def build():
+def build(acc=None):
+    acc = acc or accounts.get()
+    R = acc["root"]  # 계정 폴더(육아는 저장소 맨 위). products/·videos/ 는 공용(ROOT)
     try:
-        catalog = json.load(open(f"{ROOT}/data/catalog.json"))
+        catalog = json.load(open(f"{R}/data/catalog.json"))
     except FileNotFoundError:
         catalog = {}
     out = {}
-    for d in sorted(glob.glob(f"{ROOT}/ig/posts/*/")):
+    for d in sorted(glob.glob(f"{R}/ig/posts/*/")):
         try:
             post = json.load(open(f"{d}post.json"))
             res = json.load(open(f"{d}result.json"))
@@ -60,12 +64,13 @@ def build():
         slug = os.path.basename(d.rstrip("/")).split("-", 3)[-1]  # 2026-11-27-<slug>
         info = catalog.get(slug, {})
         e = {"slug": slug, "name": info.get("name") or "추천 제품", "link": link}
-        if ensure_thumb(slug):
-            e["image"] = f"{PAGES}/thumbs/{slug}.jpg"
+        if ensure_thumb(slug, R):
+            e["image"] = f"{acc['pages']}/thumbs/{slug}.jpg"
         if post.get("dm_keyword"):
             e["keyword"] = post["dm_keyword"]
         out[mid] = e
-    json.dump(out, open(f"{ROOT}/ig/dm_map.json", "w"), ensure_ascii=False, indent=1)
+    os.makedirs(f"{R}/ig", exist_ok=True)
+    json.dump(out, open(f"{R}/ig/dm_map.json", "w"), ensure_ascii=False, indent=1)
     return out
 
 

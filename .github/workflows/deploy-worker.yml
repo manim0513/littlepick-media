@@ -49,10 +49,12 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           APP_SECRET: ${{ secrets.IG_APP_SECRET }}
           VERIFY_TOKEN: ${{ secrets.DM_VERIFY_TOKEN }}
+          IG_TOKEN_KITCHEN: ${{ secrets.IG_TOKEN_KITCHEN }}
+          IG_TOKEN_HOME: ${{ secrets.IG_TOKEN_HOME }}
         run: |
           set -euo pipefail
-          jq -n --arg a "$IG_TOKEN" --arg b "$APP_SECRET" --arg c "$VERIFY_TOKEN" \
-            '{IG_TOKEN:$a, APP_SECRET:$b, VERIFY_TOKEN:$c} | with_entries(select(.value != ""))' > /tmp/secrets.json
+          jq -n --arg a "$IG_TOKEN" --arg b "$APP_SECRET" --arg c "$VERIFY_TOKEN" --arg k "$IG_TOKEN_KITCHEN" --arg h "$IG_TOKEN_HOME" \
+            '{IG_TOKEN:$a, APP_SECRET:$b, VERIFY_TOKEN:$c, IG_TOKEN_KITCHEN:$k, IG_TOKEN_HOME:$h} | with_entries(select(.value != ""))' > /tmp/secrets.json
           if [ "$(jq length /tmp/secrets.json)" -gt 0 ]; then npx --yes wrangler@4.20.0 secret bulk /tmp/secrets.json; fi
           rm -f /tmp/secrets.json
       - name: 주소 확인
