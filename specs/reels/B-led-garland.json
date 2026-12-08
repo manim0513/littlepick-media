@@ -1,0 +1,132 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 20,
+  "volume": 0.14
+ },
+ "hook": "2만원 안 되는\n창가 크리스마스 조명",
+ "lines": [
+  {
+   "say": "창문 하나만 바꿔도 / 집 안이 / 크리스마스가 돼요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/led-garland-1.mp4",
+     "start": 0.2
+    }
+   ]
+  },
+  {
+   "say": "트리랑 별 장식이 / 줄줄이 달린 / 커튼형 가랜드 조명이에요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-led-garland/1.jpg",
+     "layout": "card",
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/led-garland-1.mp4",
+     "start": 2.5,
+     "zoom": 1.25,
+     "cy": 0.3,
+     "move": "punch"
+    }
+   ]
+  },
+  {
+   "say": "리모컨 하나로 / 반짝임 모드를 / 바꿀 수 있어요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/led-garland-2.mp4",
+     "start": 0.2,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/led-garland-2.mp4",
+     "start": 2.8,
+     "zoom": 1.15,
+     "cy": 0.35,
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "커튼 봉이나 창틀에 / 걸기만 하면 돼서 / 설치도 간단해요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/led-garland-1.mp4",
+     "start": 1.4,
+     "zoom": 1.2,
+     "cx": 0.7,
+     "cy": 0.3,
+     "move": "right"
+    },
+    {
+     "image": "/tmp/claude-0/prod-led-garland/2.jpg",
+     "layout": "card",
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "USB도 되고 / 건전지도 돼서 / 콘센트 없는 창가도 괜찮아요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-led-garland/8.jpg",
+     "layout": "card",
+     "move": "in"
+    },
+    {
+     "image": "/tmp/claude-0/prod-led-garland/5.jpg",
+     "layout": "card",
+     "move": "out"
+    }
+   ]
+  },
+  {
+   "say": "밤이 되면 / 아이랑 같이 보는 / 우리 집 풍경이 생겨요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/led-garland-1.mp4",
+     "start": 4.6,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/led-garland-1.mp4",
+     "start": 6.6,
+     "zoom": 1.15,
+     "cx": 0.55,
+     "cy": 0.6,
+     "move": "left"
+    }
+   ]
+  },
+  {
+   "say": "가격은 / 2만원이 안 돼요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/led-garland-2.mp4",
+     "start": 5.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "궁금하시면 / 댓글 남겨주세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/led-garland-2.mp4",
+     "start": 7.0,
+     "zoom": 1.1,
+     "move": "out"
+    }
+   ]
+  }
+ ],
+ "highlight": [
+  "커튼형",
+  "리모컨",
+  "2만원이 안 돼요"
+ ]
+}

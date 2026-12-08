@@ -1,0 +1,130 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 20,
+  "volume": 0.14
+ },
+ "hook": "1만원대 손전등 하나로\n천장이 그림책",
+ "lines": [
+  {
+   "say": "불 끄고 누워서 / 천장에 그림책을 / 비춰 본 적 있으세요?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/beam-projector-toy-1.mp4",
+     "start": 0.2
+    }
+   ]
+  },
+  {
+   "say": "손전등처럼 켜면 / 그림이 비치는 / 빔프로젝터 장난감이에요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-beam-projector-toy/1.jpg",
+     "layout": "card",
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/beam-projector-toy-1.mp4",
+     "start": 2.0,
+     "zoom": 1.2,
+     "cy": 0.3,
+     "move": "punch"
+    }
+   ]
+  },
+  {
+   "say": "위에 달린 칩을 / 돌리면 / 그림이 바뀌어요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/beam-projector-toy-2.mp4",
+     "start": 0.3,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/beam-projector-toy-2.mp4",
+     "start": 2.6,
+     "zoom": 1.2,
+     "cx": 0.45,
+     "cy": 0.4,
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "숫자, 알파벳, 공룡까지 / 그림이 80가지라 / 매일 새로워요.",
+   "shots": [
+    {
+     "image": "/tmp/claude-0/prod-beam-projector-toy/6.jpg",
+     "layout": "card",
+     "move": "in"
+    },
+    {
+     "image": "/tmp/claude-0/prod-beam-projector-toy/8.jpg",
+     "layout": "card",
+     "move": "out"
+    },
+    {
+     "video": "/tmp/claude-0/flow/beam-projector-toy-2.mp4",
+     "start": 5.0,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "아이 손에 쏙 들어오는 / 크기라 / 혼자서도 잘 써요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/beam-projector-toy-1.mp4",
+     "start": 3.0,
+     "zoom": 1.15,
+     "cy": 0.6,
+     "move": "left"
+    },
+    {
+     "image": "/tmp/claude-0/prod-beam-projector-toy/5.jpg",
+     "layout": "card",
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "잠들기 전 / 엄마랑 이야기 시간이 / 생겨요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/beam-projector-toy-1.mp4",
+     "start": 5.2,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "가격은 / 1만원대 초반이에요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/beam-projector-toy-1.mp4",
+     "start": 6.6,
+     "zoom": 1.15,
+     "cy": 0.4,
+     "move": "out"
+    }
+   ]
+  },
+  {
+   "say": "궁금하시면 / 댓글 남겨주세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/beam-projector-toy-2.mp4",
+     "start": 6.6,
+     "move": "in"
+    }
+   ]
+  }
+ ],
+ "highlight": [
+  "칩을",
+  "80가지",
+  "1만원대 초반"
+ ]
+}
