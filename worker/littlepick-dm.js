@@ -4,7 +4,10 @@
 // 게시물 → 상품 정보는 GitHub Pages 의 ig/dm_map.json 에서 읽음(scripts/build_dm_map.py 가 만듦).
 //
 // 배포·비밀값은 GitHub Actions(.github/workflows/deploy-worker.yml)가 넣음:
-//   IG_TOKEN      (비밀) 인스타 토큰(EAA..., graph.facebook.com 용)
+//   IG_TOKEN      (비밀) 육아(@littlepicks.life) 인스타 토큰(EAA..., graph.facebook.com 용)
+//   IG_TOKEN_KITCHEN, IG_TOKEN_HOME (비밀) 키친·홈 인스타 토큰(IGAA... 면 graph.instagram.com 사용)
+//
+// 계정 구분: 댓글이 달린 게시물(media id)이 어느 계정의 dm_map.json 에 있는지로 정함(게시물 id 는 계정마다 다름).
 //   VERIFY_TOKEN  (선택) Meta 웹훅 '확인 토큰'. 없으면 DEFAULT_VERIFY
 //   APP_SECRET    (비밀, 권장) Meta 앱 시크릿: 웹훅 서명 확인용
 //   DM_KV         (KV 바인딩, 권장) 같은 사람·같은 게시물 1회만 보내기 + 최근 기록
@@ -17,7 +20,13 @@ const API = "https://graph.facebook.com/v23.0";
 const IG_ID = "17841415991773293"; // @littlepicks.life
 // Meta 웹훅 확인 토큰: 비밀이 아님(구독 확인용). 시크릿 VERIFY_TOKEN 이 있으면 그걸 씀.
 const DEFAULT_VERIFY = "littlepick-dm-verify";
-const MAP_URL = "https://manim0513.github.io/littlepick-media/ig/dm_map.json";
+const PAGES = "https://manim0513.github.io/littlepick-media";
+// 계정별 상품 지도와 토큰(accounts/accounts.json 과 같은 이름). 토큰이 없는 계정은 건너뜀.
+const ACCOUNTS = [
+  { id: "life", map: `${PAGES}/ig/dm_map.json`, token: (env) => env.IG_TOKEN, sender: IG_ID, user: "littlepicks.life" },
+  { id: "kitchen", map: `${PAGES}/kitchen/ig/dm_map.json`, token: (env) => env.IG_TOKEN_KITCHEN, user: "littlepicks.kitchen" },
+  { id: "home", map: `${PAGES}/home/ig/dm_map.json`, token: (env) => env.IG_TOKEN_HOME, user: "littlepicks.home" },
+];
 const DISCLOSURE = "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다";
 const TEXT_MSG = (link) =>
   `댓글 남겨주셔서 감사해요! 말씀하신 제품 링크예요 👇\n${link}\n\n(${DISCLOSURE})`;
@@ -47,7 +56,8 @@ export default {
       const logs = env.DM_KV ? (await env.DM_KV.get("log", "json")) || [] : [];
       const full = !!env.APP_SECRET && url.searchParams.get("key") === env.APP_SECRET.slice(0, 8);
       if (!full) logs.forEach((l) => { delete l.user; delete l.cid; }); // 공개 상태에선 사용자 정보 숨김
-      return Response.json({ ok: true, token: !!env.IG_TOKEN, app_secret: !!env.APP_SECRET, kv: !!env.DM_KV, log: logs });
+      const tokens = Object.fromEntries(ACCOUNTS.map((a) => [a.id, !!a.token(env)]));
+      return Response.json({ ok: true, token: !!env.IG_TOKEN, tokens, app_secret: !!env.APP_SECRET, kv: !!env.DM_KV, log: logs });
     }
     return new Response("littlepick dm ok");
   },
@@ -78,13 +88,15 @@ function commentEvents(body) {
 async function handle(body, env) {
   const events = commentEvents(body);
   if (!events.length) return;
-  const map = await loadMap();
+  const maps = await loadMaps(env);
   for (const ev of events) {
     const r = { at: new Date().toISOString(), cid: ev.cid, user: ev.user, media: ev.media };
     if (!ev.cid || !ev.media) { r.skip = "no id"; await log(env, r); continue; }
-    if (ev.from === IG_ID || ev.from === ev.owner || ev.user === "littlepicks.life") { r.skip = "own"; await log(env, r); continue; }
-    const item = map[ev.media];
-    if (!item) { r.skip = "unknown media"; await log(env, r); continue; }
+    if (ev.from === IG_ID || ev.from === ev.owner || ACCOUNTS.some((a) => a.user === ev.user)) { r.skip = "own"; await log(env, r); continue; }
+    const hit = maps.find((m) => m.items[ev.media]);
+    if (!hit) { r.skip = "unknown media"; await log(env, r); continue; }
+    const acc = hit.acc, item = hit.items[ev.media];
+    r.account = acc.id;
     if (item.keyword && !norm(ev.text).includes(norm(item.keyword))) { r.skip = "keyword"; await log(env, r); continue; }
     const key = `u:${ev.media}:${ev.from || ev.user}`;
     if (env.DM_KV && (await env.DM_KV.get(key))) { r.skip = "already sent"; await log(env, r); continue; }
@@ -92,12 +104,12 @@ async function handle(body, env) {
     if (env.DM_KV) await env.DM_KV.put(`c:${ev.cid}`, "1", { expirationTtl: 86400 * 8 });
     try {
       let kind = "card";
-      let res = await send(env, ev.cid, card(item));
+      let res = await send(env, acc, ev, card(item));
       if (res.error) {
         const msg = res.error.message || "";
         if (/permission|token|session/i.test(msg)) throw new Error(msg);
         kind = "text";
-        res = await send(env, ev.cid, { text: TEXT_MSG(item.link) });
+        res = await send(env, acc, ev, { text: TEXT_MSG(item.link) });
         if (res.error) throw new Error(res.error.message || JSON.stringify(res.error));
       }
       if (env.DM_KV) await env.DM_KV.put(key, ev.cid, { expirationTtl: 86400 * 90 });
@@ -119,18 +131,27 @@ function card(item) {
   return { attachment: { type: "template", payload: { template_type: "generic", elements: [el] } } };
 }
 
-async function send(env, cid, message) {
-  const r = await fetch(`${API}/${IG_ID}/messages`, {
+async function send(env, acc, ev, message) {
+  const token = acc.token(env);
+  // 인스타 로그인 토큰(IGAA...)은 graph.instagram.com, 페이스북 로그인 토큰(EAA...)은 graph.facebook.com
+  const api = token.startsWith("IG") ? "https://graph.instagram.com/v23.0" : API;
+  const sender = acc.sender || ev.owner || "me";
+  const r = await fetch(`${api}/${sender}/messages`, {
     method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${env.IG_TOKEN}` },
-    body: JSON.stringify({ recipient: { comment_id: cid }, message }),
+    headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ recipient: { comment_id: ev.cid }, message }),
   });
   return r.json().catch(() => ({ error: { message: `HTTP ${r.status}` } }));
 }
 
-async function loadMap() {
-  const r = await fetch(MAP_URL, { cf: { cacheTtl: 60, cacheEverything: true } });
-  return r.ok ? r.json() : {};
+async function loadMaps(env) {
+  const live = ACCOUNTS.filter((a) => a.token(env));
+  return Promise.all(live.map(async (acc) => {
+    try {
+      const r = await fetch(acc.map, { cf: { cacheTtl: 60, cacheEverything: true } });
+      return { acc, items: r.ok ? await r.json() : {} };
+    } catch { return { acc, items: {} }; }
+  }));
 }
 
 async function validSig(raw, header, secret) {

@@ -116,7 +116,23 @@
 - post_both 는 유튜브용 `yt/queue/<날짜>-<slug>.json` 을 만들고, 기록과 함께 **main 에 push 하면 GitHub Actions(yt-upload)가 GitHub 시크릿으로 업로드**합니다(토큰은 컨테이너·저장소에 두지 않음). `--only yt` 로 유튜브만, spec `"skip_yt": true` 로 유튜브 빼기. 유튜브가 실패해도 인스타·Threads 기록은 그대로 남습니다.
 - API 검토(audit) 통과 전에는 유튜브가 업로드를 '비공개'로 잠급니다. 결과의 privacy 로 확인합니다.
 
+## 4-2. 계정(카테고리)별 운영 (2026-12-09 추가)
+
+| 계정 | 인스타·Threads | 유튜브 | 기록·모음 페이지 폴더 | Threads 주제 태그(판매/소통) |
+|---|---|---|---|---|
+| life(육아) | @littlepicks.life | @littlepicks_life | 저장소 맨 위(예전 그대로) | 육아템 / 육아 |
+| kitchen(요리·주방) | @littlepicks.kitchen | @littlepicks_kitchen | kitchen/ | 주방템 / 요리 |
+| home(생활·살림) | @littlepicks.home | @littlepicks_home | home/ | 살림템 / 살림 |
+
+- 설정은 `accounts/accounts.json` 한 곳. 글·영상 규칙(0~4-1장)은 세 계정 모두 같습니다.
+- 게시: `post_both.py <spec> --account kitchen|home`. spec 은 `<계정>/specs/both/`, 상품 번호는 `<계정>/data/catalog.json`(계정마다 1번부터).
+- 키친·홈 토큰은 GitHub 시크릿(`THREADS_TOKEN_KITCHEN`, `IG_TOKEN_KITCHEN`, `YT_CREDENTIALS_KITCHEN`, 홈은 `_HOME`)에만 둡니다. 클라우드 세션에서 실행하면 `<계정>/outbox/` 에 요청만 남기고, main 에 push 하면 `post-account.yml` 이 게시·기록·push 합니다.
+- 예약 게시(클라우드 세션 없이): `post-account.yml` 이 키친 11:07·20:27, 홈 13:47·22:07(KST)에 `<계정>/specs/both/ready/<YYYYMMDD>-<n>-<slug>.json` 중 오늘 날짜까지의 맨 앞 하나를 꺼내 게시합니다. 제작 세션은 spec 을 ready 에 넣고 `<계정>/data/catalog.json` 에 상품(name, desc, link)을 넣은 뒤 main 에 push 하면 끝입니다. GitHub 예약 실행은 몇 분~수십 분 늦을 수 있습니다.
+- 같은 상품을 두 계정에 올리지 않습니다. 같은 날 세 계정 영상이 비슷한 구도·형식으로 겹치지 않게 합니다.
+- 모음 페이지: 육아 `/littlepick-media/`, 키친 `/littlepick-media/kitchen/`, 홈 `/littlepick-media/home/`.
+
 ## 5. 바뀐 점 기록
 
 - 2026-12-01: 룰북 신설(STYLE.md·post_both 검사·릴스 방식·메모 통합). 인스타 대가성 문구를 캡션 첫 줄에서 빼고 DM 카드로(사용자 결정). 인스타 캡션 참고 구조 적용(첫 줄은 특정 단어 없이 그냥 댓글 유도). Threads 한 줄 공감형 삭제, 형식별 길이 검사·직전 2개 형식 중복 검사 추가. 영상 마무리 문구를 두 채널 공용 문장으로.
 - 2026-12-02: 유튜브 쇼츠 동시 게시 추가(4-1장, scripts/yt_post.py).
+- 2026-12-09: 키친·홈 계정 추가(4-2장). 계정별 폴더·토큰·모음 페이지, 즉시 DM 서버 계정 구분.

@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Threads 게시: 본문(+영상/이미지) 게시 후 본인 답글로 링크 게시.
-토큰은 클라우드 환경의 네트워크 시크릿이 graph.threads.net 요청에 자동으로 붙임(코드에 토큰 없음).
+토큰: 육아(life)는 클라우드 환경의 네트워크 시크릿이 graph.threads.net 요청에 자동으로 붙임(코드에 토큰 없음).
+      키친·홈은 환경 변수 THREADS_TOKEN(GitHub Actions 가 계정별 시크릿에서 넣음).
 사용: threads_post.py post.json
 post.json: {"text": "...", "video_url": "https://..." | "image_url": "https://..." | "carousel": ["https://...jpg", ...], "reply": "..."}
 """
-import json, subprocess, sys, time
+import json, os, subprocess, sys, time
 
 API = "https://graph.threads.net/v1.0"
 
 def call(method, path, **params):
+    if os.environ.get("THREADS_TOKEN"):  # kitchen·home: GitHub Actions 가 계정별 시크릿을 넘겨줌
+        params["access_token"] = os.environ["THREADS_TOKEN"]
     cmd = ["curl", "-s", "-G" if method == "GET" else "-XPOST", f"{API}/{path}"]
     for k, v in params.items():
         cmd += ["--data-urlencode", f"{k}={v}"]
@@ -49,7 +52,10 @@ def run(p):
         main_params.update(media_type="IMAGE", image_url=p["image_url"])
     else:
         main_params.update(media_type="TEXT")
-    topic = p.get("topic") or ("육아" if p.get("style") == "T" else "육아템")
+    if not p.get("topic"):
+        sys.path.insert(0, os.path.dirname(__file__)); import accounts
+        acc = accounts.get()
+    topic = p.get("topic") or (acc["topic_talk"] if p.get("style") == "T" else acc["topic"])
     try:  # 주제 태그(글당 1개)로 주제 피드 노출
         post_id = publish({**main_params, "topic_tag": topic})
     except RuntimeError as e:

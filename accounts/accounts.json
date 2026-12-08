@@ -1,0 +1,44 @@
+{
+ "life": {
+  "dir": "",
+  "name": "리틀픽",
+  "ig_user": "littlepicks.life",
+  "ig_id": "17841415991773293",
+  "threads_user": "littlepicks.life",
+  "youtube": "@littlepicks_life",
+  "topic": "육아템",
+  "topic_talk": "육아",
+  "tags": ["육아템", "육아"],
+  "page_title": "리틀픽 추천템 모음",
+  "page_desc": "스레드·인스타에서 소개한 육아·생활템을",
+  "secret": ""
+ },
+ "kitchen": {
+  "dir": "kitchen",
+  "name": "리틀픽 키친",
+  "ig_user": "littlepicks.kitchen",
+  "ig_id": "",
+  "threads_user": "littlepicks.kitchen",
+  "youtube": "@littlepicks_kitchen",
+  "topic": "주방템",
+  "topic_talk": "요리",
+  "tags": ["주방템", "살림템"],
+  "page_title": "리틀픽 키친 주방템 모음",
+  "page_desc": "스레드·인스타·유튜브에서 소개한 주방템을",
+  "secret": "KITCHEN"
+ },
+ "home": {
+  "dir": "home",
+  "name": "리틀픽 홈",
+  "ig_user": "littlepicks.home",
+  "ig_id": "17841455563400707",
+  "threads_user": "littlepicks.home",
+  "youtube": "@littlepicks_home",
+  "topic": "살림템",
+  "topic_talk": "살림",
+  "tags": ["살림템", "생활템"],
+  "page_title": "리틀픽 홈 생활템 모음",
+  "page_desc": "스레드·인스타·유튜브에서 소개한 생활·살림템을",
+  "secret": "HOME"
+ }
+}

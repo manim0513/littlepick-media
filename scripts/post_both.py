@@ -2,7 +2,10 @@
 """규칙: docs/RULEBOOK.md
 같은 영상 하나를 인스타 릴스 + Threads (+ 유튜브 쇼츠) 에 함께 게시하고 기록까지 정리.
 
-사용: post_both.py specs/both/<slug>.json [--only ig|threads|yt] [--dry-run]
+사용: post_both.py specs/both/<slug>.json [--account life|kitchen|home] [--only ig|threads|yt] [--dry-run]
+계정: accounts/accounts.json (기본 life). kitchen·home 은 기록·모음 페이지가 kitchen/, home/ 폴더에 따로 쌓임.
+  토큰이 없는 곳(클라우드 세션)에서 kitchen·home 을 실행하면 바로 게시하지 않고 <계정>/outbox/ 에 넣음 →
+  main 에 push 하면 GitHub Actions(post-account.yml)가 계정별 GitHub 시크릿으로 게시·기록·push.
 유튜브: 토큰(환경 변수 YT_*)이 있으면 바로, 없으면 yt/queue/ 에 넣고 main push 때 GitHub Actions
 (.github/workflows/yt-upload.yml, 시크릿 YT_CREDENTIALS)가 업로드. spec 에 "skip_yt": true 면 빼기.
 spec 예:
@@ -26,8 +29,10 @@ spec 예:
 """
 import datetime, glob, json, os, re, subprocess, sys, urllib.request
 sys.path.insert(0, os.path.dirname(__file__))
+import accounts
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # 저장소 맨 위(영상·상품 공용)
+A = accounts.get()  # main() 에서 --account 로 다시 정함
 AD = "이 포스팅은 쿠팡 파트너스 활동의 일환으로,\n이에 따른 일정액의 수수료를 제공받습니다.\n{link}"
 
 
@@ -44,7 +49,7 @@ def check_link(slug, link, no, ig_caption):
     err = []
     if not re.fullmatch(LINK_RE, link or ""):
         err.append(f"coupang_link 가 파트너스 단축 링크(link.coupang.com/a/...)가 아니에요: {link}")
-    cat = json.load(open(f"{ROOT}/data/catalog.json")).get(slug, {})
+    cat = json.load(open(f"{A['root']}/data/catalog.json")).get(slug, {})
     if cat.get("link") and cat["link"] != link:
         err.append(f"coupang_link 가 data/catalog.json 의 {slug} 링크와 달라요(모음 페이지·DM 링크가 어긋나요)")
     nums = re.findall(r"프로필 링크에서 (\d+)번", ig_caption)
@@ -55,7 +60,7 @@ def check_link(slug, link, no, ig_caption):
 
 def recent_threads(n):
     """최근 Threads 게시글(post.json) n개, 오래된 것 → 최근 순."""
-    files = sorted(glob.glob(f"{ROOT}/posts/*/post.json"))[-n:]
+    files = sorted(glob.glob(f"{A['root']}/posts/*/post.json"))[-n:]
     return [json.load(open(f)) for f in files]
 
 
@@ -149,11 +154,26 @@ def check_yt(title, desc):
     return err
 
 
+def check_video(url):
+    """영상 주소가 열리는지. 클라우드 세션 프록시가 github.io 를 막으면(403 등) main 에 파일이 있는지로 대신 확인."""
+    try:
+        code = urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30).status
+        if code == 200:
+            return
+    except Exception as e:
+        code = getattr(e, "code", str(e))
+    rel = url.split("/littlepick-media/", 1)[-1]
+    subprocess.run(["git", "-C", ROOT, "fetch", "-q", "origin", "main"], check=False)
+    if subprocess.run(["git", "-C", ROOT, "cat-file", "-e", f"origin/main:{rel}"]).returncode == 0:
+        return  # main 에 있으면 Pages 에서 곧 열림
+    sys.exit(f"영상 주소가 열리지 않고 main 에도 없어요({code}): {url}")
+
+
 def catalog_no(slug, save=True):
-    path = f"{ROOT}/data/catalog.json"
+    path = f"{A['root']}/data/catalog.json"
     cat = json.load(open(path))
     if slug not in cat:
-        sys.exit(f"data/catalog.json 에 {slug} 가 없어요(name, desc, link 를 먼저 넣어 주세요)")
+        sys.exit(f"{A['rel']}data/catalog.json 에 {slug} 가 없어요(name, desc, link 를 먼저 넣어 주세요)")
     if not cat[slug].get("no"):
         cat[slug]["no"] = max([c.get("no", 0) for c in cat.values()] + [0]) + 1
         if save:
@@ -165,12 +185,12 @@ BASE = {"ig": "ig/posts", "threads": "posts", "yt": "yt/posts"}
 
 
 def posted(kind, slug):
-    base = f"{ROOT}/{BASE[kind]}"
+    base = f"{A['root']}/{BASE[kind]}"
     return sorted(glob.glob(f"{base}/*-{slug}/result.json"))
 
 
 def record(kind, slug, post, res, kst):
-    base = f"{ROOT}/{BASE[kind]}"
+    base = f"{A['root']}/{BASE[kind]}"
     d = f"{base}/{kst:%Y-%m-%d}-{slug}"
     os.makedirs(d, exist_ok=True)
     json.dump(post, open(f"{d}/post.json", "w"), ensure_ascii=False, indent=1)
@@ -179,7 +199,9 @@ def record(kind, slug, post, res, kst):
 
 
 def main():
+    global A
     args = sys.argv[1:]
+    A = accounts.from_args(args)
     only = args[args.index("--only") + 1] if "--only" in args else None
     dry = "--dry-run" in args
     spec = json.load(open(args[0]))
@@ -187,15 +209,13 @@ def main():
     if "raw.githubusercontent.com" in url or "/claude/" in url:
         sys.exit("video_url 이 브랜치 주소예요. 영상을 main 에 올리고 Pages 주소를 쓰세요.")
     if not dry:
-        code = urllib.request.urlopen(urllib.request.Request(url, method="HEAD"), timeout=30).status
-        if code != 200:
-            sys.exit(f"영상 주소가 열리지 않아요({code}): {url}")
+        check_video(url)
     no = catalog_no(slug, save=not dry)
     fill = lambda s: s.replace("{no}", str(no)).replace("{link}", link)
     ig_post = {"caption": fill(spec["ig_caption"]), "video_url": url, "share_to_feed": True,
                "coupang_link": link}
     th_post = {"text": fill(spec["threads_text"]), "video_url": url,
-               "reply": fill(spec.get("threads_reply") or AD)}
+               "reply": fill(spec.get("threads_reply") or AD), "topic": A["topic"]}
     if spec.get("style"):
         th_post["style"] = spec["style"]  # docs/RULEBOOK.md 형식 순환 기록
     err = check_rules(ig_post["caption"], th_post["text"], th_post["reply"], link,
@@ -204,7 +224,7 @@ def main():
     use_yt = only in (None, "yt") and not spec.get("skip_yt")  # 유튜브는 기본 포함
     if use_yt:
         title, desc, tags = yt_from_ig(ig_post["caption"], no, spec)
-        yt_post = {"title": title, "description": desc, "tags": list(dict.fromkeys(tags + ["육아템", "육아"])),
+        yt_post = {"title": title, "description": desc, "tags": list(dict.fromkeys(tags + A["tags"])),
                    "video_url": url, "privacy": spec.get("yt_privacy", "public"),
                    "comment": th_post["reply"], "coupang_link": link}
         err = (err if only != "yt" else []) + check_yt(title, desc)
@@ -212,9 +232,19 @@ def main():
         sys.exit("규칙 위반으로 멈춰요:\n- " + "\n- ".join(err))
     out = {"slug": slug, "no": no}
     kst = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=9)
+    out["account"] = A["id"]
     if dry:
         out.update(ig=ig_post, threads=th_post, **({"yt": yt_post} if use_yt else {}))
         print(json.dumps(out, ensure_ascii=False, indent=1)); return
+    if A["secret"] and not (os.environ.get("THREADS_TOKEN") or os.environ.get("IG_TOKEN")):
+        # 토큰이 없는 곳: 게시 요청만 남기고, main push 때 Actions 가 계정 시크릿으로 게시
+        box = f"{A['root']}/outbox/{kst:%Y-%m-%d-%H%M}-{slug}.json"
+        os.makedirs(os.path.dirname(box), exist_ok=True)
+        spec_rel = os.path.relpath(os.path.abspath(args[0]), ROOT)
+        json.dump({"spec": spec_rel, "only": only}, open(box, "w"), ensure_ascii=False, indent=1)
+        subprocess.run(["git", "-C", ROOT, "add", box, spec_rel, f"{A['rel']}data"], check=False)
+        out["outbox"] = f"{os.path.relpath(box, ROOT)}: main 에 push 하면 Actions 가 {A['id']} 계정으로 게시"
+        print(json.dumps(out, ensure_ascii=False)); return
     if only in (None, "ig"):
         if posted("ig", slug):
             out["ig"] = "이미 게시됨(건너뜀)"
@@ -230,7 +260,7 @@ def main():
             res = tp.run(th_post); record("threads", slug, th_post, res, kst); out["threads"] = res
     if use_yt:
         import yt_post as yt
-        qfile = f"{ROOT}/yt/queue/{kst:%Y-%m-%d}-{slug}.json"
+        qfile = f"{A['root']}/yt/queue/{kst:%Y-%m-%d}-{slug}.json"
         if posted("yt", slug) or os.path.exists(qfile):
             out["yt"] = "이미 게시됨/대기 중(건너뜀)"
         elif yt.creds():  # 토큰이 있는 곳이면 바로 업로드
@@ -238,15 +268,18 @@ def main():
                 res = yt.run(yt_post); record("yt", slug, yt_post, res, kst); out["yt"] = res
             except Exception as e:  # 유튜브 실패가 인스타·Threads 기록을 막지 않게
                 out["yt_error"] = str(e)[:300]
+        elif A["secret"]:  # kitchen·home 은 Actions 안에서 계정 시크릿으로 바로 올림
+            out["yt"] = "유튜브 토큰 없음(YT_CREDENTIALS_" + A["secret"] + " 시크릿 확인)"
         else:  # 클라우드 세션: 대기열에 넣으면 main push 때 GitHub Actions 가 업로드
             os.makedirs(os.path.dirname(qfile), exist_ok=True)
             json.dump(yt_post, open(qfile, "w"), ensure_ascii=False, indent=1)
             out["yt"] = f"대기열에 넣음({os.path.basename(qfile)}): main 에 push 하면 Actions 가 업로드"
-    for q in glob.glob(f"{ROOT}/queue/*-{slug}.json"):  # 옛 Threads 대기열의 같은 상품 제거
+    for q in (glob.glob(f"{ROOT}/queue/*-{slug}.json") if not A["secret"] else []):  # 옛 Threads 대기열(육아)의 같은 상품 제거
         os.remove(q); out.setdefault("removed_from_queue", []).append(os.path.basename(q))
     import build_dm_map, build_site
-    build_dm_map.build(); build_site.main()
-    subprocess.run(["git", "-C", ROOT, "add", "-A", "ig", "posts", "yt", "queue", "data", "thumbs", "index.html"], check=False)
+    build_dm_map.build(A); build_site.main(A)
+    paths = [A["rel"] + p for p in ("ig", "posts", "yt", "data", "thumbs", "index.html")] + (["queue"] if not A["secret"] else [])
+    subprocess.run(["git", "-C", ROOT, "add", "-A"] + [p for p in paths if os.path.exists(os.path.join(ROOT, p))], check=False)
     print(json.dumps(out, ensure_ascii=False))
 
 
