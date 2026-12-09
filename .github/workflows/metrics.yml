@@ -1,0 +1,45 @@
+name: 성과 수집
+
+# 매일 07:07 KST 에 게시물 성과(조회·반응)를 모아 <계정>/data/metrics/ 에 저장 (scripts/collect_metrics.py).
+# 키친·홈: 인스타·Threads·유튜브 모두. 육아: 유튜브만(육아 인스타·Threads 토큰은 클라우드 세션에만 있어서
+# 클라우드 예약 세션이 collect_metrics.py --account life 로 따로 수집).
+on:
+  schedule:
+    - cron: "7 22 * * *"  # 07:07 KST
+  workflow_dispatch:
+
+concurrency:
+  group: post-account
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 수집
+        env:
+          YT_LIFE: ${{ secrets.YT_CREDENTIALS }}
+          THREADS_TOKEN_KITCHEN: ${{ secrets.THREADS_TOKEN_KITCHEN }}
+          IG_TOKEN_KITCHEN: ${{ secrets.IG_TOKEN_KITCHEN }}
+          YT_CREDENTIALS_KITCHEN: ${{ secrets.YT_CREDENTIALS_KITCHEN }}
+          THREADS_TOKEN_HOME: ${{ secrets.THREADS_TOKEN_HOME }}
+          IG_TOKEN_HOME: ${{ secrets.IG_TOKEN_HOME }}
+          YT_CREDENTIALS_HOME: ${{ secrets.YT_CREDENTIALS_HOME }}
+        run: |
+          YT_CREDENTIALS="$YT_LIFE" python3 scripts/collect_metrics.py --account life --only yt || true
+          THREADS_TOKEN="$THREADS_TOKEN_KITCHEN" IG_TOKEN="$IG_TOKEN_KITCHEN" YT_CREDENTIALS="$YT_CREDENTIALS_KITCHEN" \
+            python3 scripts/collect_metrics.py --account kitchen || true
+          THREADS_TOKEN="$THREADS_TOKEN_HOME" IG_TOKEN="$IG_TOKEN_HOME" YT_CREDENTIALS="$YT_CREDENTIALS_HOME" \
+            python3 scripts/collect_metrics.py --account home || true
+      - name: 기록 저장
+        run: |
+          git config user.name "littlepick-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A data/metrics kitchen/data/metrics home/data/metrics 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "성과 수집"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done
