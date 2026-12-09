@@ -1,0 +1,44 @@
+{
+ "ig": {
+  "followers": 0,
+  "posts": [
+   {
+    "post": "2026-12-09-dashi-pack",
+    "media_id": "18477416557137017",
+    "likes": 0,
+    "comments": 0,
+    "insights_error": "(#10) Application does not have permission for this action"
+   }
+  ],
+  "at_kst": "2026-12-10 08:52"
+ },
+ "threads": {
+  "followers": 0,
+  "posts": [
+   {
+    "post": "2026-12-09-dashi-pack",
+    "style": "A",
+    "views": 7,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   }
+  ],
+  "at_kst": "2026-12-10 08:52"
+ },
+ "yt": {
+  "posts": [
+   {
+    "post": "2026-12-09-dashi-pack",
+    "video_id": "UX69Fadzt5M",
+    "views": 944,
+    "likes": 3,
+    "comments": 1,
+    "privacy": "public"
+   }
+  ],
+  "at_kst": "2026-12-10 08:52"
+ }
+}

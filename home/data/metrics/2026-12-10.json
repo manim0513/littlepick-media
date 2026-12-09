@@ -1,0 +1,44 @@
+{
+ "ig": {
+  "followers": 0,
+  "posts": [
+   {
+    "post": "2026-12-09-window-bubble-wrap",
+    "media_id": "18378527455241530",
+    "likes": 0,
+    "comments": 0,
+    "insights_error": "(#10) Application does not have permission for this action"
+   }
+  ],
+  "at_kst": "2026-12-10 08:52"
+ },
+ "threads": {
+  "followers": 0,
+  "posts": [
+   {
+    "post": "2026-12-09-window-bubble-wrap",
+    "style": "E",
+    "views": 1,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   }
+  ],
+  "at_kst": "2026-12-10 08:52"
+ },
+ "yt": {
+  "posts": [
+   {
+    "post": "2026-12-09-window-bubble-wrap",
+    "video_id": "ztXxFIX2Ylg",
+    "views": 0,
+    "likes": 0,
+    "comments": 1,
+    "privacy": "public"
+   }
+  ],
+  "at_kst": "2026-12-10 08:52"
+ }
+}
