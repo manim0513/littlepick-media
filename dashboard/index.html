@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>리틀픽 운영 대시보드</title>
+<meta name="claude:search" content="리틀픽 세 계정(육아·키친·홈)의 인스타 릴스, Threads, 유튜브 쇼츠 운영을 한눈에 보는 편성표형 대시보드입니다. 오늘 게시 순서와 상태, 대기 중인 영상 미리보기, 이번 주 상품 계획, 채널별 조회·반응을 보고, 참고 의견을 남길 수 있습니다. 방송 편성표처럼 시간이 왼쪽에 크게 걸린 목록이 중심입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top band">
+  <div class="brand"><b>리틀픽</b> 운영 편성표</div>
+  <h1 id="title">불러오는 중…</h1>
+  <p id="sub" class="sub"></p>
+  <div id="kpis" class="kpis"></div>
+  <div class="filters" id="filters" role="group" aria-label="계정 선택"></div>
+</header>
+<nav class="tabs scroll" id="tabs" aria-label="보기">
+  <a href="#today">오늘</a><a href="#videos">영상</a><a href="#week">주간</a><a href="#results">성과</a><a href="#schedule">고정 일정</a><a href="#notes">의견<span id="ncount"></span></a>
+</nav>
+<main id="view" class="band"></main>
+<div id="sheet" class="sheet" hidden></div>
+<script src="app.js" charset="utf-8"></script>
+</body>
+</html>
