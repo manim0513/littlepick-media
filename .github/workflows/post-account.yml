@@ -21,6 +21,11 @@ on:
     - cron: "37 23 * * *"  # 08:37 KST 키친 Threads 대화형 글
     - cron: "17 0 * * *"   # 09:17 KST 홈 Threads 대화형 글
   workflow_dispatch:
+    inputs:
+      slot:
+        description: "예약을 대신 실행: 빈칸=outbox/토큰 점검, 아니면 예약 cron 문자열(예: 27 11 * * *)"
+        required: false
+        default: ""
 
 concurrency:
   group: post-account
@@ -44,7 +49,7 @@ jobs:
           THREADS_TOKEN_HOME: ${{ secrets.THREADS_TOKEN_HOME }}
           IG_TOKEN_HOME: ${{ secrets.IG_TOKEN_HOME }}
           YT_CREDENTIALS_HOME: ${{ secrets.YT_CREDENTIALS_HOME }}
-          SCHEDULE: ${{ github.event.schedule }}
+          SCHEDULE: ${{ github.event.schedule || inputs.slot }}
         run: |
           case "$SCHEDULE" in
             "7 2 * * *"|"27 11 * * *") python3 scripts/post_outbox.py --take kitchen ;;
