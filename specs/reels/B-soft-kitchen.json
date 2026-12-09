@@ -1,0 +1,21 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {"file": "/tmp/claude-0/work/music/lofi-goodnight.mp3", "start": 70, "volume": 0.14},
+ "hook": "엄마 요리할 때\n옆에서 같이 요리 중",
+ "lines": [
+  {"say": "엄마가 요리할 때 / 옆에서 같이 요리해요.",
+   "shots": [{"video": "/tmp/claude-0/flow/soft-kitchen-1.mp4", "start": 0.2}, {"video": "/tmp/claude-0/flow/soft-kitchen-1.mp4", "start": 1.4, "zoom": 1.3, "cx": 0.35, "cy": 0.72, "move": "in"}]},
+  {"say": "물 나오는 싱크대에 / 김 나는 냄비까지 있어요.",
+   "shots": [{"video": "/tmp/claude-0/flow/soft-kitchen-1.mp4", "start": 2.6, "zoom": 1.45, "cx": 0.3, "cy": 0.7, "move": "punch"}, {"video": "/tmp/claude-0/flow/soft-kitchen-1.mp4", "start": 3.8, "zoom": 1.3, "cx": 0.32, "cy": 0.78, "move": "right"}]},
+  {"say": "그릇이랑 조리도구까지 / 한 세트로 들어 있어요.",
+   "shots": [{"video": "/tmp/claude-0/flow/soft-kitchen-1.mp4", "start": 5.0, "zoom": 1.35, "cx": 0.3, "cy": 0.75}, {"video": "/tmp/claude-0/flow/soft-kitchen-1.mp4", "start": 6.2, "zoom": 1.15, "cy": 0.6, "move": "left"}]},
+  {"say": "엄마 따라 하기 좋아하는 / 서너 살에게 잘 맞아요.",
+   "shots": [{"video": "/tmp/claude-0/flow/soft-kitchen-1.mp4", "start": 4.4, "move": "in"}]},
+  {"say": "가격은 / 3만원대예요.",
+   "shots": [{"video": "/tmp/claude-0/flow/soft-kitchen-1.mp4", "start": 6.8, "zoom": 1.25, "cx": 0.35, "cy": 0.72}]},
+  {"say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [{"video": "/tmp/claude-0/flow/soft-kitchen-1.mp4", "start": 0.4, "move": "out"}]}
+ ],
+ "highlight": ["김 나는 냄비", "3만원대"]
+}
