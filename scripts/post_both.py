@@ -60,7 +60,16 @@ def check_link(slug, link, no, ig_caption):
 
 def recent_threads(n):
     """최근 Threads 게시글(post.json) n개, 오래된 것 → 최근 순."""
-    files = sorted(glob.glob(f"{A['root']}/posts/*/post.json"))[-n:]
+    def when(f):
+        # 같은 날짜 안에서는 폴더 이름(slug 알파벳) 순서가 게시 순서와 달라서, 실제 게시 시각으로 정렬
+        r = os.path.join(os.path.dirname(f), "result.json")
+        try:
+            d = json.load(open(r))
+            t = d.get("published_at_kst") or d.get("threads", {}).get("published_at_kst") or ""
+        except Exception:
+            t = ""
+        return (t or os.path.basename(os.path.dirname(f))[:10], f)
+    files = sorted(glob.glob(f"{A['root']}/posts/*/post.json"), key=when)[-n:]
     return [json.load(open(f)) for f in files]
 
 
