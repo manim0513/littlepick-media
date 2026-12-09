@@ -9,6 +9,7 @@ ig/posts/*/post.json(coupang_link) + result.json(media_id) + data/catalog.json(�
 import glob, io, json, os, subprocess, sys, urllib.request
 sys.path.insert(0, os.path.dirname(__file__))
 import accounts
+import coupang_links as cl
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGES = "https://manim0513.github.io/littlepick-media"
@@ -63,6 +64,8 @@ def build(acc=None):
             continue
         slug = os.path.basename(d.rstrip("/")).split("-", 3)[-1]  # 2026-11-27-<slug>
         info = catalog.get(slug, {})
+        cl.sync_catalog(info, slug) if info else None
+        link = (info.get("links") or {}).get("ig") or link  # 채널별 링크가 생기면 이미 게시된 릴스 DM 도 ig 링크로
         e = {"slug": slug, "name": info.get("name") or "추천 제품", "link": link}
         if ensure_thumb(slug, R):
             e["image"] = f"{acc['pages']}/thumbs/{slug}.jpg"
