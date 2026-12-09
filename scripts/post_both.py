@@ -21,6 +21,9 @@ spec 예:
  "yt_description": "(선택) 없으면 훅 + ✔3줄 + '채널 프로필 링크 → 상품 모음 {no}번' + 해시태그"
 }
 - {no}: data/catalog.json 의 상품 번호(없으면 새 번호를 미리 붙임), {link}: coupang_link.
+- 채널별 링크(scripts/coupang_links.py): products/<slug>.json 에 "links"(ig·threads·page)가 있으면
+  catalog 에 복사하고 Threads 댓글엔 threads 링크, 인스타 DM 엔 ig 링크, 모음 페이지엔 page 링크를 씀.
+  spec 의 coupang_link 는 계속 공용 link(catalog "link") 그대로 → 대기열 형식은 안 바뀜.
 - 영상은 main 의 GitHub Pages 주소여야 함(브랜치 raw 주소는 브랜치가 지워지면 끊김).
 - 이미 같은 날짜·slug 로 게시된 쪽은 건너뜀(중복 게시 방지).
 - 게시 후: ig/posts·posts 기록, ig/dm_map.json(즉시 DM 서버용), index.html(모음 페이지) 갱신,
@@ -30,6 +33,7 @@ spec 예:
 import datetime, glob, json, os, re, subprocess, sys, urllib.request
 sys.path.insert(0, os.path.dirname(__file__))
 import accounts
+import coupang_links as cl
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # 저장소 맨 위(영상·상품 공용)
 A = accounts.get()  # main() 에서 --account 로 다시 정함
@@ -190,6 +194,15 @@ def catalog_no(slug, save=True):
     return cat[slug]["no"]
 
 
+def catalog_entry(slug, save=True):
+    """catalog 상품 한 개. products/<slug>.json 에 채널별 링크가 생겼으면 catalog 에도 복사."""
+    path = f"{A['root']}/data/catalog.json"
+    cat = json.load(open(path))
+    if cl.sync_catalog(cat[slug], slug) and save:
+        json.dump(cat, open(path, "w"), ensure_ascii=False, indent=1)
+    return cat[slug]
+
+
 BASE = {"ig": "ig/posts", "threads": "posts", "yt": "yt/posts"}
 
 
@@ -220,22 +233,25 @@ def main():
     if not dry:
         check_video(url)
     no = catalog_no(slug, save=not dry)
-    fill = lambda s: s.replace("{no}", str(no)).replace("{link}", link)
+    entry = catalog_entry(slug, save=not dry)  # products/<slug>.json 의 채널별 링크(links)도 여기로 복사
+    ig_link, th_link, yt_link = (cl.link_for(entry, ch) or link for ch in ("ig", "threads", "yt"))
+    fill = lambda s, ln=link: s.replace("{no}", str(no)).replace("{link}", ln)
     ig_post = {"caption": fill(spec["ig_caption"]), "video_url": url, "share_to_feed": True,
-               "coupang_link": link}
+               "coupang_link": ig_link}
+    reply = (spec.get("threads_reply") or AD).replace(link, "{link}")  # 공용 링크를 적어 둔 spec 도 채널 링크로
     th_post = {"text": fill(spec["threads_text"]), "video_url": url,
-               "reply": fill(spec.get("threads_reply") or AD), "topic": A["topic"]}
+               "reply": fill(reply, th_link), "topic": A["topic"]}
     if spec.get("style"):
         th_post["style"] = spec["style"]  # docs/RULEBOOK.md 형식 순환 기록
-    err = check_rules(ig_post["caption"], th_post["text"], th_post["reply"], link,
+    err = check_rules(ig_post["caption"], th_post["text"], th_post["reply"], th_link,
                       spec.get("style"), only)
-    err += check_link(slug, link, no, ig_post["caption"])
+    err += check_link(slug, link, no, ig_post["caption"]) + cl.check(entry, slug)
     use_yt = only in (None, "yt") and not spec.get("skip_yt")  # 유튜브는 기본 포함
     if use_yt:
         title, desc, tags = yt_from_ig(ig_post["caption"], no, spec)
         yt_post = {"title": title, "description": desc, "tags": list(dict.fromkeys(tags + A["tags"])),
                    "video_url": url, "privacy": spec.get("yt_privacy", "public"),
-                   "comment": th_post["reply"], "coupang_link": link}
+                   "comment": fill(reply, yt_link), "coupang_link": yt_link}
         err = (err if only != "yt" else []) + check_yt(title, desc)
     if err:
         sys.exit("규칙 위반으로 멈춰요:\n- " + "\n- ".join(err))

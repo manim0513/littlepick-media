@@ -3,10 +3,12 @@
 data/catalog.json(slug → name, desc, link, no) 중 이미 게시된(posts/, ig/posts/) 상품만, 번호 큰 순(새 상품이 위)으로.
 no = 상품 고유 번호(처음 게시된 순서로 한 번 붙으면 바뀌지 않음). 인스타 캡션의 "프로필 링크에서 N번"에 씀.
 썸네일: thumbs/<slug>.jpg
+링크: 채널별 링크(links.page, scripts/coupang_links.py)가 있으면 그것, 없으면 공용 link.
 """
 import html, json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import accounts
+import coupang_links as cl
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -25,6 +27,8 @@ def main(acc=None):
         slug = d[11:]
         if slug in cat and slug not in first:
             first.append(slug)
+    for slug, c in cat.items():  # products/<slug>.json 에서 만든 채널별 링크를 catalog 에 반영
+        cl.sync_catalog(c, slug)
     nxt = max([c.get("no", 0) for c in cat.values()] + [0]) + 1
     for slug in first:
         if not cat[slug].get("no"):
@@ -35,7 +39,7 @@ def main(acc=None):
     cards = []
     for s in posted:
         c = cat[s]; thumb = f"thumbs/{s}.jpg" if os.path.exists(f"{ROOT}/thumbs/{s}.jpg") else ""
-        cards.append(f'''<a class="card" href="{html.escape(c["link"])}" target="_blank" rel="sponsored noopener">
+        cards.append(f'''<a class="card" href="{html.escape(cl.link_for(c, "page"))}" target="_blank" rel="sponsored noopener">
   <em class="no">{c["no"]}번</em><img src="{thumb}" alt="" loading="lazy" width="96" height="96">
   <div class="txt"><b>{html.escape(c["name"])}</b><span>{html.escape(c["desc"])}</span></div>
   <i>보기 →</i></a>''')
