@@ -45,14 +45,17 @@ jobs:
           THREADS_TOKEN_HOME: ${{ secrets.THREADS_TOKEN_HOME }}
           IG_TOKEN_HOME: ${{ secrets.IG_TOKEN_HOME }}
           YT_CREDENTIALS_HOME: ${{ secrets.YT_CREDENTIALS_HOME }}
+          IG_TOKEN_LIFE: ${{ secrets.IG_TOKEN }}
+          YT_CREDENTIALS_LIFE: ${{ secrets.YT_CREDENTIALS }}
           SCHEDULE: ${{ github.event.schedule || inputs.slot }}
         run: |
           case "$SCHEDULE" in
             "7 2 * * *"|"27 11 * * *") python3 scripts/post_outbox.py --take kitchen ;;
             "47 4 * * *"|"7 13 * * *") python3 scripts/post_outbox.py --take home ;;
-            "37 23 * * *") THREADS_TOKEN="$THREADS_TOKEN_KITCHEN" python3 scripts/post_talk.py --account kitchen ;;
+            "37 23 * * *") THREADS_TOKEN="$THREADS_TOKEN_KITCHEN" python3 scripts/post_talk.py --account kitchen
+                           python3 scripts/post_outbox.py --check-all ;;  # 매일 아침 토큰 점검(실패하면 08:37 예약이 알림)
             "17 0 * * *") THREADS_TOKEN="$THREADS_TOKEN_HOME" python3 scripts/post_talk.py --account home ;;
-            *) python3 scripts/post_outbox.py ;;
+            *) python3 scripts/post_outbox.py && python3 scripts/post_outbox.py --check-all ;;
           esac
       - name: 기록 저장
         if: always()

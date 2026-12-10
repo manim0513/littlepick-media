@@ -29,6 +29,7 @@ def check(name, env):
     """토큰이 살아 있는지와 어느 계정에 연결됐는지만 확인(게시 없음, 토큰은 출력 안 함)."""
     import urllib.parse, urllib.request
     acc = accounts.get(name)
+    ok = True
 
     def get(url, **q):
         try:
@@ -38,11 +39,13 @@ def check(name, env):
     if env.get("THREADS_TOKEN"):
         r = get("https://graph.threads.net/v1.0/me", fields="username", access_token=env["THREADS_TOKEN"])
         print(f"[{name}] Threads:", r.get("username") or r)
+        ok = ok and r.get("username") == acc.get("threads_user")
     if env.get("IG_TOKEN"):
         t = env["IG_TOKEN"]
         api = "https://graph.instagram.com/v23.0" if t.startswith("IG") else "https://graph.facebook.com/v23.0"
         r = get(f"{api}/{acc['ig_id'] or 'me'}", fields="username", access_token=t)
         print(f"[{name}] 인스타({t[:4]}…):", r.get("username") or r)
+        ok = ok and r.get("username") == acc.get("ig_user")
     if env.get("YT_CREDENTIALS"):
         c = json.loads(env["YT_CREDENTIALS"])
         try:
@@ -55,6 +58,8 @@ def check(name, env):
             print(f"[{name}] 유튜브:", ch["snippet"]["title"], ch["id"])
         except Exception as e:
             print(f"[{name}] 유튜브 확인 실패:", e)
+            ok = False
+    return ok
 
 
 def take(name):
@@ -79,6 +84,23 @@ def take(name):
 
 def main():
     args = sys.argv[1:]
+    if "--check-all" in args:
+        # 매일 아침 토큰 점검: 시크릿이 있는 계정·채널을 조회해서 하나라도 끊겼으면 실패로 끝냄
+        bad = []
+        for name in ("life", "kitchen", "home"):
+            sec = accounts.get(name)["secret"]
+            env = {}
+            for k in ("THREADS_TOKEN", "IG_TOKEN", "YT_CREDENTIALS"):
+                v = os.environ.get(f"{k}_{sec}" if sec else f"{k}_LIFE")
+                if v:
+                    env[k] = v
+            if env and not check(name, env):
+                bad.append(name)
+        if bad:
+            print("::error::토큰 점검 실패:", ", ".join(bad), "(위 로그에서 어느 채널인지 확인)")
+            sys.exit(1)
+        print("토큰 점검: 모두 정상")
+        return
     if "--take" in args:
         take(args[args.index("--take") + 1])
     fails = 0
