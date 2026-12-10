@@ -5,7 +5,7 @@
 
 | 채널 | 쓰는 곳 | subId (life / kitchen / home) |
 |---|---|---|
-| ig | 인스타 댓글 → 카드 DM | lifeig / kitchenig / homeig |
+| ig | 인스타 댓글 → 카드 DM | lifeinsta / kitcheninsta / homeinsta |
 | threads | Threads 댓글 | lifethreads / kitchenthreads / homethreads |
 | page | 프로필 모음 페이지(인스타·Threads·쇼츠 프로필 링크) | lifepage / kitchenpage / homepage |
 
@@ -22,17 +22,18 @@
 
 1. 컨테이너: `python3 scripts/channel_links.py todo > /tmp/todo.json` (상품 × 3채널 목록)
 2. 노트북 내장 브라우저 partners.coupang.com 탭에서 아래 스크립트 실행(todo 내용을 `TODO` 에 붙여 넣음).
-   처음 한 번은 1개만 만들고, 그 단축 링크를 열어 최종 주소에 `subid=<subId>` 가 붙는지 확인할 것.
-   (안 붙으면 파라미터 이름이 다른 것 → 파트너스 '링크 생성' 화면의 채널 아이디 입력란이 보내는 요청을 보고 맞춤)
+   - 채널 아이디는 파트너스 '채널 아이디 관리'(계정 메뉴 → /affiliate/sub-ids)에 **먼저 등록**돼 있어야 함(8~20자 영문·숫자, 개수 상한 있음).
+   - 링크 생성 API(`/api/v1/url/any`)에는 subId 파라미터가 없고, 사이트가 **`x-sub-id` 헤더**(화면 위 채널 아이디 선택값, sessionStorage `currentSubId`)로 보냄. 로그인 토큰은 `x-token` 헤더(쿠키 AFATK).
+   - 처음 한 번은 1개만 만들어 단축 링크 최종 주소에 `subid=<subId>` 가 붙는지 확인.
 3. 결과 JSON 을 `/tmp/done.json` 에 저장 → `python3 scripts/channel_links.py apply /tmp/done.json` → main push.
 
 ```js
 const TODO = [/* todo.json 내용 */];
-const xsrf = decodeURIComponent((document.cookie.match(/XSRF-TOKEN=([^;]+)/) || [])[1] || "");
+const tok = (document.cookie.match(/AFATK=([^;]+)/) || [])[1] || "";
 const done = [];
 for (const t of TODO) {
-  const q = new URLSearchParams({ coupangUrl: t.coupangUrl, subId: t.subId });
-  const r = await fetch(`/api/v1/url/any?${q}`, { headers: { "X-XSRF-TOKEN": xsrf } });
+  const r = await fetch(`/api/v1/url/any?coupangUrl=${encodeURIComponent(t.coupangUrl)}`,
+                        { headers: { "x-token": tok, "x-sub-id": t.subId } });
   const j = await r.json();
   if (r.status === 429 || j.rCode === "429") { console.log("한도 경고, 멈춤", j); break; }
   done.push({ slug: t.slug, channel: t.channel, subId: t.subId, shortUrl: j.data && j.data.shortUrl });

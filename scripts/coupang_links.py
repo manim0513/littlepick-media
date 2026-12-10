@@ -10,7 +10,8 @@
   page    프로필 모음 페이지(인스타·Threads·쇼츠 프로필 링크에서 들어옴)
   yt      쇼츠 댓글(댓글이 막혀 있으면 안 쓰임) — 없으면 page 링크를 씀
 
-subId 이름 = <계정><채널>, 예: lifeig, kitchenthreads, homepage (영문 소문자만)
+subId 이름 = <계정><채널이름>, 예: lifeinsta, kitchenthreads, homepage
+  (파트너스 규칙: 8~20자 영문·숫자. 파트너스 '채널 아이디 관리'에 먼저 등록해야 쓸 수 있음)
 
 어디에 적나:
   products/<slug>.json   "links": {"ig": "...", "threads": "...", "page": "..."}  ← 링크를 만든 곳(원본)
@@ -26,9 +27,12 @@ FALLBACK = {"yt": "page"}
 LINK_RE = r"https://link\.coupang\.com/a/[A-Za-z0-9]+"
 
 
+SUB_NAME = {"ig": "insta", "threads": "threads", "page": "page", "yt": "shorts"}
+
+
 def sub_id(account, channel):
-    """파트너스 채널 아이디. 예: sub_id('kitchen', 'ig') == 'kitchenig'"""
-    return f"{account}{channel}"
+    """파트너스 채널 아이디(8~20자). 예: sub_id('kitchen', 'ig') == 'kitcheninsta'"""
+    return f"{account}{SUB_NAME[channel]}"
 
 
 def product_links(slug):
