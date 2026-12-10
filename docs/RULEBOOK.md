@@ -97,7 +97,7 @@
 1. `data/catalog.json` 에 상품(name, desc, link) 추가. link 는 **쿠팡 파트너스에서 내 계정(AF7498628)으로 만든 단축 링크 `https://link.coupang.com/a/...`만**. 쿠팡 상품 주소(www.coupang.com/vp/...)를 그대로 쓰면 수익이 집계되지 않음.
 2. `specs/both/<slug>.json` 작성: `slug, video_url, coupang_link, style, ig_caption({no}), threads_text, threads_reply(생략 시 기본 대가성+링크)`.
 3. `python3 scripts/post_both.py specs/both/<slug>.json --dry-run` → 규칙 위반이면 고친 뒤 다시. 자동 검사에 링크 검사 포함: 파트너스 단축 링크 형식, spec 링크 = catalog 링크(모음 페이지·DM·댓글 링크가 같아야 함), 인스타 캡션 "N번" = catalog 번호.
-   - 채널별 링크: `products/<slug>.json` 에 `links`(ig·threads·page, 채널 아이디 subId 다름)가 있으면 Threads 댓글·인스타 DM·모음 페이지가 각자 그 링크를 씀. spec 의 coupang_link 는 공용 link 그대로. 만드는 법·subId 이름은 [CHANNEL_LINKS.md](CHANNEL_LINKS.md).
+   - 채널별 링크: `products/<slug>.json` 에 `links`(ig·threads·page, 채널 아이디 subId 다름)가 있으면 Threads 댓글·인스타 DM·모음 페이지가 각자 그 링크를 씀. spec 의 coupang_link 는 공용 link 그대로. 만드는 법·subId 이름(lifeinsta 등)은 [CHANNEL_LINKS.md](CHANNEL_LINKS.md).
 4. 실제 게시 → 기록·dm_map·모음 페이지 갱신 → **main 에 push**(즉시 DM 서버가 main Pages 의 ig/dm_map.json 만 읽음).
 
 ## 4-1. 유튜브 쇼츠 (같은 영상, 2026-12-02 추가)
