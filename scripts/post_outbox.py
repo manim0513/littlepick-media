@@ -102,8 +102,10 @@ def main():
         subscribe_comments(env.get("IG_TOKEN"))
         for box in boxes:
             req = json.load(open(box))
-            onlys = [req["only"]] if req.get("only") else [c for c in ("ig", "threads", "yt") if have[c]]
+            o = req.get("only")
+            onlys = ([o] if isinstance(o, str) else list(o)) if o else [c for c in ("ig", "threads", "yt") if have[c]]
             ok = True
+            failed = []
             for only in onlys:
                 if not have[only]:
                     print(f"[{name}] {only} 토큰 없음, 건너뜀"); continue
@@ -112,9 +114,15 @@ def main():
                                    capture_output=True, text=True)
                 print(f"[{name}] {os.path.basename(box)} {only}:", r.stdout.strip()[-600:], r.stderr.strip()[-600:])
                 ok = ok and r.returncode == 0
+                if r.returncode != 0:
+                    failed.append(only)
             if ok:
                 os.remove(box)
             else:
+                # 성공한 채널은 다음 실행 때 다시 올리지 않게, 실패한 채널만 남김(중복 게시 방지)
+                if failed:
+                    req["only"] = failed if len(failed) > 1 else failed[0]
+                    json.dump(req, open(box, "w"), ensure_ascii=False, indent=1)
                 fails += 1
     sys.exit(1 if fails else 0)
 
