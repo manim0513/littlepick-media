@@ -28,6 +28,15 @@ const ACCOUNTS = [
   { id: "home", map: `${PAGES}/home/ig/dm_map.json`, token: (env) => env.IG_TOKEN_HOME, user: "littlepicks.home" },
 ];
 const DISCLOSURE = "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다";
+// DM 보낸 뒤 댓글에 다는 공개 답글(같은 문장 반복을 피하려고 돌려 씀). 링크·광고 문구 없음.
+// 대화가 이어지는 게시물로 보이게 하고, 팔로우 안 한 사람의 DM이 '메시지 요청'에 묻히는 걸 알려 줌.
+const PUBLIC_REPLIES = [
+  "DM으로 링크 보내드렸어요 💌 안 보이시면 메시지 요청함도 확인해 주세요!",
+  "방금 보내드렸어요! 팔로우 전이면 DM이 '요청'에 들어가 있을 수 있어요 🙂",
+  "링크 DM 드렸어요 ✨ 요청함에 있을 수도 있어요!",
+  "보내드렸어요 💛 혹시 안 보이면 메시지 요청함 한 번 봐 주세요",
+  "DM 확인해 주세요! 요청함으로 갈 때가 있어요 📩",
+];
 const TEXT_MSG = (link) =>
   `댓글 남겨주셔서 감사해요! 말씀하신 제품 링크예요 👇\n${link}\n\n(${DISCLOSURE})`;
 
@@ -114,6 +123,7 @@ async function handle(body, env) {
       }
       if (env.DM_KV) await env.DM_KV.put(key, ev.cid, { expirationTtl: 86400 * 90 });
       r.sent = kind; r.slug = item.slug;
+      if (!ev.parent) r.replied = await publicReply(env, acc, ev); // 첫 댓글에만, 같은 사람·게시물 1회(위 key)
     } catch (e) {
       r.error = String(e.message || e);
     }
@@ -142,6 +152,25 @@ async function send(env, acc, ev, message) {
     body: JSON.stringify({ recipient: { comment_id: ev.cid }, message }),
   });
   return r.json().catch(() => ({ error: { message: `HTTP ${r.status}` } }));
+}
+
+async function publicReply(env, acc, ev) {
+  try {
+    const token = acc.token(env);
+    const api = token.startsWith("IG") ? "https://graph.instagram.com/v23.0" : API;
+    let h = 0;
+    for (const ch of ev.cid) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+    const message = PUBLIC_REPLIES[h % PUBLIC_REPLIES.length];
+    const r = await fetch(`${api}/${ev.cid}/replies`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ message }),
+    });
+    const j = await r.json().catch(() => ({}));
+    return j.id ? "ok" : `fail: ${j.error?.message || r.status}`;
+  } catch (e) {
+    return `fail: ${e.message || e}`;
+  }
 }
 
 async function loadMaps(env) {
