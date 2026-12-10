@@ -1,0 +1,101 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 100,
+  "volume": 0.14
+ },
+ "hook": "창틀 물 고임\n이걸로 끝",
+ "lines": [
+  {
+   "say": "아침마다 창틀에 / 물 고이죠?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/condensation-tape-1.mp4",
+     "start": 6.4,
+     "zoom": 1.2,
+     "cx": 0.4,
+     "cy": 0.4
+    },
+    {
+     "video": "/tmp/claude-0/flow/condensation-tape-1.mp4",
+     "start": 0.2
+    }
+   ]
+  },
+  {
+   "say": "유리 아래쪽에 / 이 테이프만 붙여두면 돼요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/condensation-tape-1.mp4",
+     "start": 0.8,
+     "zoom": 1.5,
+     "cx": 0.35,
+     "cy": 0.65,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/condensation-tape-1.mp4",
+     "start": 2.2,
+     "zoom": 1.4,
+     "cx": 0.45,
+     "cy": 0.6,
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "흘러내린 물을 / 테이프가 머금어요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/condensation-tape-1.mp4",
+     "start": 3.6,
+     "zoom": 1.6,
+     "cx": 0.5,
+     "cy": 0.6,
+     "move": "punch"
+    }
+   ]
+  },
+  {
+   "say": "창틀 곰팡이 걱정도 / 줄어들어요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/condensation-tape-1.mp4",
+     "start": 4.6,
+     "zoom": 1.3,
+     "cx": 0.5,
+     "cy": 0.55,
+     "move": "left"
+    }
+   ]
+  },
+  {
+   "say": "한 롤에 / 5천원대예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/condensation-tape-1.mp4",
+     "start": 5.4,
+     "zoom": 1.2,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/condensation-tape-1.mp4",
+     "start": 6.6,
+     "move": "out"
+    }
+   ]
+  }
+ ],
+ "highlight": [
+  "머금어요",
+  "5천원대"
+ ]
+}

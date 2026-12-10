@@ -1,0 +1,98 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 100,
+  "volume": 0.14
+ },
+ "hook": "어린이집 답례\n한 장 540원",
+ "lines": [
+  {
+   "say": "어린이집 친구들 선물, / 봉투 한 장에 540원이에요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/gift-bag-1.mp4",
+     "start": 3.2
+    },
+    {
+     "video": "/tmp/claude-0/flow/gift-bag-1.mp4",
+     "start": 0.3,
+     "zoom": 1.3,
+     "cx": 0.5,
+     "cy": 0.4,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "크라프트 봉투에 / 산타, 트리 스티커가 붙어 있어요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/gift-bag-1.mp4",
+     "start": 1.2,
+     "zoom": 1.5,
+     "cx": 0.35,
+     "cy": 0.5,
+     "move": "right"
+    },
+    {
+     "video": "/tmp/claude-0/flow/gift-bag-1.mp4",
+     "start": 4.4,
+     "zoom": 1.3,
+     "cx": 0.4,
+     "cy": 0.5
+    }
+   ]
+  },
+  {
+   "say": "간식만 넣고 / 접어주면 끝이에요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/gift-bag-1.mp4",
+     "start": 5.2,
+     "zoom": 1.3,
+     "cx": 0.6,
+     "cy": 0.45,
+     "move": "punch"
+    }
+   ]
+  },
+  {
+   "say": "열두 장이라 / 반 친구들 몫이 다 나와요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/gift-bag-1.mp4",
+     "start": 6.4,
+     "zoom": 1.2,
+     "cy": 0.5,
+     "move": "left"
+    }
+   ]
+  },
+  {
+   "say": "한 세트에 / 6천원대예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/gift-bag-1.mp4",
+     "start": 7.0,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/gift-bag-1.mp4",
+     "start": 3.4,
+     "move": "out"
+    }
+   ]
+  }
+ ],
+ "highlight": [
+  "540원",
+  "6천원대"
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 100,
+  "volume": 0.14
+ },
+ "hook": "현관문 밑\n찬바람 슝?",
+ "lines": [
+  {
+   "say": "현관문 밑에서 / 찬바람 들어오죠?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/door-draft-seal-1.mp4",
+     "start": 0.2
+    },
+    {
+     "video": "/tmp/claude-0/flow/door-draft-seal-1.mp4",
+     "start": 1.6,
+     "zoom": 1.3,
+     "cx": 0.4,
+     "cy": 0.45,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "휴지가 날아갈 정도면 / 틈이 꽤 큰 거예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/door-draft-seal-1.mp4",
+     "start": 2.4,
+     "zoom": 1.2,
+     "cx": 0.4,
+     "cy": 0.5
+    },
+    {
+     "video": "/tmp/claude-0/flow/door-draft-seal-1.mp4",
+     "start": 4.4,
+     "move": "punch"
+    }
+   ]
+  },
+  {
+   "say": "문 밑에 / 이 문풍지 하나 붙이면 돼요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/door-draft-seal-2.mp4",
+     "start": 0.2
+    },
+    {
+     "video": "/tmp/claude-0/flow/door-draft-seal-2.mp4",
+     "start": 1.8,
+     "zoom": 1.4,
+     "cx": 0.3,
+     "cy": 0.6,
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "고무라 말랑해서 / 문 여닫을 때 걸리지 않아요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/door-draft-seal-2.mp4",
+     "start": 4.2,
+     "zoom": 1.3,
+     "cx": 0.35,
+     "cy": 0.65,
+     "move": "left"
+    }
+   ]
+  },
+  {
+   "say": "20미터라 / 집 안 문 여러 개에 다 써요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/door-draft-seal-2.mp4",
+     "start": 5.8,
+     "zoom": 1.2,
+     "cy": 0.6
+    }
+   ]
+  },
+  {
+   "say": "2만원이 안 돼요. / 링크는 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/door-draft-seal-2.mp4",
+     "start": 6.8,
+     "move": "out"
+    },
+    {
+     "video": "/tmp/claude-0/flow/door-draft-seal-1.mp4",
+     "start": 0.1
+    }
+   ]
+  }
+ ],
+ "highlight": [
+  "20미터",
+  "2만원이 안 돼요"
+ ]
+}

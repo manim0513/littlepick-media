@@ -1,0 +1,92 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 100,
+  "volume": 0.14
+ },
+ "hook": "거실 벽 하나로\n크리스마스 사진 맛집",
+ "lines": [
+  {
+   "say": "거실 벽 하나가 / 크리스마스 사진 맛집이 돼요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-photozone-1.mp4",
+     "start": 1.6
+    },
+    {
+     "video": "/tmp/claude-0/flow/xmas-photozone-1.mp4",
+     "start": 2.6,
+     "zoom": 1.3,
+     "cx": 0.5,
+     "cy": 0.35,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "산타마을 배경천을 / 벽에 붙이기만 해요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-photozone-1.mp4",
+     "start": 0.2,
+     "zoom": 1.4,
+     "cx": 0.5,
+     "cy": 0.3,
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "눈사람, 트리 풍선까지 / 한 세트예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-photozone-1.mp4",
+     "start": 3.6,
+     "zoom": 1.25,
+     "cx": 0.5,
+     "cy": 0.4,
+     "move": "left"
+    }
+   ]
+  },
+  {
+   "say": "잠옷만 입혀도 / 사진이 달라져요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-photozone-1.mp4",
+     "start": 5.6,
+     "zoom": 1.2,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "punch"
+    }
+   ]
+  },
+  {
+   "say": "3만원이 안 돼요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-photozone-1.mp4",
+     "start": 6.6,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/xmas-photozone-1.mp4",
+     "start": 1.4,
+     "move": "out"
+    }
+   ]
+  }
+ ],
+ "highlight": [
+  "사진 맛집",
+  "3만원이 안 돼요"
+ ]
+}
