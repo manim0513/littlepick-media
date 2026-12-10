@@ -7,10 +7,15 @@
     "media_id": "18378527455241530",
     "likes": 0,
     "comments": 0,
-    "insights_error": "(#10) Application does not have permission for this action"
+    "views": 106,
+    "reach": 103,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 2584
    }
   ],
-  "at_kst": "2026-12-10 08:52"
+  "at_kst": "2026-12-10 16:30"
  },
  "threads": {
   "followers": 0,
@@ -39,6 +44,6 @@
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-10 08:52"
+  "at_kst": "2026-12-10 16:30"
  }
 }

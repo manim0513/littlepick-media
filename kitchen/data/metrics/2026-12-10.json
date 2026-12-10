@@ -7,10 +7,15 @@
     "media_id": "18477416557137017",
     "likes": 0,
     "comments": 0,
-    "insights_error": "(#10) Application does not have permission for this action"
+    "views": 115,
+    "reach": 107,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 3649
    }
   ],
-  "at_kst": "2026-12-10 08:52"
+  "at_kst": "2026-12-10 16:30"
  },
  "threads": {
   "followers": 0,
@@ -24,21 +29,31 @@
     "reposts": 0,
     "quotes": 0,
     "shares": 0
+   },
+   {
+    "post": "2026-12-10-talk-soup-pick",
+    "style": "T",
+    "views": 20,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
    }
   ],
-  "at_kst": "2026-12-10 08:52"
+  "at_kst": "2026-12-10 16:30"
  },
  "yt": {
   "posts": [
    {
     "post": "2026-12-09-dashi-pack",
     "video_id": "UX69Fadzt5M",
-    "views": 944,
+    "views": 975,
     "likes": 3,
     "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-10 08:52"
+  "at_kst": "2026-12-10 16:30"
  }
 }
