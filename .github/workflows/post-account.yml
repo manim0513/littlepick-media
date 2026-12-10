@@ -12,14 +12,10 @@ on:
   push:
     branches: [main]
     paths: ["kitchen/outbox/**", "home/outbox/**"]
-  # 2026-12-09: 예약 실행이 한 번도 안 돼 파일을 다시 저장해 예약을 다시 등록함
-  schedule:
-    - cron: "7 2 * * *"    # 11:07 KST 키친
-    - cron: "27 11 * * *"  # 20:27 KST 키친
-    - cron: "47 4 * * *"   # 13:47 KST 홈
-    - cron: "7 13 * * *"   # 22:07 KST 홈
-    - cron: "37 23 * * *"  # 08:37 KST 키친 Threads 대화형 글
-    - cron: "17 0 * * *"   # 09:17 KST 홈 Threads 대화형 글
+  # 2026-12-10: GitHub 예약(schedule)은 몇 시간씩 늦어 뺌(늦게 돌면 다음 회차 영상을 미리 꺼냄).
+  #   대신 Claude 예약이 회차마다 수동 실행(slot=아래 cron 문자열)으로 돌림.
+  #   키친 11:07 "7 2 * * *" · 20:27 "27 11 * * *" / 홈 13:47 "47 4 * * *" · 22:07 "7 13 * * *"
+  #   대화형 글 키친 08:37 "37 23 * * *" · 홈 09:17 "17 0 * * *"
   workflow_dispatch:
     inputs:
       slot:
