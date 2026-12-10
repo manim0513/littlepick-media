@@ -12,16 +12,16 @@
    "say": "당근채, / 칼질 없이 이렇게 끝나요.",
    "shots": [
     {
-     "video": "/tmp/claude-0/flow/magnet-slicer-2.mp4",
-     "start": 0.3
+     "video": "/tmp/claude-0/flow/magnet-slicer-3.mp4",
+     "start": 0.4,
+     "zoom": 1.3,
+     "cx": 0.45,
+     "cy": 0.6,
+     "move": "in"
     },
     {
      "video": "/tmp/claude-0/flow/magnet-slicer-2.mp4",
-     "start": 1.6,
-     "zoom": 1.4,
-     "cx": 0.6,
-     "cy": 0.4,
-     "move": "in"
+     "start": 0.3
     }
    ]
   },
@@ -29,15 +29,15 @@
    "say": "손 보호 캡에 넣고 / 위아래로 밀기만 해요.",
    "shots": [
     {
-     "video": "/tmp/claude-0/flow/magnet-slicer-1.mp4",
-     "start": 0.2
+     "video": "/tmp/claude-0/flow/magnet-slicer-3.mp4",
+     "start": 1.6
     },
     {
-     "video": "/tmp/claude-0/flow/magnet-slicer-1.mp4",
-     "start": 1.6,
+     "video": "/tmp/claude-0/flow/magnet-slicer-3.mp4",
+     "start": 3.0,
      "zoom": 1.4,
-     "cx": 0.5,
-     "cy": 0.45,
+     "cx": 0.45,
+     "cy": 0.55,
      "move": "punch"
     }
    ]
@@ -46,11 +46,11 @@
    "say": "칼날을 바꾸면 / 채썰기, 편썰기, 강판까지 돼요.",
    "shots": [
     {
-     "video": "/tmp/claude-0/flow/magnet-slicer-1.mp4",
-     "start": 3.0,
+     "video": "/tmp/claude-0/flow/magnet-slicer-3.mp4",
+     "start": 4.4,
      "zoom": 1.3,
-     "cx": 0.55,
-     "cy": 0.4,
+     "cx": 0.5,
+     "cy": 0.5,
      "move": "right"
     },
     {
@@ -79,8 +79,8 @@
    "say": "세트로 / 1만원대예요.",
    "shots": [
     {
-     "video": "/tmp/claude-0/flow/magnet-slicer-1.mp4",
-     "start": 4.2,
+     "video": "/tmp/claude-0/flow/magnet-slicer-3.mp4",
+     "start": 5.8,
      "zoom": 1.1,
      "move": "in"
     }
