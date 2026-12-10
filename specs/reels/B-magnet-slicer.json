@@ -1,0 +1,104 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 100,
+  "volume": 0.14
+ },
+ "hook": "당근채 30초\n칼질 없이 끝",
+ "lines": [
+  {
+   "say": "당근채, / 칼질 없이 이렇게 끝나요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/magnet-slicer-2.mp4",
+     "start": 0.3
+    },
+    {
+     "video": "/tmp/claude-0/flow/magnet-slicer-2.mp4",
+     "start": 1.6,
+     "zoom": 1.4,
+     "cx": 0.6,
+     "cy": 0.4,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "손 보호 캡에 넣고 / 위아래로 밀기만 해요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/magnet-slicer-1.mp4",
+     "start": 0.2
+    },
+    {
+     "video": "/tmp/claude-0/flow/magnet-slicer-1.mp4",
+     "start": 1.6,
+     "zoom": 1.4,
+     "cx": 0.5,
+     "cy": 0.45,
+     "move": "punch"
+    }
+   ]
+  },
+  {
+   "say": "칼날을 바꾸면 / 채썰기, 편썰기, 강판까지 돼요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/magnet-slicer-1.mp4",
+     "start": 3.0,
+     "zoom": 1.3,
+     "cx": 0.55,
+     "cy": 0.4,
+     "move": "right"
+    },
+    {
+     "video": "/tmp/claude-0/flow/magnet-slicer-2.mp4",
+     "start": 3.0,
+     "zoom": 1.3,
+     "cx": 0.55,
+     "cy": 0.35
+    }
+   ]
+  },
+  {
+   "say": "자석이라 / 칼날끼리 착 붙여서 보관해요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/magnet-slicer-2.mp4",
+     "start": 4.6,
+     "zoom": 1.2,
+     "cx": 0.4,
+     "cy": 0.45,
+     "move": "left"
+    }
+   ]
+  },
+  {
+   "say": "세트로 / 1만원대예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/magnet-slicer-1.mp4",
+     "start": 4.2,
+     "zoom": 1.1,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/magnet-slicer-2.mp4",
+     "start": 0.2,
+     "move": "out"
+    }
+   ]
+  }
+ ],
+ "highlight": [
+  "칼질 없이",
+  "1만원대"
+ ]
+}
