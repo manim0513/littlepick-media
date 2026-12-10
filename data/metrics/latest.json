@@ -155,9 +155,30 @@
     "likes": 0,
     "comments": 0,
     "insights_error": "(#10) Application does not have permission for this action"
+   },
+   {
+    "post": "2026-12-09-led-garland",
+    "media_id": "18104764604560460",
+    "likes": 0,
+    "comments": 0,
+    "insights_error": "(#10) Application does not have permission for this action"
+   },
+   {
+    "post": "2026-12-09-santa-mickey-set",
+    "media_id": "17931807441436198",
+    "likes": 0,
+    "comments": 0,
+    "insights_error": "(#10) Application does not have permission for this action"
+   },
+   {
+    "post": "2026-12-09-soft-kitchen",
+    "media_id": "18036110447859095",
+    "likes": 1,
+    "comments": 0,
+    "insights_error": "(#10) Application does not have permission for this action"
    }
   ],
-  "at_kst": "2026-12-09 04:06"
+  "at_kst": "2026-12-10 12:17"
  },
  "threads": {
   "followers": 2,
@@ -225,7 +246,7 @@
    {
     "post": "2026-11-29-humidifier",
     "style": null,
-    "views": 41,
+    "views": 42,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -285,7 +306,7 @@
    {
     "post": "2026-12-02-handlebar-muff",
     "style": "E",
-    "views": 26,
+    "views": 27,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -305,7 +326,7 @@
    {
     "post": "2026-12-03-xmas-mini-tree",
     "style": "C",
-    "views": 23,
+    "views": 24,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -315,7 +336,7 @@
    {
     "post": "2026-12-04-advent-calendar",
     "style": "A",
-    "views": 30,
+    "views": 31,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -325,7 +346,7 @@
    {
     "post": "2026-12-04-xmas-pajama",
     "style": "B",
-    "views": 22,
+    "views": 23,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -335,7 +356,7 @@
    {
     "post": "2026-12-04-xmas-projector",
     "style": "E",
-    "views": 14,
+    "views": 15,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -345,7 +366,7 @@
    {
     "post": "2026-12-05-xmas-magnet-tile",
     "style": "C",
-    "views": 10,
+    "views": 11,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -355,7 +376,7 @@
    {
     "post": "2026-12-05-xmas-socks",
     "style": "A",
-    "views": 24,
+    "views": 26,
     "likes": 1,
     "replies": 0,
     "reposts": 0,
@@ -365,7 +386,7 @@
    {
     "post": "2026-12-06-kids-camera",
     "style": "B",
-    "views": 38,
+    "views": 97,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -375,7 +396,7 @@
    {
     "post": "2026-12-07-icing-cookie-kit",
     "style": "A",
-    "views": 16,
+    "views": 17,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -385,7 +406,7 @@
    {
     "post": "2026-12-07-moru-tree-kit",
     "style": "E",
-    "views": 10,
+    "views": 11,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -395,7 +416,7 @@
    {
     "post": "2026-12-07-rudolph-headband",
     "style": "C",
-    "views": 9,
+    "views": 10,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -405,7 +426,7 @@
    {
     "post": "2026-12-08-beam-projector-toy",
     "style": "C",
-    "views": 8,
+    "views": 12,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -415,7 +436,7 @@
    {
     "post": "2026-12-08-snowball-orgel",
     "style": "B",
-    "views": 13,
+    "views": 14,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -425,7 +446,47 @@
    {
     "post": "2026-12-08-xmas-sticker-book",
     "style": "E",
+    "views": 8,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-09-led-garland",
+    "style": "A",
     "views": 5,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-09-santa-mickey-set",
+    "style": "E",
+    "views": 7,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-09-soft-kitchen",
+    "style": "C",
+    "views": 19,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-10-talk-winter-out",
+    "style": "T",
+    "views": 0,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -433,7 +494,7 @@
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-09 04:06"
+  "at_kst": "2026-12-10 12:17"
  },
  "yt": {
   "posts": [
