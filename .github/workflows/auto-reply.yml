@@ -1,0 +1,43 @@
+name: 내 게시물 댓글 자동 답글
+
+# 3시간마다(08~23시 KST) 내 게시물에 새로 달린 댓글에 답글 (scripts/auto_reply.py).
+# 키친·홈: Threads·유튜브. 육아: 유튜브(육아 Threads 토큰은 클라우드 세션에만 있음).
+# 인스타 댓글은 즉시 DM 서버(worker)가 DM과 함께 공개 답글을 담.
+on:
+  schedule:
+    - cron: "23 23,2,5,8,11,14 * * *"  # 08:23 11:23 14:23 17:23 20:23 23:23 KST
+  workflow_dispatch:
+
+concurrency:
+  group: post-account
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  reply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 답글
+        env:
+          YT_LIFE: ${{ secrets.YT_CREDENTIALS }}
+          THREADS_TOKEN_KITCHEN: ${{ secrets.THREADS_TOKEN_KITCHEN }}
+          YT_CREDENTIALS_KITCHEN: ${{ secrets.YT_CREDENTIALS_KITCHEN }}
+          THREADS_TOKEN_HOME: ${{ secrets.THREADS_TOKEN_HOME }}
+          YT_CREDENTIALS_HOME: ${{ secrets.YT_CREDENTIALS_HOME }}
+        run: |
+          YT_CREDENTIALS="$YT_LIFE" python3 scripts/auto_reply.py --account life --only yt || true
+          THREADS_TOKEN="$THREADS_TOKEN_KITCHEN" YT_CREDENTIALS="$YT_CREDENTIALS_KITCHEN" \
+            python3 scripts/auto_reply.py --account kitchen || true
+          THREADS_TOKEN="$THREADS_TOKEN_HOME" YT_CREDENTIALS="$YT_CREDENTIALS_HOME" \
+            python3 scripts/auto_reply.py --account home || true
+      - name: 기록 저장
+        run: |
+          git config user.name "littlepick-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A data/auto_reply.json kitchen/data/auto_reply.json home/data/auto_reply.json 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "댓글 자동 답글 기록"
+          for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done

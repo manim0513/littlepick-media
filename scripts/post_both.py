@@ -77,6 +77,28 @@ def recent_threads(n):
     return [json.load(open(f)) for f in files]
 
 
+# 공유·저장 유도 한 줄(룰북 6장): 모르는 사람에게 퍼질 때 '보내기(DM 공유)'가 가장 큰 신호라
+# 캡션 마지막 댓글 유도 바로 위에 넣음. spec 캡션에 이미 보내기·공유·저장 문장이 있으면 그대로 둠.
+SHARE_LINES = {
+    "A": ["📩 같은 고민 있는 분께 보내 주세요", "💌 필요한 친구한테 슬쩍 보내 주세요", "👫 같이 고민하는 분께 공유해 주세요"],
+    "B": ["📌 나중에 보려면 저장해 두세요", "🔖 저장해 두고 필요할 때 꺼내 보세요"],
+    "C": ["📩 고르는 중인 분께 공유해 주세요", "💬 고민 중인 친구한테 보내 주세요"],
+}
+
+
+def add_share_line(caption, fmt, slug):
+    lines = caption.rstrip().split("\n")
+    if any(re.search(r"보내 ?주|공유|저장", ln) for ln in lines):
+        return caption
+    idx = [i for i, ln in enumerate(lines) if ln.strip() and not ln.lstrip().startswith("#")]
+    if not idx:
+        return caption
+    opts = SHARE_LINES.get(fmt or "A", SHARE_LINES["A"])
+    pick = opts[sum(map(ord, slug)) % len(opts)]
+    lines.insert(idx[-1], pick)
+    return "\n".join(lines)
+
+
 def check_rules(ig_caption, th_text, th_reply, link, style=None, only=None):
     """docs/RULEBOOK.md 의 자동 검사 규칙. 어기면 게시하지 않고 멈춤."""
     err = []
@@ -236,7 +258,7 @@ def main():
     entry = catalog_entry(slug, save=not dry)  # products/<slug>.json 의 채널별 링크(links)도 여기로 복사
     ig_link, th_link, yt_link = (cl.link_for(entry, ch) or link for ch in ("ig", "threads", "yt"))
     fill = lambda s, ln=link: s.replace("{no}", str(no)).replace("{link}", ln)
-    ig_post = {"caption": fill(spec["ig_caption"]), "video_url": url, "share_to_feed": True,
+    ig_post = {"caption": add_share_line(fill(spec["ig_caption"]), spec.get("format"), slug), "video_url": url, "share_to_feed": True,
                "coupang_link": ig_link}
     reply = (spec.get("threads_reply") or AD).replace(link, "{link}")  # 공용 링크를 적어 둔 spec 도 채널 링크로
     th_post = {"text": fill(spec["threads_text"]), "video_url": url,
