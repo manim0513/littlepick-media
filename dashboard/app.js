@@ -71,9 +71,9 @@ function vToday() {
     }
     return `<li class="slot ${cls}"><div class="t">${esc(s.time)}</div><div class="bar d-${esc(s.acct)}"></div><div>${body}</div></li>`;
   }).join('');
-  const stale = !isToday ? `<div class="note">데이터가 ${esc(D.generated_kst)} 기준이에요. 오늘 내용은 다음 갱신(매일 07:40·14:10·22:40) 때 바뀌어요.</div>` : '';
+  const stale = !isToday ? `<div class="note">데이터가 ${esc(D.generated_kst)} 기준이에요. 오늘 내용은 다음 갱신(매일 07:40·14:40·22:40) 때 바뀌어요.</div>` : '';
   return `${stale}<ul class="rundown">${li}</ul>
-    <div class="note">상태는 데이터 갱신 시점 기준이에요(매일 07:40·14:10·22:40). '게시 없음'은 갱신 때 기록이 없던 것이에요. GitHub 예약은 수십 분 늦게 올라가기도 해서 다음 갱신 때 바뀔 수 있어요.</div>`;
+    <div class="note">상태는 데이터 갱신 시점 기준이에요(매일 07:40·14:40·22:40). '게시 없음'은 갱신 때 기록이 없던 것이에요. GitHub 예약은 수십 분 늦게 올라가기도 해서 다음 갱신 때 바뀔 수 있어요.</div>`;
 }
 
 // ---------- 영상 ----------
