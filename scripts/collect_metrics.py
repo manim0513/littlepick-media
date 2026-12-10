@@ -113,6 +113,20 @@ def yt(A):
     return {"posts": rows}
 
 
+INSIGHT_KEYS = ("views", "reach", "saved", "shares", "total_interactions", "ig_reels_avg_watch_time")
+
+
+def keep_insights(new, old):
+    """통계 권한 없는 토큰(예: 클라우드 세션의 옛 토큰)으로 다시 돌았을 때, 앞서 모은 상세 수치를 지우지 않음."""
+    prev = {p.get("media_id"): p for p in old.get("posts", [])}
+    for row in new.get("posts", []):
+        p = prev.get(row.get("media_id"))
+        if row.get("insights_error") and p and not p.get("insights_error"):
+            row.update({k: p[k] for k in INSIGHT_KEYS if k in p})
+            row["insights_at"] = p.get("insights_at") or old.get("at_kst")
+            row.pop("insights_error")
+
+
 def main():
     args = sys.argv[1:]
     A = accounts.from_args(args)
@@ -130,6 +144,8 @@ def main():
             print(f"[{A['id']}] {kind}: 토큰 없음, 건너뜀"); continue
         if "error" in r:
             print(f"[{A['id']}] {kind}: 실패 {r['error']}"); continue
+        if kind == "ig":
+            keep_insights(r, snap.get("ig") or {})
         r["at_kst"] = f"{kst:%Y-%m-%d %H:%M}"
         snap[kind] = r
         print(f"[{A['id']}] {kind}: {len(r['posts'])}개 수집")
