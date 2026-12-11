@@ -1,0 +1,94 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 100,
+  "volume": 0.14
+ },
+ "hook": "젖은 운동화\n넣어두기만 하세요",
+ "highlight": [
+  "넣어두기만",
+  "2만원대"
+ ],
+ "lines": [
+  {
+   "say": "젖은 운동화, / 안에 쏙 넣어두기만 해요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/shoe-dryer-1.mp4",
+     "start": 0.0,
+     "zoom": 1.3,
+     "cx": 0.5,
+     "cy": 0.6,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/shoe-dryer-1.mp4",
+     "start": 0.6
+    }
+   ]
+  },
+  {
+   "say": "눈 오는 날 / 젖은 신발 걱정이 줄어요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/shoe-dryer-1.mp4",
+     "start": 4.2,
+     "zoom": 1.25,
+     "cx": 0.5,
+     "cy": 0.6,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "안에 끼우고 / 코드만 꽂으면 돼요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/shoe-dryer-1.mp4",
+     "start": 0.3,
+     "zoom": 1.5,
+     "cx": 0.45,
+     "cy": 0.62,
+     "move": "punch"
+    }
+   ]
+  },
+  {
+   "say": "드라이기 들고 / 서 있을 필요 없어요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/shoe-dryer-1.mp4",
+     "start": 4.6,
+     "zoom": 1.4,
+     "cx": 0.4,
+     "cy": 0.62,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "2만원대 / 신발 건조기예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/shoe-dryer-1.mp4",
+     "start": 5.4,
+     "zoom": 1.3,
+     "cx": 0.55,
+     "cy": 0.65,
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/shoe-dryer-1.mp4",
+     "start": 6.4
+    }
+   ]
+  }
+ ]
+}

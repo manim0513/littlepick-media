@@ -1,0 +1,85 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 100,
+  "volume": 0.14
+ },
+ "hook": "놀이터 10분이면\n손이 꽁꽁",
+ "highlight": [
+  "손이 금방 꽁꽁",
+  "1만원대"
+ ],
+ "lines": [
+  {
+   "say": "놀이터만 나가면 / 손이 금방 꽁꽁 얼죠.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-hand-warmer-1.mp4",
+     "start": 0.0,
+     "zoom": 1.3,
+     "cx": 0.4,
+     "cy": 0.55,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/kids-hand-warmer-1.mp4",
+     "start": 1.2
+    }
+   ]
+  },
+  {
+   "say": "아이 손에 쏙 들어가는 / 미니 핫팩이에요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-hand-warmer-1.mp4",
+     "start": 2.2,
+     "zoom": 1.4,
+     "cx": 0.45,
+     "cy": 0.55,
+     "move": "punch"
+    }
+   ]
+  },
+  {
+   "say": "주머니에 넣어두면 / 손 시릴 때 바로 꺼내 쥐어요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-hand-warmer-1.mp4",
+     "start": 4.0
+    },
+    {
+     "video": "/tmp/claude-0/flow/kids-hand-warmer-1.mp4",
+     "start": 5.2,
+     "zoom": 1.3,
+     "cx": 0.5,
+     "cy": 0.6,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "40개 한 박스에 / 1만원대예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-hand-warmer-1.mp4",
+     "start": 6.2,
+     "zoom": 1.4,
+     "cx": 0.5,
+     "cy": 0.6,
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-hand-warmer-1.mp4",
+     "start": 0.5
+    }
+   ]
+  }
+ ]
+}

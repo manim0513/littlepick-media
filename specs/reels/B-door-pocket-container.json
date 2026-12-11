@@ -1,0 +1,93 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 100,
+  "volume": 0.14
+ },
+ "hook": "냉장고 문 칸\n이렇게 정리해요",
+ "highlight": [
+  "한눈에",
+  "1만원대"
+ ],
+ "lines": [
+  {
+   "say": "냉장고 문 칸, / 이렇게 정리해 보세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/door-pocket-container-1.mp4",
+     "start": 0.0
+    },
+    {
+     "video": "/tmp/claude-0/flow/door-pocket-container-1.mp4",
+     "start": 1.0,
+     "zoom": 1.3,
+     "cx": 0.5,
+     "cy": 0.45,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "하나, 문 칸 폭에 / 쏙 들어가는 둥근 용기.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/door-pocket-container-1.mp4",
+     "start": 1.6,
+     "zoom": 1.4,
+     "cx": 0.55,
+     "cy": 0.45,
+     "move": "punch"
+    }
+   ]
+  },
+  {
+   "say": "둘, 투명해서 / 뭐가 남았는지 한눈에.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/door-pocket-container-1.mp4",
+     "start": 4.0,
+     "zoom": 1.3,
+     "cx": 0.45,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "셋, 밀폐 뚜껑이라 / 반찬 냄새 걱정이 덜해요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/door-pocket-container-1.mp4",
+     "start": 5.5,
+     "zoom": 1.25,
+     "cx": 0.5,
+     "cy": 0.45,
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "글라스락 도어포켓 용기, / 1만원대예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/door-pocket-container-1.mp4",
+     "start": 6.5
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/door-pocket-container-1.mp4",
+     "start": 2.5,
+     "zoom": 1.2,
+     "cx": 0.5,
+     "cy": 0.45
+    }
+   ]
+  }
+ ]
+}

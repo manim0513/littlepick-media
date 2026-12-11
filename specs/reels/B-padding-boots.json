@@ -1,0 +1,103 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 100,
+  "volume": 0.14
+ },
+ "hook": "겨울 아이 부츠\n이 3가지만 보세요",
+ "highlight": [
+  "3가지",
+  "2만원이 안 돼요"
+ ],
+ "lines": [
+  {
+   "say": "겨울 아이 부츠, / 이 3가지만 보세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/padding-boots-1.mp4",
+     "start": 0.0,
+     "zoom": 1.25,
+     "cx": 0.4,
+     "cy": 0.65,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/padding-boots-1.mp4",
+     "start": 1.0,
+     "zoom": 1.3,
+     "cx": 0.45,
+     "cy": 0.65
+    }
+   ]
+  },
+  {
+   "say": "하나, 안쪽에 / 털 안감이 있는지.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/padding-boots-1.mp4",
+     "start": 0.4,
+     "zoom": 1.6,
+     "cx": 0.35,
+     "cy": 0.7,
+     "move": "punch"
+    }
+   ]
+  },
+  {
+   "say": "둘, 지퍼로 / 혼자 신고 벗기 쉬운지.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/padding-boots-1.mp4",
+     "start": 4.5,
+     "zoom": 1.3,
+     "cx": 0.5,
+     "cy": 0.7,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "셋, 발목까지 / 폭 감싸는 높이인지.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/padding-boots-1.mp4",
+     "start": 5.5,
+     "zoom": 1.4,
+     "cx": 0.45,
+     "cy": 0.75,
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "털 안감에 옆 지퍼까지, / 2만원이 안 돼요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/padding-boots-1.mp4",
+     "start": 6.3,
+     "zoom": 1.2,
+     "cx": 0.5,
+     "cy": 0.6
+    },
+    {
+     "video": "/tmp/claude-0/flow/padding-boots-1.mp4",
+     "start": 7.2
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/padding-boots-1.mp4",
+     "start": 0.3,
+     "zoom": 1.2,
+     "cx": 0.4,
+     "cy": 0.65
+    }
+   ]
+  }
+ ]
+}
