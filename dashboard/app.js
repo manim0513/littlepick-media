@@ -255,6 +255,8 @@ async function doRefresh() {
       : c === 'not_granted' || c === 'capability_disabled' ? '이 화면에서는 새로고침을 쓸 수 없어요. claude.ai에서 열어 주세요.'
       : c === 'server_unavailable' || c === 'upstream_error' ? '이미 시작됐을 수 있어요. 3분쯤 기다려 보세요.'
       : '새로고침을 시작하지 못했어요. 잠시 뒤 다시 눌러 주세요.');
+    $('#refmsg').textContent += ` (오류: ${c || 'unknown'}${e?.message ? ' · ' + String(e.message).slice(0, 120) : ''})`;
+    try { const m = await claude.use('mcp'); const l = m && await m.listTools(); $('#refmsg').textContent += ' / 연결: ' + ((l?.servers || []).map(x => x.server + ':' + x.authStatus + ':' + (x.tools || []).map(t => t.name).join('+')).join(', ') || '없음'); } catch (er) { $('#refmsg').textContent += ' / 연결 확인 실패: ' + (er?.code || ''); }
   }
 }
 $('#refbtn').addEventListener('click', () => { if (D) doRefresh(); });
