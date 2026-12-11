@@ -189,7 +189,7 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 3431
+    "ig_reels_avg_watch_time": 5220
    },
    {
     "post": "2026-12-07-moru-tree-kit",
@@ -249,7 +249,7 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 2489
+    "ig_reels_avg_watch_time": 3496
    },
    {
     "post": "2026-12-09-led-garland",
@@ -286,9 +286,33 @@
     "shares": 0,
     "total_interactions": 2,
     "ig_reels_avg_watch_time": 7850
+   },
+   {
+    "post": "2026-12-10-gift-bag",
+    "media_id": "17948697402090581",
+    "likes": 0,
+    "comments": 0,
+    "views": 117,
+    "reach": 112,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 3808
+   },
+   {
+    "post": "2026-12-11-xmas-photozone",
+    "media_id": "18351531400277951",
+    "likes": 0,
+    "comments": 0,
+    "views": 8,
+    "reach": 7,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 1581
    }
   ],
-  "at_kst": "2026-12-10 19:19"
+  "at_kst": "2026-12-11 12:17"
  },
  "threads": {
   "followers": 2,
@@ -296,7 +320,7 @@
    {
     "post": "2026-11-26-carrier-warmer",
     "style": null,
-    "views": 30,
+    "views": 32,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -356,7 +380,7 @@
    {
     "post": "2026-11-29-humidifier",
     "style": null,
-    "views": 42,
+    "views": 45,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -446,7 +470,7 @@
    {
     "post": "2026-12-04-advent-calendar",
     "style": "A",
-    "views": 31,
+    "views": 32,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -476,7 +500,7 @@
    {
     "post": "2026-12-05-xmas-magnet-tile",
     "style": "C",
-    "views": 11,
+    "views": 12,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -526,7 +550,7 @@
    {
     "post": "2026-12-07-rudolph-headband",
     "style": "C",
-    "views": 10,
+    "views": 12,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -556,7 +580,7 @@
    {
     "post": "2026-12-08-xmas-sticker-book",
     "style": "E",
-    "views": 8,
+    "views": 9,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -586,7 +610,17 @@
    {
     "post": "2026-12-09-soft-kitchen",
     "style": "C",
-    "views": 19,
+    "views": 20,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-10-gift-bag",
+    "style": "B",
+    "views": 26,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -596,7 +630,27 @@
    {
     "post": "2026-12-10-talk-winter-out",
     "style": "T",
+    "views": 16,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-11-talk-bath-time",
+    "style": "T",
     "views": 0,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-11-xmas-photozone",
+    "style": "A",
+    "views": 7,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -604,7 +658,7 @@
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-10 12:17"
+  "at_kst": "2026-12-11 12:17"
  },
  "yt": {
   "posts": [
