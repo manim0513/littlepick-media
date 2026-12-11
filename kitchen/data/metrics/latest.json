@@ -12,10 +12,34 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 3649
+    "ig_reels_avg_watch_time": 3655
+   },
+   {
+    "post": "2026-12-10-electric-chopper",
+    "media_id": "18113925697915388",
+    "likes": 0,
+    "comments": 0,
+    "views": 110,
+    "reach": 104,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 3160
+   },
+   {
+    "post": "2026-12-11-magnet-slicer",
+    "media_id": "18116790404620052",
+    "likes": 0,
+    "comments": 0,
+    "views": 107,
+    "reach": 103,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 2024
    }
   ],
-  "at_kst": "2026-12-10 19:20"
+  "at_kst": "2026-12-11 20:32"
  },
  "threads": {
   "followers": 0,
@@ -31,29 +55,75 @@
     "shares": 0
    },
    {
+    "post": "2026-12-10-electric-chopper",
+    "style": "C",
+    "views": 0,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
     "post": "2026-12-10-talk-soup-pick",
+    "style": "T",
+    "views": 24,
+    "likes": 0,
+    "replies": 2,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-11-magnet-slicer",
+    "style": "E",
+    "views": 1,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-11-talk-prep-pain",
     "style": "T",
     "views": 21,
     "likes": 0,
-    "replies": 1,
+    "replies": 0,
     "reposts": 0,
     "quotes": 0,
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-10 19:20"
+  "at_kst": "2026-12-11 20:32"
  },
  "yt": {
   "posts": [
    {
     "post": "2026-12-09-dashi-pack",
     "video_id": "UX69Fadzt5M",
-    "views": 976,
+    "views": 1057,
     "likes": 3,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-10-electric-chopper",
+    "video_id": "_4XVxab56lk",
+    "views": 476,
+    "likes": 2,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-11-magnet-slicer",
+    "video_id": "3N1VjdY55Bw",
+    "views": 203,
+    "likes": 1,
     "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-10 19:20"
+  "at_kst": "2026-12-11 20:32"
  }
 }

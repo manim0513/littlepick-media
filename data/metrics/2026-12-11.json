@@ -285,7 +285,7 @@
     "saved": 1,
     "shares": 0,
     "total_interactions": 2,
-    "ig_reels_avg_watch_time": 7850
+    "ig_reels_avg_watch_time": 7783
    },
    {
     "post": "2026-12-10-gift-bag",
@@ -297,22 +297,22 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 3808
+    "ig_reels_avg_watch_time": 3899
    },
    {
     "post": "2026-12-11-xmas-photozone",
     "media_id": "18351531400277951",
-    "likes": 0,
+    "likes": 1,
     "comments": 0,
-    "views": 8,
-    "reach": 7,
+    "views": 27,
+    "reach": 26,
     "saved": 0,
     "shares": 0,
-    "total_interactions": 0,
-    "ig_reels_avg_watch_time": 1581
+    "total_interactions": 1,
+    "ig_reels_avg_watch_time": 2884
    }
   ],
-  "at_kst": "2026-12-11 12:17"
+  "at_kst": "2026-12-11 20:31"
  },
  "threads": {
   "followers": 2,
@@ -681,7 +681,7 @@
    {
     "post": "2026-12-02-stroller-footmuff",
     "video_id": "zCnbTASGguc",
-    "views": 595,
+    "views": 596,
     "likes": 4,
     "comments": 1,
     "privacy": "public"
@@ -705,7 +705,7 @@
    {
     "post": "2026-12-04-xmas-pajama",
     "video_id": "iyrszFueZAI",
-    "views": 382,
+    "views": 384,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -721,7 +721,7 @@
    {
     "post": "2026-12-05-xmas-magnet-tile",
     "video_id": "SmW1ZrDQTAk",
-    "views": 3,
+    "views": 4,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -761,7 +761,7 @@
    {
     "post": "2026-12-07-rudolph-headband",
     "video_id": "1GeWsGzAtb8",
-    "views": 6,
+    "views": 7,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -801,7 +801,7 @@
    {
     "post": "2026-12-09-santa-mickey-set",
     "video_id": "waCt9Xz13OQ",
-    "views": 339,
+    "views": 480,
     "likes": 1,
     "comments": 0,
     "privacy": "public"
@@ -809,12 +809,28 @@
    {
     "post": "2026-12-09-soft-kitchen",
     "video_id": "Lsetl3EKEH8",
-    "views": 149,
+    "views": 150,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-10-gift-bag",
+    "video_id": "rUAfrrw9aPE",
+    "views": 637,
+    "likes": 4,
+    "comments": 0,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-11-xmas-photozone",
+    "video_id": "zw4mvhEieQY",
+    "views": 0,
     "likes": 0,
     "comments": 0,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-10 19:19"
+  "at_kst": "2026-12-11 20:31"
  }
 }
