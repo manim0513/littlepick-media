@@ -222,44 +222,16 @@ document.addEventListener('submit', async e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') $('#sheet').hidden = true; });
 window.addEventListener('hashchange', () => { render(); window.scrollTo({top: $('#tabs').offsetTop}); });
 
-// ---------- 새로고침(주인만) ----------
-const TRIGGER = 'trig_013EDnnR3rdVLU59TSwmViVL', COOL = 5 * 60 * 1000;
-let polling = null;
-function refMsg(t) { $('#refmsg').textContent = t; }
-function pollData(before, started) {
-  clearInterval(polling);
-  polling = setInterval(async () => {
-    try {
-      const j = await (await fetch('data.json?t=' + Date.now(), {cache: 'no-store'})).json();
-      if (j.generated_kst !== before) { D = j; clearInterval(polling); $('#refbtn').disabled = false; refMsg('새 데이터로 바꿨어요.'); render(); return; }
-    } catch (e) {}
-    if (Date.now() - started > 8 * 60 * 1000) { clearInterval(polling); $('#refbtn').disabled = false; refMsg('아직 반영 전이에요. 잠시 뒤 대시보드를 닫았다 다시 열어 주세요.'); }
-  }, 30000);
-}
-async function doRefresh() {
-  const last = Number(store.get('lp-refresh') || 0), btn = $('#refbtn');
-  if (Date.now() - last < COOL) { refMsg('방금 새로고침을 시작했어요. 1~3분 뒤 저절로 바뀌어요.'); if (!polling) pollData(D.generated_kst, last); return; }
-  btn.disabled = true; refMsg('새로고침을 시작하는 중…');
+// ---------- 화면 다시 불러오기(무료: 마지막으로 게시된 데이터만 다시 읽음) ----------
+$('#refbtn').addEventListener('click', async () => {
+  const btn = $('#refbtn'); btn.disabled = true; $('#refmsg').textContent = '불러오는 중…';
   try {
-    const mcp = await claude.use('mcp');
-    if (!mcp) throw {code: 'not_granted'};
-    await mcp.callTool('Claude Code Remote', 'fire_trigger', {trigger_id: TRIGGER});
-    store.set('lp-refresh', String(Date.now()));
-    refMsg('갱신을 시작했어요. 1~3분 뒤 화면이 저절로 바뀌어요.');
-    pollData(D.generated_kst, Date.now());
-  } catch (e) {
-    btn.disabled = false;
-    const c = e?.code || '';
-    refMsg(c === 'server_not_connected' || c === 'needs_reauth' ? 'Claude Code 연결을 확인해 주세요(claude.ai 설정 > 커넥터).'
-      : c === 'not_in_manifest' || c === 'approval_required' ? '실행 허락이 필요해요. 버튼을 한 번 더 눌러 허락해 주세요.'
-      : c === 'not_granted' || c === 'capability_disabled' ? '이 화면에서는 새로고침을 쓸 수 없어요. claude.ai에서 열어 주세요.'
-      : c === 'server_unavailable' || c === 'upstream_error' ? '이미 시작됐을 수 있어요. 3분쯤 기다려 보세요.'
-      : '새로고침을 시작하지 못했어요. 잠시 뒤 다시 눌러 주세요.');
-    $('#refmsg').textContent += ` (오류: ${c || 'unknown'}${e?.message ? ' · ' + String(e.message).slice(0, 120) : ''})`;
-    try { const m = await claude.use('mcp'); const l = m && await m.listTools(); $('#refmsg').textContent += ' / 연결: ' + ((l?.servers || []).map(x => x.server + ':' + x.authStatus + ':' + (x.tools || []).map(t => t.name).join('+')).join(', ') || '없음'); } catch (er) { $('#refmsg').textContent += ' / 연결 확인 실패: ' + (er?.code || ''); }
-  }
-}
-$('#refbtn').addEventListener('click', () => { if (D) doRefresh(); });
+    const j = await (await fetch('data.json?t=' + Date.now(), {cache: 'no-store'})).json();
+    const changed = !D || j.generated_kst !== D.generated_kst; D = j; render();
+    $('#refmsg').textContent = changed ? '새 데이터로 바꿨어요.' : `이미 최신이에요(${j.generated_kst} 기준). 더 새로운 데이터가 필요하면 프로젝트 스레드에 '대시보드 새로고침'이라고 남겨 주세요.`;
+  } catch (e) { $('#refmsg').textContent = '불러오지 못했어요. 잠시 뒤 다시 눌러 주세요.'; }
+  btn.disabled = false;
+});
 
 // ---------- 데이터 ----------
 fetch('data.json', {cache: 'no-store'}).then(r => r.json()).then(j => { D = j; render(); setInterval(render, 60000); })
@@ -271,7 +243,6 @@ fetch('data.json', {cache: 'no-store'}).then(r => r.json()).then(j => { D = j; r
     userApi = await claude.use('user');
     me = userApi ? await userApi.id() : null;
     owner = userApi ? !!(await userApi.isOwner()) : false;
-    $('#refresh').hidden = !owner;
     db = await claude.use('db');
     if (!db) { dbState = 'off'; clearTimeout(timer); render(); return; }
     db.collection('notes').orderBy('at', 'desc').limit(300).onSnapshot(async s => {
