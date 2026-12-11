@@ -1,0 +1,94 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 100,
+  "volume": 0.14
+ },
+ "hook": "한 장 100원도 안 되는\n건조기 필수템",
+ "highlight": [
+  "100원",
+  "10만 개"
+ ],
+ "lines": [
+  {
+   "say": "한 장에 100원도 안 되는 / 건조기 필수템이에요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/dryer-sheet-1.mp4",
+     "start": 0.0,
+     "zoom": 1.3,
+     "cx": 0.55,
+     "cy": 0.5,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/dryer-sheet-1.mp4",
+     "start": 1.0,
+     "zoom": 1.3,
+     "cx": 0.6,
+     "cy": 0.5
+    }
+   ]
+  },
+  {
+   "say": "빨래 위에 / 한 장만 올리고 돌리면 돼요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/dryer-sheet-1.mp4",
+     "start": 2.0,
+     "zoom": 1.45,
+     "cx": 0.6,
+     "cy": 0.55,
+     "move": "punch"
+    },
+    {
+     "video": "/tmp/claude-0/flow/dryer-sheet-1.mp4",
+     "start": 3.2,
+     "zoom": 1.3,
+     "cx": 0.6,
+     "cy": 0.5
+    }
+   ]
+  },
+  {
+   "say": "건조기에서 꺼낼 때 / 정전기를 줄여줘요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/dryer-sheet-1.mp4",
+     "start": 4.0,
+     "zoom": 1.5,
+     "cx": 0.6,
+     "cy": 0.55,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "120매에 1만원대, / 후기는 10만 개가 넘어요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/dryer-sheet-1.mp4",
+     "start": 6.6,
+     "zoom": 1.3,
+     "cx": 0.5,
+     "cy": 0.45,
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/dryer-sheet-1.mp4",
+     "start": 0.5,
+     "zoom": 1.25,
+     "cx": 0.5,
+     "cy": 0.5
+    }
+   ]
+  }
+ ]
+}
