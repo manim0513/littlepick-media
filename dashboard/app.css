@@ -52,6 +52,9 @@ main{max-width:1240px;margin:0 auto}
 .b-missed{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
 .b-waiting,.b-planned,.b-made,.b-none{background:var(--card);color:var(--wait)}
 .b-empty{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.b-lkok{background:var(--card);color:var(--wait);font-weight:600}
+.b-lkbad{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.warnbox{border-left:3px solid var(--warn);padding-left:10px;color:var(--ink)}
 .b-ready{background:color-mix(in srgb,var(--ok) 10%,transparent);color:var(--ok)}
 .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .links a,.btn{display:inline-flex;align-items:center;min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;font-size:14px;background:var(--bg);color:var(--ink);font-family:inherit;cursor:pointer}
