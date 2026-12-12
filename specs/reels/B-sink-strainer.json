@@ -1,0 +1,100 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 100,
+  "volume": 0.14
+ },
+ "hook": "채소 씻고 나면\n배수구 막히죠?",
+ "highlight": [
+  "찌꺼기만 쏙",
+  "만원이 안 되는"
+ ],
+ "lines": [
+  {
+   "say": "채소 씻을 때마다 / 배수구에 찌꺼기가 쌓이죠.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/sink-strainer-1.mp4",
+     "start": 0.5,
+     "zoom": 1.3,
+     "cx": 0.5,
+     "cy": 0.45,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/sink-strainer-1.mp4",
+     "start": 1.6,
+     "zoom": 1.35,
+     "cx": 0.5,
+     "cy": 0.5
+    }
+   ]
+  },
+  {
+   "say": "스텐 거름망을 끼워두면 / 찌꺼기만 쏙 걸러져요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/sink-strainer-1.mp4",
+     "start": 2.5,
+     "zoom": 1.4,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "punch"
+    }
+   ]
+  },
+  {
+   "say": "물은 그대로 / 잘 빠져요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/sink-strainer-1.mp4",
+     "start": 4.0,
+     "zoom": 1.3,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "다 쓰고 나면 / 거름망만 털어내요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/sink-strainer-1.mp4",
+     "start": 7.0,
+     "zoom": 1.6,
+     "cx": 0.45,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "만원이 안 되는 / 스텐 거름망이에요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/sink-strainer-1.mp4",
+     "start": 5.5,
+     "zoom": 1.35,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/sink-strainer-1.mp4",
+     "start": 6.5,
+     "zoom": 1.25,
+     "cx": 0.5,
+     "cy": 0.5
+    }
+   ]
+  }
+ ]
+}

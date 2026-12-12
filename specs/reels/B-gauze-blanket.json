@@ -1,0 +1,100 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 100,
+  "volume": 0.14
+ },
+ "hook": "외출할 때마다\n담요 챙기시죠?",
+ "highlight": [
+  "어깨까지 폭",
+  "1만원대"
+ ],
+ "lines": [
+  {
+   "say": "찬바람 부는 날 / 유모차 산책 나갈 때,",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/gauze-blanket-1.mp4",
+     "start": 0.0,
+     "zoom": 1.3,
+     "cx": 0.5,
+     "cy": 0.45,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/gauze-blanket-1.mp4",
+     "start": 1.2,
+     "zoom": 1.35,
+     "cx": 0.45,
+     "cy": 0.45
+    }
+   ]
+  },
+  {
+   "say": "거즈 블랭킷 한 장이면 / 어깨까지 폭 덮어줘요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/gauze-blanket-1.mp4",
+     "start": 2.0,
+     "zoom": 1.4,
+     "cx": 0.5,
+     "cy": 0.45,
+     "move": "punch"
+    }
+   ]
+  },
+  {
+   "say": "세 겹 거즈라 / 가볍고 포근해요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/gauze-blanket-1.mp4",
+     "start": 0.6,
+     "zoom": 1.6,
+     "cx": 0.5,
+     "cy": 0.4,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "덮어주고 / 바로 출발하면 돼요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/gauze-blanket-1.mp4",
+     "start": 3.8,
+     "zoom": 1.25,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "1만원대 / 거즈 블랭킷이에요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/gauze-blanket-1.mp4",
+     "start": 5.5,
+     "zoom": 1.35,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/gauze-blanket-1.mp4",
+     "start": 6.5,
+     "zoom": 1.25,
+     "cx": 0.5,
+     "cy": 0.5
+    }
+   ]
+  }
+ ]
+}

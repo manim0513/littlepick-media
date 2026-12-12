@@ -1,0 +1,100 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 100,
+  "volume": 0.14
+ },
+ "hook": "패딩 꺼냈는데\n눅눅한 냄새?",
+ "highlight": [
+  "옷장 구석",
+  "8개"
+ ],
+ "lines": [
+  {
+   "say": "겨울 패딩 꺼냈는데 / 눅눅한 냄새 나죠.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/closet-dehumidifier-1.mp4",
+     "start": 4.0,
+     "zoom": 1.3,
+     "cx": 0.45,
+     "cy": 0.45,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/closet-dehumidifier-1.mp4",
+     "start": 5.0,
+     "zoom": 1.35,
+     "cx": 0.4,
+     "cy": 0.45
+    }
+   ]
+  },
+  {
+   "say": "옷장 구석에 / 하나 놓아두면 돼요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/closet-dehumidifier-1.mp4",
+     "start": 0.0,
+     "zoom": 1.35,
+     "cx": 0.4,
+     "cy": 0.6,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "옷장 속 습기를 / 빨아들여요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/closet-dehumidifier-1.mp4",
+     "start": 1.0,
+     "zoom": 1.6,
+     "cx": 0.35,
+     "cy": 0.65,
+     "move": "punch"
+    }
+   ]
+  },
+  {
+   "say": "옷장마다 하나씩, / 8개가 들어 있어요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/closet-dehumidifier-1.mp4",
+     "start": 6.0,
+     "zoom": 1.3,
+     "cx": 0.4,
+     "cy": 0.55,
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "1만원대 / 옷장용 물먹는하마예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/closet-dehumidifier-1.mp4",
+     "start": 6.8,
+     "zoom": 1.35,
+     "cx": 0.4,
+     "cy": 0.6,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/closet-dehumidifier-1.mp4",
+     "start": 7.2,
+     "zoom": 1.25,
+     "cx": 0.45,
+     "cy": 0.5
+    }
+   ]
+  }
+ ]
+}
