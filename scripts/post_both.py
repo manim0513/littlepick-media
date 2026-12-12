@@ -230,7 +230,10 @@ BASE = {"ig": "ig/posts", "threads": "posts", "yt": "yt/posts"}
 
 def posted(kind, slug):
     base = f"{A['root']}/{BASE[kind]}"
-    return sorted(glob.glob(f"{base}/*-{slug}/result.json"))
+    # 날짜 바로 뒤가 slug 인 폴더만(예: kids-padding-boots 가 padding-boots 로 잡히지 않게)
+    pat = re.compile(r"^\d{4}-\d{2}-\d{2}-" + re.escape(slug) + "$")
+    return sorted(p for p in glob.glob(f"{base}/*-{slug}/result.json")
+                  if pat.match(os.path.basename(os.path.dirname(p))))
 
 
 def record(kind, slug, post, res, kst):
