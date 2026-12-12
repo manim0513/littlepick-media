@@ -71,6 +71,23 @@ def coupang_url(slug):
     return f"https://www.coupang.com/vp/products/{p['productId']}" if p.get("productId") else ""
 
 
+CH = (("ig", "인스타"), ("threads", "Threads"), ("page", "모음 페이지"))
+
+
+def link_state(slug):
+    """채널별 쿠팡 링크(인스타·Threads·모음 페이지)가 다 있는지. 빠진 채널은 공용 링크로 대신 나가서
+    파트너스 리포트의 채널 구분이 깨지므로 게시 전에 보이게 함. 저장소 정보만 씀(파트너스 호출 없음)."""
+    p = PROD.get(slug)
+    if not p:
+        return None
+    l = p.get("links") or {}
+    ok = [k for k, _ in CH if str(l.get(k, "")).startswith("https://link.coupang.com/")]
+    vals = [l[k] for k in ok]
+    miss = [n for k, n in CH if k not in ok]
+    dup = len(set(vals)) < len(vals)  # 같은 링크가 두 채널에 들어가면 구분 안 됨
+    return {"n": len(ok), "miss": miss, "dup": dup, "common": bool(p.get("link"))}
+
+
 def split_dir(name):
     m = re.match(r"(\d{4}-\d\d-\d\d)-(.+)", name)
     return (m.group(1), m.group(2)) if m else ("", name)
@@ -109,7 +126,7 @@ def ready(a):
         out.append({"date": date, "slug": slug, "name": name_of(a, slug), "hook": s.get("hook_type", ""),
                     "format": s.get("format", ""), "threads_text": s.get("threads_text", ""),
                     "ig_caption": s.get("ig_caption", ""), "video": bool(s.get("video_url")),
-                    "coupang": coupang_url(slug)})
+                    "coupang": coupang_url(slug), "lk": link_state(slug)})
     return out
 
 
@@ -171,7 +188,7 @@ def build_today(a, reels, talks, rq, tq):
             target = {"time": hm(r["at"]), "acct": a, "kind": "reel", "label": "정해진 시간 외 게시"}
             slots.append(target)
         target.update(status="posted", at=hm(r["at"]), slug=r["slug"], name=name_of(a, r["slug"]),
-                      links=r["links"], key=r["key"])
+                      links=r["links"], key=r["key"], lk=link_state(r["slug"]))
     talk_today = [x for x in talks if x["date"] == TODAY]
     for s in sorted(slots, key=lambda s: s["time"]):
         if s.get("status"):
@@ -181,11 +198,11 @@ def build_today(a, reels, talks, rq, tq):
             if past:
                 s["status"] = "missed" if reels else "none"  # 첫 게시 전 계정은 '오늘 없음'
             elif queue:
-                q = queue.pop(0); s.update(status="waiting", slug=q["slug"], name=q["name"], ready=True)
+                q = queue.pop(0); s.update(status="waiting", slug=q["slug"], name=q["name"], ready=True, lk=q["lk"])
             elif s["time"] >= "17:36" and planned:
                 p = planned.pop(0)
                 s.update(status="waiting", slug=p["slug"], name=p.get("name", p["slug"]), ready=False,
-                         note="17:36 제작 후 게시")
+                         note="17:36 제작 후 게시", lk=link_state(p["slug"]))
             else:
                 s["status"] = "empty"
         else:
@@ -279,7 +296,7 @@ def main():
                 "made" if os.path.exists(f"{REPO}/videos/reels/{s}.mp4") else "planned")
             data["week"].append({"acct": a, "date": p["post_date"], "slug": s, "name": p.get("name", s),
                                  "price": p.get("price"), "reviews": p.get("reviews"), "status": st,
-                                 "channel_links": bool(p.get("links")), "coupang": coupang_url(s),
+                                 "lk": link_state(s), "coupang": coupang_url(s),
                                  "flow": p.get("flow_project", "")})
             want_t.append(s)
     data["week"].sort(key=lambda w: (w["date"], ORDER.index(w["acct"])))

@@ -22,6 +22,10 @@ const dot = a => `<span class="dot d-${esc(a)}"></span>`;
 const show = a => acct === 'all' || a === acct || a === 'all';
 const thumb = slug => D.media.thumb.includes(slug) ? `<img class="thumb" alt="" loading="lazy" src="media/t/${esc(slug)}.jpg">` : `<div class="thumb"></div>`;
 const badge = s => `<span class="badge b-${esc(s)}">${esc(ST[s] || s)}</span>`;
+// 채널별 쿠팡 링크 상태: 3/3이면 조용히, 빠지면 경고(공용 링크로 대신 나가 채널 구분이 깨짐)
+const lkBadge = l => !l ? '' : (l.n === 3 && !l.dup) ? '<span class="badge b-lkok" title="인스타·Threads·모음 페이지 채널 링크 모두 있음">링크 3/3</span>'
+  : `<span class="badge b-lkbad" title="빠진 채널은 공용 링크로 나가서 파트너스 리포트에서 채널 구분이 안 돼요">링크 ${l.n}/3${l.miss.length ? ' · ' + esc(l.miss.join('·')) + ' 없음' : ''}${l.dup ? ' · 같은 링크 중복' : ''}</span>`;
+const lkBad = l => l && (l.n < 3 || l.dup);
 const chLinks = l => [['ig', '인스타'], ['threads', 'Threads'], ['yt', '쇼츠']].filter(([k]) => url(l?.[k])).map(([k, n]) => `<a href="${url(l[k])}" target="_blank" rel="noopener">${n} ↗</a>`).join('');
 const noteBtn = (kind, ref, refName, a) => `<button class="btn" data-note="${esc(kind)}" data-ref="${esc(ref)}" data-refname="${esc(refName)}" data-acct="${esc(a)}">의견 남기기</button>`;
 const fmt = n => (n === null || n === undefined) ? '–' : Number(n).toLocaleString('ko-KR');
@@ -65,7 +69,7 @@ function vToday() {
     } else {
       const vid = s.slug && D.media.video.includes(s.slug);
       body = `<div class="row">${s.slug ? thumb(s.slug) : ''}<div>
-        <div class="meta">${dot(s.acct)}${esc(a.short)} · ${esc(s.label)} ${badge(s.status)}${s.at ? ` ${esc(s.at)} 게시` : ''}${s.note ? ` · ${esc(s.note)}` : ''}</div>
+        <div class="meta">${dot(s.acct)}${esc(a.short)} · ${esc(s.label)} ${badge(s.status)}${lkBadge(s.lk)}${s.at ? ` ${esc(s.at)} 게시` : ''}${s.note ? ` · ${esc(s.note)}` : ''}</div>
         <div class="name">${esc(s.name || '정해진 영상 없음')}</div>
         <div class="links">${chLinks(s.links)}${vid ? `<a href="#videos" data-jump="${esc(s.slug)}">영상 보기</a>` : ''}${s.slug ? noteBtn('영상', s.slug, s.name, s.acct) : ''}</div></div></div>`;
     }
@@ -83,7 +87,7 @@ function vVideos() {
   D.recent.filter(r => show(r.acct) && r.at.slice(0, 10) === D.today).forEach(r => items.push({slug: r.slug, name: r.name, acct: r.acct, when: `오늘 ${r.at.slice(11)} 게시됨`, links: r.links}));
   const cards = items.filter(i => D.media.video.includes(i.slug)).map(i => `<article class="vcard" id="v-${esc(i.slug)}">
       <video controls playsinline preload="none" poster="${D.media.thumb.includes(i.slug) ? `media/t/${esc(i.slug)}.jpg` : ''}" src="media/v/${esc(i.slug)}.mp4"></video>
-      <div class="in"><div class="meta">${dot(i.acct)}${esc(A(i.acct).short)} · ${esc(i.when)}</div><div class="name">${esc(i.name)}</div>
+      <div class="in"><div class="meta">${dot(i.acct)}${esc(A(i.acct).short)} · ${esc(i.when)} ${lkBadge(i.lk)}</div><div class="name">${esc(i.name)}</div>
       ${i.hook ? `<div class="meta">첫 화면 ${esc(i.hook)} · 형식 ${esc(i.format)}</div>` : ''}
       ${i.threads_text ? `<details><summary>Threads 글 보기</summary><pre>${esc(i.threads_text)}</pre></details>` : ''}
       ${i.ig_caption ? `<details><summary>인스타 캡션 보기</summary><pre>${esc(i.ig_caption)}</pre></details>` : ''}
@@ -98,11 +102,13 @@ function vWeek() {
   if (!ws.length) return '<div class="note">이번 주 상품 계획이 아직 없어요. 매주 수요일 10:07에 다음 7일 치를 준비해요.</div>';
   const days = [...new Set(ws.map(w => w.date))];
   const cnt = s => ws.filter(w => w.status === s).length;
-  return `<div class="note">게시됨 ${cnt('posted')} · 영상 완료 ${cnt('ready') + cnt('made')} · 제작 예정 ${cnt('planned')}. 상품 링크는 일반 쿠팡 상품 페이지라 눌러도 파트너스 클릭으로 잡히지 않아요.</div>` +
+  const bad = ws.filter(w => w.status !== 'posted' && lkBad(w.lk));
+  const warn = bad.length ? `<div class="note warnbox">채널 링크가 덜 만들어진 상품 ${bad.length}개: ${bad.map(w => esc(A(w.acct).short + ' ' + w.name)).join(', ')}. 게시 전에 만들어야 파트너스 리포트에서 채널별로 나눠 볼 수 있어요.</div>` : `<div class="note">게시 전 상품은 모두 채널 링크(인스타·Threads·모음 페이지)가 준비돼 있어요.</div>`;
+  return warn + `<div class="note">게시됨 ${cnt('posted')} · 영상 완료 ${cnt('ready') + cnt('made')} · 제작 예정 ${cnt('planned')}. 상품 링크는 일반 쿠팡 상품 페이지라 눌러도 파트너스 클릭으로 잡히지 않아요.</div>` +
     days.map(d => `<div class="day">${esc(dayLabel(d))}${d === D.today ? '<small>오늘</small>' : ''}</div><div class="wk">` +
       ws.filter(w => w.date === d).map(w => `<div class="wi ${esc(w.acct)}">${thumb(w.slug)}<div style="flex:1">
         <div class="name" style="font-size:15px">${esc(w.name)}</div>
-        <div class="meta">${esc(A(w.acct).short)} · ${w.price ? fmt(w.price) + '원' : ''}${w.reviews ? ` · 후기 ${fmt(w.reviews)}` : ''} ${badge(w.status)}</div>
+        <div class="meta">${esc(A(w.acct).short)} · ${w.price ? fmt(w.price) + '원' : ''}${w.reviews ? ` · 후기 ${fmt(w.reviews)}` : ''} ${badge(w.status)}${lkBadge(w.lk)}</div>
         <div class="links">${url(w.coupang) ? `<a href="${url(w.coupang)}" target="_blank" rel="noopener">상품 보기 ↗</a>` : ''}${noteBtn('상품 선정', w.slug, w.name, w.acct)}</div></div></div>`).join('') + '</div>').join('');
 }
 
