@@ -292,30 +292,54 @@
     "media_id": "17948697402090581",
     "likes": 0,
     "comments": 0,
-    "views": 117,
-    "reach": 112,
+    "views": 118,
+    "reach": 113,
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 3899
+    "ig_reels_avg_watch_time": 3886
+   },
+   {
+    "post": "2026-12-11-kids-hand-warmer",
+    "media_id": "18139787770663725",
+    "likes": 0,
+    "comments": 0,
+    "views": 114,
+    "reach": 103,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 3707
    },
    {
     "post": "2026-12-11-xmas-photozone",
     "media_id": "18351531400277951",
     "likes": 1,
     "comments": 0,
-    "views": 27,
-    "reach": 26,
+    "views": 107,
+    "reach": 105,
     "saved": 0,
     "shares": 0,
     "total_interactions": 1,
-    "ig_reels_avg_watch_time": 2884
+    "ig_reels_avg_watch_time": 3050
+   },
+   {
+    "post": "2026-12-12-padding-boots",
+    "media_id": "17944894935402715",
+    "likes": 0,
+    "comments": 0,
+    "views": 31,
+    "reach": 27,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 2350
    }
   ],
-  "at_kst": "2026-12-11 20:31"
+  "at_kst": "2026-12-12 12:17"
  },
  "threads": {
-  "followers": 2,
+  "followers": 3,
   "posts": [
    {
     "post": "2026-11-26-carrier-warmer",
@@ -580,7 +604,7 @@
    {
     "post": "2026-12-08-xmas-sticker-book",
     "style": "E",
-    "views": 9,
+    "views": 11,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -610,7 +634,7 @@
    {
     "post": "2026-12-09-soft-kitchen",
     "style": "C",
-    "views": 20,
+    "views": 21,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -620,7 +644,7 @@
    {
     "post": "2026-12-10-gift-bag",
     "style": "B",
-    "views": 26,
+    "views": 29,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -638,9 +662,9 @@
     "shares": 0
    },
    {
-    "post": "2026-12-11-talk-bath-time",
-    "style": "T",
-    "views": 0,
+    "post": "2026-12-11-kids-hand-warmer",
+    "style": "E",
+    "views": 8,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -648,9 +672,39 @@
     "shares": 0
    },
    {
+    "post": "2026-12-11-talk-bath-time",
+    "style": "T",
+    "views": 10,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
     "post": "2026-12-11-xmas-photozone",
     "style": "A",
-    "views": 7,
+    "views": 8,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-12-padding-boots",
+    "style": "C",
+    "views": 4,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-12-talk-snack-pick",
+    "style": "T",
+    "views": 0,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -658,7 +712,7 @@
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-11 12:17"
+  "at_kst": "2026-12-12 12:17"
  },
  "yt": {
   "posts": [
