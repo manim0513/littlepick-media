@@ -124,12 +124,12 @@
     "media_id": "18121815802992638",
     "likes": 0,
     "comments": 0,
-    "views": 94,
-    "reach": 87,
+    "views": 96,
+    "reach": 88,
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 4042
+    "ig_reels_avg_watch_time": 4251
    },
    {
     "post": "2026-12-04-xmas-projector",
@@ -328,15 +328,15 @@
     "media_id": "17944894935402715",
     "likes": 0,
     "comments": 0,
-    "views": 31,
-    "reach": 27,
+    "views": 40,
+    "reach": 35,
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 2350
+    "ig_reels_avg_watch_time": 2020
    }
   ],
-  "at_kst": "2026-12-12 12:17"
+  "at_kst": "2026-12-12 20:49"
  },
  "threads": {
   "followers": 3,
@@ -759,7 +759,7 @@
    {
     "post": "2026-12-04-xmas-pajama",
     "video_id": "iyrszFueZAI",
-    "views": 384,
+    "views": 385,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -815,7 +815,7 @@
    {
     "post": "2026-12-07-rudolph-headband",
     "video_id": "1GeWsGzAtb8",
-    "views": 7,
+    "views": 12,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -847,7 +847,7 @@
    {
     "post": "2026-12-09-led-garland",
     "video_id": "f3xKQQTPiak",
-    "views": 13,
+    "views": 14,
     "likes": 0,
     "comments": 0,
     "privacy": "public"
@@ -855,7 +855,7 @@
    {
     "post": "2026-12-09-santa-mickey-set",
     "video_id": "waCt9Xz13OQ",
-    "views": 480,
+    "views": 481,
     "likes": 1,
     "comments": 0,
     "privacy": "public"
@@ -871,20 +871,36 @@
    {
     "post": "2026-12-10-gift-bag",
     "video_id": "rUAfrrw9aPE",
-    "views": 637,
-    "likes": 4,
+    "views": 910,
+    "likes": 7,
+    "comments": 0,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-11-kids-hand-warmer",
+    "video_id": "Nap3b5Zlca0",
+    "views": 1,
+    "likes": 0,
     "comments": 0,
     "privacy": "public"
    },
    {
     "post": "2026-12-11-xmas-photozone",
     "video_id": "zw4mvhEieQY",
-    "views": 0,
+    "views": 1,
     "likes": 0,
+    "comments": 0,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-12-padding-boots",
+    "video_id": "bfzszh4BBUU",
+    "views": 138,
+    "likes": 1,
     "comments": 0,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-11 20:31"
+  "at_kst": "2026-12-12 20:49"
  }
 }

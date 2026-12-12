@@ -37,9 +37,33 @@
     "shares": 0,
     "total_interactions": 0,
     "ig_reels_avg_watch_time": 3228
+   },
+   {
+    "post": "2026-12-11-shoe-dryer",
+    "media_id": "18122785043517081",
+    "likes": 0,
+    "comments": 0,
+    "views": 111,
+    "reach": 105,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 2077
+   },
+   {
+    "post": "2026-12-12-dryer-sheet",
+    "media_id": "18081082838757548",
+    "likes": 0,
+    "comments": 0,
+    "views": 108,
+    "reach": 103,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 2718
    }
   ],
-  "at_kst": "2026-12-11 20:32"
+  "at_kst": "2026-12-12 20:50"
  },
  "threads": {
   "followers": 0,
@@ -67,7 +91,7 @@
    {
     "post": "2026-12-11-condensation-tape",
     "style": "A",
-    "views": 1,
+    "views": 2,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -85,6 +109,16 @@
     "shares": 0
    },
    {
+    "post": "2026-12-11-shoe-dryer",
+    "style": "C",
+    "views": 1,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
     "post": "2026-12-11-talk-clean-pick",
     "style": "T",
     "views": 11,
@@ -93,9 +127,29 @@
     "reposts": 0,
     "quotes": 0,
     "shares": 0
+   },
+   {
+    "post": "2026-12-12-dryer-sheet",
+    "style": "B",
+    "views": 3,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-12-talk-laundry",
+    "style": "T",
+    "views": 2,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
    }
   ],
-  "at_kst": "2026-12-11 20:32"
+  "at_kst": "2026-12-12 20:50"
  },
  "yt": {
   "posts": [
@@ -110,7 +164,7 @@
    {
     "post": "2026-12-10-door-draft-seal",
     "video_id": "zsKLfnNm_PY",
-    "views": 654,
+    "views": 721,
     "likes": 7,
     "comments": 1,
     "privacy": "public"
@@ -118,12 +172,28 @@
    {
     "post": "2026-12-11-condensation-tape",
     "video_id": "ijtJ8ZDt_bg",
-    "views": 19,
+    "views": 26,
+    "likes": 0,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-11-shoe-dryer",
+    "video_id": "ySvOuQhj8to",
+    "views": 5,
+    "likes": 0,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-12-dryer-sheet",
+    "video_id": "9JSYMWvBYX8",
+    "views": 31,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-11 20:32"
+  "at_kst": "2026-12-12 20:50"
  }
 }
