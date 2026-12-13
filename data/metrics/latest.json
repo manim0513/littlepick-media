@@ -1,6 +1,6 @@
 {
  "ig": {
-  "followers": 0,
+  "followers": 1,
   "posts": [
    {
     "post": "2026-11-27-kids-padding-boots",
@@ -324,22 +324,46 @@
     "ig_reels_avg_watch_time": 3050
    },
    {
+    "post": "2026-12-12-gauze-blanket",
+    "media_id": "18624546742067474",
+    "likes": 0,
+    "comments": 0,
+    "views": 120,
+    "reach": 113,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 3753
+   },
+   {
     "post": "2026-12-12-padding-boots",
     "media_id": "17944894935402715",
     "likes": 0,
     "comments": 0,
-    "views": 40,
-    "reach": 35,
+    "views": 115,
+    "reach": 102,
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 2020
+    "ig_reels_avg_watch_time": 4758
+   },
+   {
+    "post": "2026-12-13-baby-cream",
+    "media_id": "18510900610096858",
+    "likes": 1,
+    "comments": 0,
+    "views": 86,
+    "reach": 78,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 1,
+    "ig_reels_avg_watch_time": 3166
    }
   ],
-  "at_kst": "2026-12-12 20:49"
+  "at_kst": "2026-12-13 12:18"
  },
  "threads": {
-  "followers": 3,
+  "followers": 4,
   "posts": [
    {
     "post": "2026-11-26-carrier-warmer",
@@ -644,7 +668,7 @@
    {
     "post": "2026-12-10-gift-bag",
     "style": "B",
-    "views": 29,
+    "views": 31,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -664,7 +688,7 @@
    {
     "post": "2026-12-11-kids-hand-warmer",
     "style": "E",
-    "views": 8,
+    "views": 9,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -674,7 +698,7 @@
    {
     "post": "2026-12-11-talk-bath-time",
     "style": "T",
-    "views": 10,
+    "views": 13,
     "likes": 0,
     "replies": 1,
     "reposts": 0,
@@ -684,7 +708,17 @@
    {
     "post": "2026-12-11-xmas-photozone",
     "style": "A",
-    "views": 8,
+    "views": 9,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-12-gauze-blanket",
+    "style": "A",
+    "views": 6,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -694,7 +728,7 @@
    {
     "post": "2026-12-12-padding-boots",
     "style": "C",
-    "views": 4,
+    "views": 6,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -704,6 +738,26 @@
    {
     "post": "2026-12-12-talk-snack-pick",
     "style": "T",
+    "views": 7,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-13-baby-cream",
+    "style": "B",
+    "views": 4,
+    "likes": 0,
+    "replies": 1,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-13-talk-indoor-play",
+    "style": "T",
     "views": 0,
     "likes": 0,
     "replies": 0,
@@ -712,7 +766,7 @@
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-12 12:17"
+  "at_kst": "2026-12-13 12:18"
  },
  "yt": {
   "posts": [
