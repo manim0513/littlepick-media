@@ -1,0 +1,100 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 40,
+  "volume": 0.14
+ },
+ "hook": "양념 찾느라\n매번 바쁘죠?",
+ "highlight": [
+  "한 줄로 착",
+  "1만원대"
+ ],
+ "lines": [
+  {
+   "say": "요리할 때마다 / 양념 찾느라 바쁘죠.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/spice-jar-set-1.mp4",
+     "start": 0.0,
+     "zoom": 1.35,
+     "cx": 0.4,
+     "cy": 0.5,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/spice-jar-set-1.mp4",
+     "start": 1.0,
+     "zoom": 1.4,
+     "cx": 0.5,
+     "cy": 0.45
+    }
+   ]
+  },
+  {
+   "say": "같은 통에 담아 / 한 줄로 착 세워두면",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/spice-jar-set-1.mp4",
+     "start": 1.6,
+     "zoom": 1.45,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "punch"
+    }
+   ]
+  },
+  {
+   "say": "투명해서 / 뭐가 들었는지 바로 보여요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/spice-jar-set-1.mp4",
+     "start": 4.8,
+     "zoom": 1.6,
+     "cx": 0.35,
+     "cy": 0.6,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "꺼내고 넣기도 / 한 손으로 쏙.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/spice-jar-set-1.mp4",
+     "start": 2.2,
+     "zoom": 1.4,
+     "cx": 0.55,
+     "cy": 0.45,
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "1만원대 / 트라이탄 양념통 세트예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/spice-jar-set-1.mp4",
+     "start": 5.5,
+     "zoom": 1.3,
+     "cx": 0.45,
+     "cy": 0.55,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/spice-jar-set-1.mp4",
+     "start": 6.5,
+     "zoom": 1.25,
+     "cx": 0.45,
+     "cy": 0.5
+    }
+   ]
+  }
+ ]
+}
