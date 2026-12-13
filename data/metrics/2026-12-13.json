@@ -125,7 +125,7 @@
     "likes": 0,
     "comments": 0,
     "views": 96,
-    "reach": 88,
+    "reach": 89,
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
@@ -352,15 +352,15 @@
     "media_id": "18510900610096858",
     "likes": 1,
     "comments": 0,
-    "views": 86,
-    "reach": 78,
+    "views": 109,
+    "reach": 101,
     "saved": 0,
     "shares": 0,
     "total_interactions": 1,
-    "ig_reels_avg_watch_time": 3166
+    "ig_reels_avg_watch_time": 2816
    }
   ],
-  "at_kst": "2026-12-13 12:18"
+  "at_kst": "2026-12-13 18:35"
  },
  "threads": {
   "followers": 4,
@@ -845,7 +845,7 @@
    {
     "post": "2026-12-06-kids-camera",
     "video_id": "-chQ1ZxnFF4",
-    "views": 2,
+    "views": 3,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -869,7 +869,7 @@
    {
     "post": "2026-12-07-rudolph-headband",
     "video_id": "1GeWsGzAtb8",
-    "views": 12,
+    "views": 15,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -877,7 +877,7 @@
    {
     "post": "2026-12-08-beam-projector-toy",
     "video_id": "QbT4znNKe20",
-    "views": 1,
+    "views": 2,
     "likes": 0,
     "comments": 0,
     "privacy": "public"
@@ -909,7 +909,7 @@
    {
     "post": "2026-12-09-santa-mickey-set",
     "video_id": "waCt9Xz13OQ",
-    "views": 481,
+    "views": 482,
     "likes": 1,
     "comments": 0,
     "privacy": "public"
@@ -917,7 +917,7 @@
    {
     "post": "2026-12-09-soft-kitchen",
     "video_id": "Lsetl3EKEH8",
-    "views": 150,
+    "views": 151,
     "likes": 0,
     "comments": 0,
     "privacy": "public"
@@ -925,8 +925,8 @@
    {
     "post": "2026-12-10-gift-bag",
     "video_id": "rUAfrrw9aPE",
-    "views": 910,
-    "likes": 7,
+    "views": 939,
+    "likes": 8,
     "comments": 0,
     "privacy": "public"
    },
@@ -947,14 +947,30 @@
     "privacy": "public"
    },
    {
+    "post": "2026-12-12-gauze-blanket",
+    "video_id": "Z6d2QNHWOiY",
+    "views": 1119,
+    "likes": 4,
+    "comments": 0,
+    "privacy": "public"
+   },
+   {
     "post": "2026-12-12-padding-boots",
     "video_id": "bfzszh4BBUU",
-    "views": 138,
+    "views": 373,
+    "likes": 4,
+    "comments": 0,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-13-baby-cream",
+    "video_id": "-7kdHwitkvA",
+    "views": 617,
     "likes": 1,
     "comments": 0,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-12 20:49"
+  "at_kst": "2026-12-13 18:35"
  }
 }

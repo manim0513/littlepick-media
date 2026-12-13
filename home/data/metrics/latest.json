@@ -36,7 +36,7 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 3228
+    "ig_reels_avg_watch_time": 3250
    },
    {
     "post": "2026-12-11-shoe-dryer",
@@ -51,19 +51,43 @@
     "ig_reels_avg_watch_time": 2077
    },
    {
+    "post": "2026-12-12-closet-dehumidifier",
+    "media_id": "17912245458605446",
+    "likes": 0,
+    "comments": 0,
+    "views": 107,
+    "reach": 104,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 1879
+   },
+   {
     "post": "2026-12-12-dryer-sheet",
     "media_id": "18081082838757548",
     "likes": 0,
     "comments": 0,
-    "views": 108,
-    "reach": 103,
+    "views": 109,
+    "reach": 104,
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 2718
+    "ig_reels_avg_watch_time": 2693
+   },
+   {
+    "post": "2026-12-13-nonslip-hanger",
+    "media_id": "18095239634703339",
+    "likes": 0,
+    "comments": 0,
+    "views": 105,
+    "reach": 100,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 1875
    }
   ],
-  "at_kst": "2026-12-12 20:50"
+  "at_kst": "2026-12-13 18:36"
  },
  "threads": {
   "followers": 0,
@@ -121,7 +145,17 @@
    {
     "post": "2026-12-11-talk-clean-pick",
     "style": "T",
-    "views": 11,
+    "views": 12,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-12-closet-dehumidifier",
+    "style": "A",
+    "views": 0,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -147,9 +181,29 @@
     "reposts": 0,
     "quotes": 0,
     "shares": 0
+   },
+   {
+    "post": "2026-12-13-nonslip-hanger",
+    "style": "E",
+    "views": 0,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-13-talk-year-end",
+    "style": "T",
+    "views": 1,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
    }
   ],
-  "at_kst": "2026-12-12 20:50"
+  "at_kst": "2026-12-13 18:36"
  },
  "yt": {
   "posts": [
@@ -164,7 +218,7 @@
    {
     "post": "2026-12-10-door-draft-seal",
     "video_id": "zsKLfnNm_PY",
-    "views": 721,
+    "views": 729,
     "likes": 7,
     "comments": 1,
     "privacy": "public"
@@ -172,7 +226,7 @@
    {
     "post": "2026-12-11-condensation-tape",
     "video_id": "ijtJ8ZDt_bg",
-    "views": 26,
+    "views": 50,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -180,7 +234,15 @@
    {
     "post": "2026-12-11-shoe-dryer",
     "video_id": "ySvOuQhj8to",
-    "views": 5,
+    "views": 12,
+    "likes": 0,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-12-closet-dehumidifier",
+    "video_id": "EZoFMiIwo4E",
+    "views": 1146,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -188,12 +250,20 @@
    {
     "post": "2026-12-12-dryer-sheet",
     "video_id": "9JSYMWvBYX8",
-    "views": 31,
+    "views": 55,
+    "likes": 0,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-13-nonslip-hanger",
+    "video_id": "YmslPMml17I",
+    "views": 381,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-12 20:50"
+  "at_kst": "2026-12-13 18:36"
  }
 }

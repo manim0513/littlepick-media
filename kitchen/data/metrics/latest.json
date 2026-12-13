@@ -56,26 +56,38 @@
     "likes": 0,
     "comments": 0,
     "views": 108,
-    "reach": 102,
+    "reach": 103,
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 2855
+    "ig_reels_avg_watch_time": 2833
    },
    {
     "post": "2026-12-12-ladle-holder",
     "media_id": "17995138392111629",
+    "likes": 1,
+    "comments": 0,
+    "views": 113,
+    "reach": 107,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 1,
+    "ig_reels_avg_watch_time": 4747
+   },
+   {
+    "post": "2026-12-13-sink-strainer",
+    "media_id": "17964238452266695",
     "likes": 0,
     "comments": 0,
-    "views": 0,
-    "reach": 0,
+    "views": 109,
+    "reach": 108,
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 0
+    "ig_reels_avg_watch_time": 2607
    }
   ],
-  "at_kst": "2026-12-12 20:50"
+  "at_kst": "2026-12-13 18:35"
  },
  "threads": {
   "followers": 1,
@@ -143,7 +155,7 @@
    {
     "post": "2026-12-12-door-pocket-container",
     "style": "B",
-    "views": 1,
+    "views": 3,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -153,7 +165,7 @@
    {
     "post": "2026-12-12-ladle-holder",
     "style": "E",
-    "views": 0,
+    "views": 7,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -163,22 +175,42 @@
    {
     "post": "2026-12-12-talk-fridge-clean",
     "style": "T",
-    "views": 21,
+    "views": 22,
     "likes": 0,
-    "replies": 2,
+    "replies": 4,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-13-sink-strainer",
+    "style": "C",
+    "views": 1,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-13-talk-party-menu",
+    "style": "T",
+    "views": 35,
+    "likes": 0,
+    "replies": 0,
     "reposts": 0,
     "quotes": 0,
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-12 20:50"
+  "at_kst": "2026-12-13 18:35"
  },
  "yt": {
   "posts": [
    {
     "post": "2026-12-09-dashi-pack",
     "video_id": "UX69Fadzt5M",
-    "views": 1061,
+    "views": 1064,
     "likes": 3,
     "comments": 1,
     "privacy": "public"
@@ -186,7 +218,7 @@
    {
     "post": "2026-12-10-electric-chopper",
     "video_id": "_4XVxab56lk",
-    "views": 758,
+    "views": 768,
     "likes": 4,
     "comments": 1,
     "privacy": "public"
@@ -194,36 +226,44 @@
    {
     "post": "2026-12-11-egg-steamer",
     "video_id": "gAdjBMRVdeQ",
-    "views": 824,
-    "likes": 6,
+    "views": 1161,
+    "likes": 8,
     "comments": 1,
     "privacy": "public"
    },
    {
     "post": "2026-12-11-magnet-slicer",
     "video_id": "3N1VjdY55Bw",
-    "views": 764,
-    "likes": 2,
+    "views": 994,
+    "likes": 3,
     "comments": 1,
     "privacy": "public"
    },
    {
     "post": "2026-12-12-door-pocket-container",
     "video_id": "kvcaFVlUxNQ",
-    "views": 557,
-    "likes": 5,
+    "views": 1049,
+    "likes": 6,
     "comments": 1,
     "privacy": "public"
    },
    {
     "post": "2026-12-12-ladle-holder",
     "video_id": "w-HgRsp64ZU",
-    "views": 0,
+    "views": 537,
     "likes": 0,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-13-sink-strainer",
+    "video_id": "pzpB0yYR5Do",
+    "views": 662,
+    "likes": 3,
     "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-12 20:50"
+  "at_kst": "2026-12-13 18:35"
  }
 }
