@@ -1,0 +1,100 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 100,
+  "volume": 0.14
+ },
+ "hook": "컵 쥐여주면\n또 쏟을까 봐?",
+ "highlight": [
+  "양손 손잡이",
+  "1만원대"
+ ],
+ "lines": [
+  {
+   "say": "컵 쥐여주면 / 또 쏟을까 봐 걱정되죠.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/straw-cup-1.mp4",
+     "start": 0.0,
+     "zoom": 1.4,
+     "cx": 0.35,
+     "cy": 0.5,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/straw-cup-1.mp4",
+     "start": 1.0,
+     "zoom": 1.4,
+     "cx": 0.35,
+     "cy": 0.5
+    }
+   ]
+  },
+  {
+   "say": "양손 손잡이라 / 아이가 두 손으로 꽉 잡아요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/straw-cup-1.mp4",
+     "start": 2.0,
+     "zoom": 1.5,
+     "cx": 0.35,
+     "cy": 0.45,
+     "move": "punch"
+    }
+   ]
+  },
+  {
+   "say": "빨대로 / 스스로 쪽쪽 마셔요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/straw-cup-1.mp4",
+     "start": 3.0,
+     "zoom": 1.4,
+     "cx": 0.35,
+     "cy": 0.4,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "다 마시면 / 식판 위에 혼자 내려놔요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/straw-cup-1.mp4",
+     "start": 6.0,
+     "zoom": 1.35,
+     "cx": 0.3,
+     "cy": 0.55,
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "1만원대 / 실리콘 빨대컵이에요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/straw-cup-1.mp4",
+     "start": 7.0,
+     "zoom": 1.4,
+     "cx": 0.3,
+     "cy": 0.55,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/straw-cup-1.mp4",
+     "start": 5.0,
+     "zoom": 1.3,
+     "cx": 0.35,
+     "cy": 0.5
+    }
+   ]
+  }
+ ]
+}

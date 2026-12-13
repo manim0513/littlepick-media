@@ -1,0 +1,100 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 100,
+  "volume": 0.14
+ },
+ "hook": "거실 한쪽이\n아이 아지트로",
+ "highlight": [
+  "아이 아지트",
+  "2만원대"
+ ],
+ "lines": [
+  {
+   "say": "거실 한쪽이 / 아이만의 아지트가 됐어요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-tent-1.mp4",
+     "start": 3.0,
+     "zoom": 1.3,
+     "cx": 0.45,
+     "cy": 0.5,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/kids-tent-1.mp4",
+     "start": 4.5,
+     "zoom": 1.35,
+     "cx": 0.45,
+     "cy": 0.5
+    }
+   ]
+  },
+  {
+   "say": "커튼을 열고 / 쏙 들어가 놀아요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-tent-1.mp4",
+     "start": 0.0,
+     "zoom": 1.4,
+     "cx": 0.45,
+     "cy": 0.45,
+     "move": "punch"
+    }
+   ]
+  },
+  {
+   "say": "집 모양 텐트라 / 인형이랑 책을 들고 들어가 놀아요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-tent-1.mp4",
+     "start": 1.5,
+     "zoom": 1.3,
+     "cx": 0.45,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "겨울방학 / 실내 놀이로 좋아요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-tent-1.mp4",
+     "start": 5.5,
+     "zoom": 1.25,
+     "cx": 0.45,
+     "cy": 0.5,
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "2만원대 / 키즈 텐트예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-tent-1.mp4",
+     "start": 2.5,
+     "zoom": 1.35,
+     "cx": 0.45,
+     "cy": 0.45,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-tent-1.mp4",
+     "start": 4.0,
+     "zoom": 1.25,
+     "cx": 0.45,
+     "cy": 0.5
+    }
+   ]
+  }
+ ]
+}

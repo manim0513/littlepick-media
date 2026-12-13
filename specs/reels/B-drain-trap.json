@@ -1,0 +1,100 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 100,
+  "volume": 0.14
+ },
+ "hook": "욕실 하수구\n냄새 올라오죠?",
+ "highlight": [
+  "쏙 끼우기만",
+  "1만원대"
+ ],
+ "lines": [
+  {
+   "say": "욕실 하수구에서 / 냄새 올라오죠.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/drain-trap-1.mp4",
+     "start": 0.0,
+     "zoom": 1.3,
+     "cx": 0.45,
+     "cy": 0.45,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/drain-trap-1.mp4",
+     "start": 1.0,
+     "zoom": 1.35,
+     "cx": 0.45,
+     "cy": 0.45
+    }
+   ]
+  },
+  {
+   "say": "하수구에 / 쏙 끼우기만 하면 돼요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/drain-trap-1.mp4",
+     "start": 2.0,
+     "zoom": 1.5,
+     "cx": 0.45,
+     "cy": 0.45,
+     "move": "punch"
+    }
+   ]
+  },
+  {
+   "say": "물은 그대로 / 잘 내려가요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/drain-trap-1.mp4",
+     "start": 5.0,
+     "zoom": 1.3,
+     "cx": 0.45,
+     "cy": 0.45,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "냄새를 막아주는 구조라 / 덮개 없이도 깔끔하게 써요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/drain-trap-1.mp4",
+     "start": 6.0,
+     "zoom": 1.35,
+     "cx": 0.45,
+     "cy": 0.45,
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "1만원대 / 하수구 트랩이에요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/drain-trap-1.mp4",
+     "start": 3.5,
+     "zoom": 1.4,
+     "cx": 0.45,
+     "cy": 0.45,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/drain-trap-1.mp4",
+     "start": 7.0,
+     "zoom": 1.25,
+     "cx": 0.45,
+     "cy": 0.45
+    }
+   ]
+  }
+ ]
+}
