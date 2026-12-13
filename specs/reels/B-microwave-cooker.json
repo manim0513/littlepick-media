@@ -1,0 +1,100 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 160,
+  "volume": 0.14
+ },
+ "hook": "찜기 없이\n만두 쪄요",
+ "highlight": [
+  "넣기만 하면",
+  "만원이 안 되는"
+ ],
+ "lines": [
+  {
+   "say": "찜기 안 꺼내고 / 만두 쪄 먹어요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/microwave-cooker-1.mp4",
+     "start": 5.0,
+     "zoom": 1.35,
+     "cx": 0.6,
+     "cy": 0.5,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/microwave-cooker-1.mp4",
+     "start": 3.5,
+     "zoom": 1.4,
+     "cx": 0.6,
+     "cy": 0.5
+    }
+   ]
+  },
+  {
+   "say": "받침에 만두 올리고 / 뚜껑 덮어서",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/microwave-cooker-1.mp4",
+     "start": 0.0,
+     "zoom": 1.35,
+     "cx": 0.35,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "전자레인지에 / 넣기만 하면 돼요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/microwave-cooker-1.mp4",
+     "start": 1.0,
+     "zoom": 1.3,
+     "cx": 0.45,
+     "cy": 0.5,
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "꺼내면 김이 모락모락 / 그대로 먹으면 끝.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/microwave-cooker-1.mp4",
+     "start": 2.5,
+     "zoom": 1.5,
+     "cx": 0.6,
+     "cy": 0.45,
+     "move": "punch"
+    }
+   ]
+  },
+  {
+   "say": "만원이 안 되는 / 간편조리 용기예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/microwave-cooker-1.mp4",
+     "start": 6.0,
+     "zoom": 1.45,
+     "cx": 0.65,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/microwave-cooker-1.mp4",
+     "start": 7.0,
+     "zoom": 1.3,
+     "cx": 0.6,
+     "cy": 0.5
+    }
+   ]
+  }
+ ]
+}
