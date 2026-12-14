@@ -1,7 +1,0 @@
-{
- "spec": "home/specs/both/mold-gel.json",
- "only": [
-  "ig",
-  "threads"
- ]
-}
