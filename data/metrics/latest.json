@@ -124,12 +124,12 @@
     "media_id": "18121815802992638",
     "likes": 0,
     "comments": 0,
-    "views": 96,
-    "reach": 89,
+    "views": 98,
+    "reach": 91,
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 4251
+    "ig_reels_avg_watch_time": 4216
    },
    {
     "post": "2026-12-04-xmas-projector",
@@ -333,7 +333,7 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 3753
+    "ig_reels_avg_watch_time": 3748
    },
    {
     "post": "2026-12-12-padding-boots",
@@ -357,10 +357,34 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 1,
-    "ig_reels_avg_watch_time": 2816
+    "ig_reels_avg_watch_time": 2957
+   },
+   {
+    "post": "2026-12-14-kids-tent",
+    "media_id": "18137313307772847",
+    "likes": 0,
+    "comments": 0,
+    "views": 112,
+    "reach": 106,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 2297
+   },
+   {
+    "post": "2026-12-14-straw-cup",
+    "media_id": "18123556067090878",
+    "likes": 0,
+    "comments": 0,
+    "views": 105,
+    "reach": 97,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 2781
    }
   ],
-  "at_kst": "2026-12-13 18:35"
+  "at_kst": "2026-12-14 12:17"
  },
  "threads": {
   "followers": 4,
@@ -428,7 +452,7 @@
    {
     "post": "2026-11-29-humidifier",
     "style": null,
-    "views": 45,
+    "views": 47,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -458,7 +482,7 @@
    {
     "post": "2026-12-01-kids-balaclava",
     "style": "C",
-    "views": 28,
+    "views": 32,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -668,7 +692,7 @@
    {
     "post": "2026-12-10-gift-bag",
     "style": "B",
-    "views": 31,
+    "views": 32,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -678,7 +702,7 @@
    {
     "post": "2026-12-10-talk-winter-out",
     "style": "T",
-    "views": 16,
+    "views": 17,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -688,7 +712,7 @@
    {
     "post": "2026-12-11-kids-hand-warmer",
     "style": "E",
-    "views": 9,
+    "views": 11,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -698,9 +722,9 @@
    {
     "post": "2026-12-11-talk-bath-time",
     "style": "T",
-    "views": 13,
+    "views": 14,
     "likes": 0,
-    "replies": 1,
+    "replies": 2,
     "reposts": 0,
     "quotes": 0,
     "shares": 0
@@ -708,9 +732,9 @@
    {
     "post": "2026-12-11-xmas-photozone",
     "style": "A",
-    "views": 9,
+    "views": 12,
     "likes": 0,
-    "replies": 0,
+    "replies": 2,
     "reposts": 0,
     "quotes": 0,
     "shares": 0
@@ -718,7 +742,7 @@
    {
     "post": "2026-12-12-gauze-blanket",
     "style": "A",
-    "views": 6,
+    "views": 12,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -728,7 +752,7 @@
    {
     "post": "2026-12-12-padding-boots",
     "style": "C",
-    "views": 6,
+    "views": 7,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -738,7 +762,7 @@
    {
     "post": "2026-12-12-talk-snack-pick",
     "style": "T",
-    "views": 7,
+    "views": 9,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -748,15 +772,45 @@
    {
     "post": "2026-12-13-baby-cream",
     "style": "B",
-    "views": 4,
+    "views": 7,
     "likes": 0,
-    "replies": 1,
+    "replies": 2,
     "reposts": 0,
     "quotes": 0,
     "shares": 0
    },
    {
     "post": "2026-12-13-talk-indoor-play",
+    "style": "T",
+    "views": 19,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-14-kids-tent",
+    "style": "E",
+    "views": 12,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-14-straw-cup",
+    "style": "C",
+    "views": 6,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-14-talk-bedtime",
     "style": "T",
     "views": 0,
     "likes": 0,
@@ -766,7 +820,7 @@
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-13 12:18"
+  "at_kst": "2026-12-14 12:17"
  },
  "yt": {
   "posts": [
