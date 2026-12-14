@@ -377,14 +377,14 @@
     "likes": 0,
     "comments": 0,
     "views": 105,
-    "reach": 97,
+    "reach": 101,
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 2781
+    "ig_reels_avg_watch_time": 2825
    }
   ],
-  "at_kst": "2026-12-14 12:17"
+  "at_kst": "2026-12-14 18:57"
  },
  "threads": {
   "followers": 4,
@@ -843,7 +843,7 @@
    {
     "post": "2026-12-02-stroller-footmuff",
     "video_id": "zCnbTASGguc",
-    "views": 596,
+    "views": 597,
     "likes": 4,
     "comments": 1,
     "privacy": "public"
@@ -923,7 +923,7 @@
    {
     "post": "2026-12-07-rudolph-headband",
     "video_id": "1GeWsGzAtb8",
-    "views": 15,
+    "views": 16,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -963,7 +963,7 @@
    {
     "post": "2026-12-09-santa-mickey-set",
     "video_id": "waCt9Xz13OQ",
-    "views": 482,
+    "views": 484,
     "likes": 1,
     "comments": 0,
     "privacy": "public"
@@ -979,7 +979,7 @@
    {
     "post": "2026-12-10-gift-bag",
     "video_id": "rUAfrrw9aPE",
-    "views": 939,
+    "views": 949,
     "likes": 8,
     "comments": 0,
     "privacy": "public"
@@ -1003,7 +1003,7 @@
    {
     "post": "2026-12-12-gauze-blanket",
     "video_id": "Z6d2QNHWOiY",
-    "views": 1119,
+    "views": 1123,
     "likes": 4,
     "comments": 0,
     "privacy": "public"
@@ -1011,7 +1011,7 @@
    {
     "post": "2026-12-12-padding-boots",
     "video_id": "bfzszh4BBUU",
-    "views": 373,
+    "views": 487,
     "likes": 4,
     "comments": 0,
     "privacy": "public"
@@ -1019,12 +1019,28 @@
    {
     "post": "2026-12-13-baby-cream",
     "video_id": "-7kdHwitkvA",
-    "views": 617,
+    "views": 666,
+    "likes": 1,
+    "comments": 0,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-14-kids-tent",
+    "video_id": "RYOKZ1vQWmY",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-14-straw-cup",
+    "video_id": "Oq8XGVSlQlM",
+    "views": 219,
     "likes": 1,
     "comments": 0,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-13 18:35"
+  "at_kst": "2026-12-14 18:57"
  }
 }

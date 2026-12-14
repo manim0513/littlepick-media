@@ -65,14 +65,14 @@
    {
     "post": "2026-12-12-ladle-holder",
     "media_id": "17995138392111629",
-    "likes": 1,
+    "likes": 2,
     "comments": 0,
-    "views": 113,
+    "views": 119,
     "reach": 107,
     "saved": 0,
     "shares": 0,
-    "total_interactions": 1,
-    "ig_reels_avg_watch_time": 4747
+    "total_interactions": 2,
+    "ig_reels_avg_watch_time": 6327
    },
    {
     "post": "2026-12-13-sink-strainer",
@@ -84,10 +84,34 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 2607
+    "ig_reels_avg_watch_time": 2723
+   },
+   {
+    "post": "2026-12-14-microwave-cooker",
+    "media_id": "17917966785590472",
+    "likes": 0,
+    "comments": 0,
+    "views": 108,
+    "reach": 105,
+    "saved": 1,
+    "shares": 0,
+    "total_interactions": 1,
+    "ig_reels_avg_watch_time": 2558
+   },
+   {
+    "post": "2026-12-14-spice-jar-set",
+    "media_id": "18035238605914011",
+    "likes": 0,
+    "comments": 0,
+    "views": 111,
+    "reach": 106,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 2658
    }
   ],
-  "at_kst": "2026-12-13 18:35"
+  "at_kst": "2026-12-14 18:58"
  },
  "threads": {
   "followers": 1,
@@ -105,7 +129,7 @@
    {
     "post": "2026-12-10-electric-chopper",
     "style": "C",
-    "views": 0,
+    "views": 1,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -145,7 +169,7 @@
    {
     "post": "2026-12-11-talk-prep-pain",
     "style": "T",
-    "views": 22,
+    "views": 24,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -155,7 +179,7 @@
    {
     "post": "2026-12-12-door-pocket-container",
     "style": "B",
-    "views": 3,
+    "views": 4,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -165,7 +189,7 @@
    {
     "post": "2026-12-12-ladle-holder",
     "style": "E",
-    "views": 7,
+    "views": 9,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -195,7 +219,37 @@
    {
     "post": "2026-12-13-talk-party-menu",
     "style": "T",
-    "views": 35,
+    "views": 36,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-14-microwave-cooker",
+    "style": "B",
+    "views": 7,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-14-spice-jar-set",
+    "style": "A",
+    "views": 10,
+    "likes": 0,
+    "replies": 2,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-14-talk-tool-pick",
+    "style": "T",
+    "views": 15,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -203,14 +257,14 @@
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-13 18:35"
+  "at_kst": "2026-12-14 18:58"
  },
  "yt": {
   "posts": [
    {
     "post": "2026-12-09-dashi-pack",
     "video_id": "UX69Fadzt5M",
-    "views": 1064,
+    "views": 1068,
     "likes": 3,
     "comments": 1,
     "privacy": "public"
@@ -218,7 +272,7 @@
    {
     "post": "2026-12-10-electric-chopper",
     "video_id": "_4XVxab56lk",
-    "views": 768,
+    "views": 778,
     "likes": 4,
     "comments": 1,
     "privacy": "public"
@@ -226,7 +280,7 @@
    {
     "post": "2026-12-11-egg-steamer",
     "video_id": "gAdjBMRVdeQ",
-    "views": 1161,
+    "views": 1211,
     "likes": 8,
     "comments": 1,
     "privacy": "public"
@@ -234,7 +288,7 @@
    {
     "post": "2026-12-11-magnet-slicer",
     "video_id": "3N1VjdY55Bw",
-    "views": 994,
+    "views": 993,
     "likes": 3,
     "comments": 1,
     "privacy": "public"
@@ -242,7 +296,7 @@
    {
     "post": "2026-12-12-door-pocket-container",
     "video_id": "kvcaFVlUxNQ",
-    "views": 1049,
+    "views": 1207,
     "likes": 6,
     "comments": 1,
     "privacy": "public"
@@ -250,20 +304,36 @@
    {
     "post": "2026-12-12-ladle-holder",
     "video_id": "w-HgRsp64ZU",
-    "views": 537,
-    "likes": 0,
+    "views": 733,
+    "likes": 1,
     "comments": 1,
     "privacy": "public"
    },
    {
     "post": "2026-12-13-sink-strainer",
     "video_id": "pzpB0yYR5Do",
-    "views": 662,
-    "likes": 3,
+    "views": 1211,
+    "likes": 5,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-14-microwave-cooker",
+    "video_id": "C65_aL_vStQ",
+    "views": 1233,
+    "likes": 1,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-14-spice-jar-set",
+    "video_id": "Jq2TG4GcgV0",
+    "views": 361,
+    "likes": 0,
     "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-13 18:35"
+  "at_kst": "2026-12-14 18:58"
  }
 }
