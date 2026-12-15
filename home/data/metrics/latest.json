@@ -103,15 +103,15 @@
     "media_id": "18096073349295585",
     "likes": 0,
     "comments": 0,
-    "views": 0,
-    "reach": 0,
+    "views": 107,
+    "reach": 99,
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 0
+    "ig_reels_avg_watch_time": 3883
    }
   ],
-  "at_kst": "2026-12-14 18:58"
+  "at_kst": "2026-12-16 01:01"
  },
  "threads": {
   "followers": 0,
@@ -239,7 +239,7 @@
    {
     "post": "2026-12-14-mold-gel",
     "style": "B",
-    "views": 0,
+    "views": 28,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -257,7 +257,7 @@
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-14 18:58"
+  "at_kst": "2026-12-16 01:01"
  },
  "yt": {
   "posts": [
@@ -272,7 +272,7 @@
    {
     "post": "2026-12-10-door-draft-seal",
     "video_id": "zsKLfnNm_PY",
-    "views": 729,
+    "views": 735,
     "likes": 7,
     "comments": 1,
     "privacy": "public"
@@ -296,7 +296,7 @@
    {
     "post": "2026-12-12-closet-dehumidifier",
     "video_id": "EZoFMiIwo4E",
-    "views": 1137,
+    "views": 1214,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -304,7 +304,7 @@
    {
     "post": "2026-12-12-dryer-sheet",
     "video_id": "9JSYMWvBYX8",
-    "views": 77,
+    "views": 81,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -320,7 +320,7 @@
    {
     "post": "2026-12-14-drain-trap",
     "video_id": "DtOKhLY5XT0",
-    "views": 1248,
+    "views": 1244,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -328,12 +328,12 @@
    {
     "post": "2026-12-14-mold-gel",
     "video_id": "ImEsYmm2uBo",
-    "views": 12,
+    "views": 25,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-14 18:58"
+  "at_kst": "2026-12-16 01:01"
  }
 }
