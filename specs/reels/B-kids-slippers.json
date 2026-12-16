@@ -1,0 +1,120 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 150,
+  "volume": 0.14
+ },
+ "hook": "어린이집 실내화\n매번 신기기 힘들죠?",
+ "highlight": [
+  "뒤꿈치",
+  "만원대"
+ ],
+ "lines": [
+  {
+   "say": "어린이집 실내화 / 매번 신기기 힘들죠?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-slippers-1.mp4",
+     "start": 0.3,
+     "zoom": 1.5,
+     "cx": 0.6,
+     "cy": 0.62,
+     "move": "punch"
+    },
+    {
+     "video": "/tmp/claude-0/flow/kids-slippers-1.mp4",
+     "start": 3.6,
+     "zoom": 1.6,
+     "cx": 0.45,
+     "cy": 0.78
+    },
+    {
+     "video": "/tmp/claude-0/flow/kids-slippers-1.mp4",
+     "start": 1.5,
+     "zoom": 1.4,
+     "cx": 0.6,
+     "cy": 0.62,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "뒤꿈치를 / 살짝 잡아 당겨주면",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-slippers-1.mp4",
+     "start": 0.8,
+     "zoom": 1.45,
+     "cx": 0.62,
+     "cy": 0.62,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "아이 발이 / 금방 들어가요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-slippers-1.mp4",
+     "start": 2.0,
+     "zoom": 1.4,
+     "cx": 0.6,
+     "cy": 0.62
+    }
+   ]
+  },
+  {
+   "say": "구멍이 송송 뚫린 / 가벼운 디자인이고요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-slippers-1.mp4",
+     "start": 4.0,
+     "zoom": 1.7,
+     "cx": 0.45,
+     "cy": 0.85,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "신고 바로 / 걸어 다녀요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-slippers-1.mp4",
+     "start": 4.4,
+     "zoom": 1.5,
+     "cx": 0.45,
+     "cy": 0.8,
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "만원대 / 아이 실내화예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-slippers-1.mp4",
+     "start": 1.0,
+     "zoom": 1.35,
+     "cx": 0.6,
+     "cy": 0.62,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/kids-slippers-1.mp4",
+     "start": 0.5,
+     "zoom": 1.3,
+     "cx": 0.6,
+     "cy": 0.62
+    }
+   ]
+  }
+ ]
+}
