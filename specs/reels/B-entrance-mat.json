@@ -1,0 +1,121 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "volume": 0.14,
+  "start": 200
+ },
+ "hook": "비 오는 날\n현관 바닥 물바다죠?",
+ "highlight": [
+  "물기",
+  "만원이 안 되는"
+ ],
+ "lines": [
+  {
+   "say": "비 오는 날 / 현관 바닥 물바다죠?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/entrance-mat-2.mp4",
+     "start": 0.0,
+     "zoom": 1.4,
+     "cx": 0.5,
+     "cy": 0.75,
+     "move": "punch"
+    },
+    {
+     "video": "/tmp/claude-0/flow/entrance-mat-1.mp4",
+     "start": 0.0,
+     "zoom": 1.6,
+     "cx": 0.45,
+     "cy": 0.8
+    },
+    {
+     "video": "/tmp/claude-0/flow/entrance-mat-2.mp4",
+     "start": 6.0,
+     "zoom": 1.8,
+     "cx": 0.5,
+     "cy": 0.82,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "현관에 / 이 매트 하나 깔아두면",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/entrance-mat-2.mp4",
+     "start": 5.4,
+     "zoom": 1.3,
+     "cx": 0.5,
+     "cy": 0.7,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "젖은 신발 물기를 / 매트가 먼저 받아줘요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/entrance-mat-2.mp4",
+     "start": 0.0,
+     "zoom": 1.9,
+     "cx": 0.5,
+     "cy": 0.85,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "미끄럼방지 매트라 / 밀리지 않고요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/entrance-mat-2.mp4",
+     "start": 6.2,
+     "zoom": 1.6,
+     "cx": 0.45,
+     "cy": 0.85,
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "현관 타일도 / 덜 더러워져요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/entrance-mat-2.mp4",
+     "start": 5.0,
+     "zoom": 1.9,
+     "cx": 0.5,
+     "cy": 0.86,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "만원이 안 되는 / 현관매트예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/entrance-mat-2.mp4",
+     "start": 5.6,
+     "zoom": 1.5,
+     "cx": 0.5,
+     "cy": 0.8,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/entrance-mat-2.mp4",
+     "start": 6.6,
+     "zoom": 1.4,
+     "cx": 0.5,
+     "cy": 0.78
+    }
+   ]
+  }
+ ]
+}
