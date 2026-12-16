@@ -1,0 +1,33 @@
+name: 쇼츠 링크 댓글 첫 줄 정리
+
+# 이미 올린 쇼츠의 우리 링크 댓글 첫 줄을 '👉 프로필 링크 → 상품 모음 N번'으로 맞춤(수동 실행, scripts/yt_fix_comments.py).
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "true 면 고치지 않고 목록만"
+        default: "false"
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    env:
+      YT_CREDENTIALS_LIFE: ${{ secrets.YT_CREDENTIALS }}
+      YT_CREDENTIALS_KITCHEN: ${{ secrets.YT_CREDENTIALS_KITCHEN }}
+      YT_CREDENTIALS_HOME: ${{ secrets.YT_CREDENTIALS_HOME }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: 댓글 정리
+        run: python3 scripts/yt_fix_comments.py $([ "${{ inputs.dry_run }}" = "true" ] && echo --dry-run)
+      - name: 기록 저장
+        if: always()
+        run: |
+          git config user.name "littlepick-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A yt kitchen/yt home/yt
+          git diff --cached --quiet && exit 0
+          git commit -m "쇼츠 링크 댓글 첫 줄 정리 기록"
+          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 5; done
