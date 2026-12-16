@@ -7,7 +7,7 @@
   토큰이 없는 곳(클라우드 세션)에서 kitchen·home 을 실행하면 바로 게시하지 않고 <계정>/outbox/ 에 넣음 →
   main 에 push 하면 GitHub Actions(post-account.yml)가 계정별 GitHub 시크릿으로 게시·기록·push.
 유튜브: 토큰(환경 변수 YT_*)이 있으면 바로, 없으면 yt/queue/ 에 넣고 main push 때 GitHub Actions
-(.github/workflows/yt-upload.yml, 시크릿 YT_CREDENTIALS)가 업로드. spec 에 "skip_yt": true 면 빼기.
+(.github/workflows/yt-upload.yml, 시크릿 YT_CREDENTIALS)가 업로드. spec 에 "skip_yt": true 면 빼기. "skip_threads": true 면 Threads 빼기(룰북 6장: 영상글 하루 1개).
 spec 예:
 {
  "slug": "sleep-vest",
@@ -264,12 +264,12 @@ def main():
     ig_post = {"caption": add_share_line(fill(spec["ig_caption"]), spec.get("format"), slug), "video_url": url, "share_to_feed": True,
                "coupang_link": ig_link}
     reply = (spec.get("threads_reply") or AD).replace(link, "{link}")  # 공용 링크를 적어 둔 spec 도 채널 링크로
-    th_post = {"text": fill(spec["threads_text"]), "video_url": url,
+    th_post = {"text": fill(spec.get("threads_text", "")), "video_url": url,
                "reply": fill(reply, th_link), "topic": A["topic"]}
     if spec.get("style"):
         th_post["style"] = spec["style"]  # docs/RULEBOOK.md 형식 순환 기록
     err = check_rules(ig_post["caption"], th_post["text"], th_post["reply"], th_link,
-                      spec.get("style"), only)
+                      spec.get("style"), "ig" if (spec.get("skip_threads") and not only) else only)
     err += check_link(slug, link, no, ig_post["caption"]) + cl.check(entry, slug)
     use_yt = only in (None, "yt") and not spec.get("skip_yt")  # 유튜브는 기본 포함
     if use_yt:
@@ -301,7 +301,9 @@ def main():
         else:
             import ig_post as ig
             res = ig.run(ig_post); record("ig", slug, ig_post, res, kst); out["ig"] = res
-    if only in (None, "threads"):
+    if only in (None, "threads") and spec.get("skip_threads") and not only:
+        out["threads"] = "spec skip_threads(건너뜀)"
+    elif only in (None, "threads"):
         today = [p for p in posted("threads", slug) if f"/{kst:%Y-%m-%d}-" in p]
         if today:
             out["threads"] = "오늘 이미 게시됨(건너뜀)"
