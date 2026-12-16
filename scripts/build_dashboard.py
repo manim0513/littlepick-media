@@ -21,20 +21,20 @@ ORDER = ["life", "kitchen", "home"]
 SHORT = {"life": "육아", "kitchen": "키친", "home": "홈"}
 
 # 고정 시간표(KST). kind: reel=영상(인스타·Threads·쇼츠), talk=Threads 대화형 글, job=작업
-SCHEDULE = [
+SCHEDULE = [  # 2026-12-17 룰북(#42): 계정당 영상 하루 1개 + Threads 대화형 글 하루 2개
     ("07:07", "all", "job", "성과 수집(인스타·Threads·유튜브 조회·반응)", "매일"),
-    ("08:37", "kitchen", "talk", "Threads 대화형 글", "매일"),
-    ("09:17", "home", "talk", "Threads 대화형 글", "매일"),
-    ("09:47", "life", "reel", "전날 제작 2번 영상", "매일"),
-    ("11:07", "kitchen", "reel", "전날 제작 2번 영상", "매일"),
-    ("12:17", "life", "talk", "Threads 대화형 글", "매일"),
-    ("13:47", "home", "reel", "전날 제작 2번 영상", "매일"),
-    ("17:36", "all", "job", "영상 제작(계정당 2개, 노트북 켜 두기)", "매일"),
-    ("20:27", "kitchen", "reel", "오늘 제작 1번 영상", "매일"),
-    ("21:17", "life", "reel", "오늘 제작 1번 영상", "매일"),
-    ("22:07", "home", "reel", "오늘 제작 1번 영상", "매일"),
+    ("08:37", "kitchen", "talk", "Threads 대화형 글 1", "매일"),
+    ("09:17", "home", "talk", "Threads 대화형 글 1", "매일"),
+    ("12:17", "life", "talk", "Threads 대화형 글 1", "매일"),
+    ("13:47", "kitchen", "talk", "Threads 대화형 글 2", "매일"),
+    ("17:36", "all", "job", "영상 제작(계정당 1개·장면 3개, 노트북 켜 두기)", "매일"),
+    ("20:27", "kitchen", "reel", "오늘 제작 영상", "매일"),
+    ("20:27", "home", "talk", "Threads 대화형 글 2", "매일"),
+    ("21:17", "life", "reel", "오늘 제작 영상", "매일"),
+    ("21:17", "life", "talk", "Threads 대화형 글 2", "매일"),
+    ("22:07", "home", "reel", "오늘 제작 영상", "매일"),
     ("08:43", "all", "job", "주간 성과 분석·수정안 제안", "수요일"),
-    ("10:07", "all", "job", "다음 주 상품 준비(계정당 14개)", "수요일"),
+    ("10:07", "all", "job", "다음 주 상품 준비(계정당 7개)", "수요일"),
 ]
 
 
@@ -190,6 +190,7 @@ def build_today(a, reels, talks, rq, tq):
         target.update(status="posted", at=hm(r["at"]), slug=r["slug"], name=name_of(a, r["slug"]),
                       links=r["links"], key=r["key"], lk=link_state(r["slug"]))
     talk_today = [x for x in talks if x["date"] == TODAY]
+    pend = [x for x in tq if x["date"] <= TODAY]  # 대화형 글이 하루 2개라 슬롯마다 다음 글을 차례로
     for s in sorted(slots, key=lambda s: s["time"]):
         if s.get("status"):
             continue
@@ -209,7 +210,7 @@ def build_today(a, reels, talks, rq, tq):
             if talk_today:
                 x = talk_today.pop(0); s.update(status="posted", text=x["text"], url=x["url"], at=hm(x["at"]))
                 continue
-            nxt = next((x for x in tq if x["date"] <= TODAY), None)
+            nxt = pend.pop(0) if pend else None
             later = next((x for x in tq if x["date"] > TODAY), None)
             if nxt:
                 s.update(status="missed" if past else "waiting", text=nxt["text"])
