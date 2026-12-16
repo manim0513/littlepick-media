@@ -126,6 +126,12 @@ def main():
             req = json.load(open(box))
             o = req.get("only")
             onlys = ([o] if isinstance(o, str) else list(o)) if o else [c for c in ("ig", "threads", "yt") if have[c]]
+            try:
+                spec = json.load(open(os.path.join(ROOT, req["spec"])))
+            except Exception:
+                spec = {}
+            if not o and spec.get("skip_threads"):
+                onlys = [c for c in onlys if c != "threads"]  # 룰북 6장: Threads 영상글 하루 1개(저녁 spec 은 건너뜀)
             ok = True
             failed = []
             for only in onlys:
