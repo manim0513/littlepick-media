@@ -1,0 +1,121 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 240,
+  "volume": 0.14
+ },
+ "hook": "후기 3만 개\n테이프 클리너",
+ "highlight": [
+  "후기 3만 개",
+  "사선 컷팅"
+ ],
+ "lines": [
+  {
+   "say": "후기가 / 3만 개 넘는 클리너예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/tape-cleaner-1.mp4",
+     "start": 5.0,
+     "zoom": 1.45,
+     "cx": 0.45,
+     "cy": 0.6,
+     "move": "punch"
+    },
+    {
+     "video": "/tmp/claude-0/flow/tape-cleaner-1.mp4",
+     "start": 2.0,
+     "zoom": 1.3,
+     "cx": 0.45,
+     "cy": 0.55
+    },
+    {
+     "video": "/tmp/claude-0/flow/tape-cleaner-1.mp4",
+     "start": 6.5,
+     "zoom": 1.5,
+     "cx": 0.5,
+     "cy": 0.6,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "소파 위 털이 / 한 번에 붙어 나와요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/tape-cleaner-1.mp4",
+     "start": 1.0,
+     "zoom": 1.35,
+     "cx": 0.45,
+     "cy": 0.55,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "지나간 자리만 / 깨끗하게 남아요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/tape-cleaner-1.mp4",
+     "start": 3.0,
+     "zoom": 1.3,
+     "cx": 0.45,
+     "cy": 0.55,
+     "move": "right"
+    }
+   ]
+  },
+  {
+   "say": "털 빠지는 계절엔 / 매일 손이 가요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/tape-cleaner-1.mp4",
+     "start": 5.5,
+     "zoom": 1.35,
+     "cx": 0.5,
+     "cy": 0.55,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "사선 컷팅이라 / 다 쓴 면도 쉽게 뜯어요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/tape-cleaner-1.mp4",
+     "start": 4.0,
+     "zoom": 1.5,
+     "cx": 0.5,
+     "cy": 0.6,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/tape-cleaner-1.mp4",
+     "start": 7.0,
+     "zoom": 1.3,
+     "cx": 0.5,
+     "cy": 0.6
+    }
+   ]
+  },
+  {
+   "say": "옷이나 침구에도 / 쓱쓱 쓰기 좋아요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/tape-cleaner-1.mp4",
+     "start": 2.5,
+     "zoom": 1.45,
+     "cx": 0.5,
+     "cy": 0.6,
+     "move": "in"
+    }
+   ]
+  }
+ ]
+}
