@@ -109,9 +109,33 @@
     "shares": 0,
     "total_interactions": 0,
     "ig_reels_avg_watch_time": 3883
+   },
+   {
+    "post": "2026-12-16-bath-mat",
+    "media_id": "18124332194106334",
+    "likes": 0,
+    "comments": 0,
+    "views": 105,
+    "reach": 104,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 2798
+   },
+   {
+    "post": "2026-12-16-tape-cleaner",
+    "media_id": "18133851916861753",
+    "likes": 0,
+    "comments": 0,
+    "views": 99,
+    "reach": 100,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 2815
    }
   ],
-  "at_kst": "2026-12-16 01:01"
+  "at_kst": "2026-12-16 18:48"
  },
  "threads": {
   "followers": 0,
@@ -255,9 +279,29 @@
     "reposts": 0,
     "quotes": 0,
     "shares": 0
+   },
+   {
+    "post": "2026-12-16-bath-mat",
+    "style": "A",
+    "views": 3,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-16-talk-closet",
+    "style": "T",
+    "views": 0,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
    }
   ],
-  "at_kst": "2026-12-16 01:01"
+  "at_kst": "2026-12-16 18:48"
  },
  "yt": {
   "posts": [
@@ -272,7 +316,7 @@
    {
     "post": "2026-12-10-door-draft-seal",
     "video_id": "zsKLfnNm_PY",
-    "views": 735,
+    "views": 731,
     "likes": 7,
     "comments": 1,
     "privacy": "public"
@@ -312,7 +356,7 @@
    {
     "post": "2026-12-13-nonslip-hanger",
     "video_id": "YmslPMml17I",
-    "views": 378,
+    "views": 375,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -328,12 +372,28 @@
    {
     "post": "2026-12-14-mold-gel",
     "video_id": "ImEsYmm2uBo",
-    "views": 25,
+    "views": 27,
     "likes": 1,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-16-bath-mat",
+    "video_id": "J9pqNXxttwk",
+    "views": 21,
+    "likes": 0,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-16-tape-cleaner",
+    "video_id": "xjHFbZG3tjs",
+    "views": 549,
+    "likes": 0,
     "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-16 01:01"
+  "at_kst": "2026-12-16 18:48"
  }
 }

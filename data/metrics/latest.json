@@ -124,12 +124,12 @@
     "media_id": "18121815802992638",
     "likes": 0,
     "comments": 0,
-    "views": 99,
-    "reach": 92,
+    "views": 100,
+    "reach": 93,
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 4178
+    "ig_reels_avg_watch_time": 4149
    },
    {
     "post": "2026-12-04-xmas-projector",
@@ -316,12 +316,12 @@
     "media_id": "18351531400277951",
     "likes": 1,
     "comments": 0,
-    "views": 108,
-    "reach": 106,
+    "views": 109,
+    "reach": 107,
     "saved": 0,
     "shares": 0,
     "total_interactions": 1,
-    "ig_reels_avg_watch_time": 3124
+    "ig_reels_avg_watch_time": 3103
    },
    {
     "post": "2026-12-12-gauze-blanket",
@@ -382,9 +382,33 @@
     "shares": 0,
     "total_interactions": 0,
     "ig_reels_avg_watch_time": 2848
+   },
+   {
+    "post": "2026-12-16-bath-thermometer",
+    "media_id": "18104667611547690",
+    "likes": 0,
+    "comments": 0,
+    "views": 103,
+    "reach": 101,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 2560
+   },
+   {
+    "post": "2026-12-16-silicone-bib",
+    "media_id": "17907625905674563",
+    "likes": 0,
+    "comments": 0,
+    "views": 111,
+    "reach": 108,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 2897
    }
   ],
-  "at_kst": "2026-12-16 12:17"
+  "at_kst": "2026-12-16 18:47"
  },
  "threads": {
   "followers": 4,
@@ -877,7 +901,7 @@
    {
     "post": "2026-12-04-xmas-pajama",
     "video_id": "iyrszFueZAI",
-    "views": 386,
+    "views": 387,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -933,7 +957,7 @@
    {
     "post": "2026-12-07-rudolph-headband",
     "video_id": "1GeWsGzAtb8",
-    "views": 18,
+    "views": 19,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -943,7 +967,7 @@
     "video_id": "QbT4znNKe20",
     "views": 2,
     "likes": 0,
-    "comments": 0,
+    "comments": 1,
     "privacy": "public"
    },
    {
@@ -951,7 +975,7 @@
     "video_id": "ASQutJ3wI7I",
     "views": 2,
     "likes": 0,
-    "comments": 0,
+    "comments": 1,
     "privacy": "public"
    },
    {
@@ -959,7 +983,7 @@
     "video_id": "56dui1yxq6I",
     "views": 0,
     "likes": 0,
-    "comments": 0,
+    "comments": 1,
     "privacy": "public"
    },
    {
@@ -967,15 +991,15 @@
     "video_id": "f3xKQQTPiak",
     "views": 15,
     "likes": 0,
-    "comments": 0,
+    "comments": 1,
     "privacy": "public"
    },
    {
     "post": "2026-12-09-santa-mickey-set",
     "video_id": "waCt9Xz13OQ",
-    "views": 492,
+    "views": 494,
     "likes": 1,
-    "comments": 0,
+    "comments": 1,
     "privacy": "public"
    },
    {
@@ -983,15 +1007,15 @@
     "video_id": "Lsetl3EKEH8",
     "views": 154,
     "likes": 0,
-    "comments": 0,
+    "comments": 1,
     "privacy": "public"
    },
    {
     "post": "2026-12-10-gift-bag",
     "video_id": "rUAfrrw9aPE",
-    "views": 957,
+    "views": 962,
     "likes": 8,
-    "comments": 0,
+    "comments": 1,
     "privacy": "public"
    },
    {
@@ -999,39 +1023,39 @@
     "video_id": "Nap3b5Zlca0",
     "views": 1,
     "likes": 0,
-    "comments": 0,
+    "comments": 1,
     "privacy": "public"
    },
    {
     "post": "2026-12-11-xmas-photozone",
     "video_id": "zw4mvhEieQY",
-    "views": 2,
+    "views": 4,
     "likes": 0,
-    "comments": 0,
+    "comments": 1,
     "privacy": "public"
    },
    {
     "post": "2026-12-12-gauze-blanket",
     "video_id": "Z6d2QNHWOiY",
-    "views": 1125,
+    "views": 1126,
     "likes": 4,
-    "comments": 0,
+    "comments": 1,
     "privacy": "public"
    },
    {
     "post": "2026-12-12-padding-boots",
     "video_id": "bfzszh4BBUU",
-    "views": 484,
+    "views": 490,
     "likes": 4,
-    "comments": 0,
+    "comments": 1,
     "privacy": "public"
    },
    {
     "post": "2026-12-13-baby-cream",
     "video_id": "-7kdHwitkvA",
-    "views": 699,
+    "views": 698,
     "likes": 1,
-    "comments": 0,
+    "comments": 1,
     "privacy": "public"
    },
    {
@@ -1039,18 +1063,34 @@
     "video_id": "RYOKZ1vQWmY",
     "views": 2,
     "likes": 0,
-    "comments": 0,
+    "comments": 1,
     "privacy": "public"
    },
    {
     "post": "2026-12-14-straw-cup",
     "video_id": "Oq8XGVSlQlM",
-    "views": 602,
+    "views": 666,
     "likes": 1,
-    "comments": 0,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-16-bath-thermometer",
+    "video_id": "BRMXo9FqixQ",
+    "views": 385,
+    "likes": 1,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-16-silicone-bib",
+    "video_id": "E9TM2hcCCrc",
+    "views": 478,
+    "likes": 2,
+    "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-16 00:59"
+  "at_kst": "2026-12-16 18:47"
  }
 }
