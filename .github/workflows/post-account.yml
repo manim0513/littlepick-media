@@ -7,7 +7,7 @@ name: 키친·홈 게시
 # 정해진 시간에는 <계정>/specs/both/ready/ 맨 앞 영상을 꺼내 게시(클라우드 세션 없이).
 #   (수동 실행 때 보낼 게 없으면 계정별 토큰 점검만: 연결된 계정 이름 출력)
 #   키친 11:07·20:27 KST, 홈 13:47·22:07 KST
-#   Threads 대화형 글(<계정>/threads/talk/ready/): 키친 08:37·12:37, 홈 09:17·15:17 KST (scripts/post_talk.py) (GitHub 예약 실행은 몇 분~수십 분 늦을 수 있음)
+#   Threads 대화형 글(<계정>/threads/talk/ready/): 키친 08:37·13:47(홈 영상 회차에 같이), 홈 09:17·20:27(키친 영상 회차에 같이) KST (scripts/post_talk.py) (GitHub 예약 실행은 몇 분~수십 분 늦을 수 있음)
 on:
   push:
     branches: [main]
@@ -50,8 +50,12 @@ jobs:
           SCHEDULE: ${{ github.event.schedule || inputs.slot }}
         run: |
           case "$SCHEDULE" in
-            "7 2 * * *"|"27 11 * * *") python3 scripts/post_outbox.py --take kitchen ;;
-            "47 4 * * *"|"7 13 * * *") python3 scripts/post_outbox.py --take home ;;
+            "7 2 * * *") python3 scripts/post_outbox.py --take kitchen ;;
+            "27 11 * * *") r=0; python3 scripts/post_outbox.py --take kitchen || r=1
+                           THREADS_TOKEN="$THREADS_TOKEN_HOME" python3 scripts/post_talk.py --account home || r=1; exit $r ;;  # 홈 대화형 2번째(20:27)
+            "47 4 * * *") r=0; python3 scripts/post_outbox.py --take home || r=1
+                           THREADS_TOKEN="$THREADS_TOKEN_KITCHEN" python3 scripts/post_talk.py --account kitchen || r=1; exit $r ;;  # 키친 대화형 2번째(13:47)
+            "7 13 * * *") python3 scripts/post_outbox.py --take home ;;
             "37 23 * * *"|"37 3 * * *") THREADS_TOKEN="$THREADS_TOKEN_KITCHEN" python3 scripts/post_talk.py --account kitchen
                            python3 scripts/post_outbox.py --check-all ;;  # 매일 아침 토큰 점검(실패하면 08:37 예약이 알림)
             "17 0 * * *"|"17 6 * * *") THREADS_TOKEN="$THREADS_TOKEN_HOME" python3 scripts/post_talk.py --account home ;;

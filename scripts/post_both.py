@@ -7,7 +7,7 @@
   토큰이 없는 곳(클라우드 세션)에서 kitchen·home 을 실행하면 바로 게시하지 않고 <계정>/outbox/ 에 넣음 →
   main 에 push 하면 GitHub Actions(post-account.yml)가 계정별 GitHub 시크릿으로 게시·기록·push.
 유튜브: 토큰(환경 변수 YT_*)이 있으면 바로, 없으면 yt/queue/ 에 넣고 main push 때 GitHub Actions
-(.github/workflows/yt-upload.yml, 시크릿 YT_CREDENTIALS)가 업로드. spec 에 "skip_yt": true 면 빼기. "skip_threads": true 면 Threads 빼기(룰북 6장: 영상글 하루 1개).
+(.github/workflows/yt-upload.yml, 시크릿 YT_CREDENTIALS)가 업로드. spec 에 "skip_yt": true 면 빼기. "skip_threads": true 면 Threads 빼기(특정 영상만 Threads 에서 뺄 때).
 spec 예:
 {
  "slug": "sleep-vest",
