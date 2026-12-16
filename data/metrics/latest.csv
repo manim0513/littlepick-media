@@ -10,7 +10,7 @@ ig,2026-12-02-handlebar-muff,132,127,0,0,,0,0,2408,
 ig,2026-12-02-stroller-footmuff,109,108,0,0,,0,0,2998,
 ig,2026-12-03-xmas-mini-tree,136,133,0,1,,0,0,2792,
 ig,2026-12-04-advent-calendar,112,104,0,0,,0,0,3032,
-ig,2026-12-04-xmas-pajama,98,91,0,0,,0,0,4216,
+ig,2026-12-04-xmas-pajama,99,92,0,0,,0,0,4178,
 ig,2026-12-04-xmas-projector,80,78,0,0,,0,0,2214,
 ig,2026-12-05-xmas-magnet-tile,104,104,0,0,,0,0,2126,
 ig,2026-12-05-xmas-socks,78,76,0,0,,0,0,1539,
@@ -75,6 +75,7 @@ threads,2026-12-13-talk-indoor-play,19,,0,,0,,0,,T
 threads,2026-12-14-kids-tent,13,,0,,0,,0,,E
 threads,2026-12-14-straw-cup,8,,0,,0,,0,,C
 threads,2026-12-14-talk-bedtime,15,,0,,0,,0,,T
+threads,2026-12-16-talk-xmas-gift,0,,0,,0,,0,,T
 yt,2026-12-02-fishing-toy,6,,0,1,,,,,
 yt,2026-12-02-handlebar-muff,544,,5,1,,,,,
 yt,2026-12-02-stroller-footmuff,597,,4,1,,,,,
