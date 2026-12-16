@@ -172,6 +172,23 @@ def yt_from_ig(caption, no, spec):
     return title.replace("{no}", str(no)), desc.replace("{no}", str(no)), tags
 
 
+def yt_video(url):
+    """쇼츠 전용 파일(videos/reels/<slug>-yt.mp4, 끝 2초 '상품 모음 N번' 자막, scripts/make_yt_end.py)이
+    저장소에 있으면 유튜브에는 그 파일을 씀. 없으면 공용 영상."""
+    m = re.search(r"(videos/reels/[^/]+)\.mp4$", url)
+    if m and os.path.exists(os.path.join(ROOT, m.group(1) + "-yt.mp4")):
+        return url[:-4] + "-yt.mp4"
+    return url
+
+
+def yt_comment(text, no):
+    """쇼츠 링크 댓글: 첫 줄은 '👉 프로필 링크 → 상품 모음 N번'(쇼츠 댓글 링크는 안 눌림), 아래는 대가성 문구 + 링크."""
+    return f"{YT_FIRST.format(no=no)}\n\n{text}"
+
+
+YT_FIRST = "👉 프로필 링크 → 상품 모음 {no}번"
+
+
 def check_yt(title, desc):
     """docs/RULEBOOK.md 5장 유튜브 쇼츠 규칙."""
     err = []
@@ -275,8 +292,8 @@ def main():
     if use_yt:
         title, desc, tags = yt_from_ig(ig_post["caption"], no, spec)
         yt_post = {"title": title, "description": desc, "tags": list(dict.fromkeys(tags + A["tags"])),
-                   "video_url": url, "privacy": spec.get("yt_privacy", "public"),
-                   "comment": fill(reply, yt_link), "coupang_link": yt_link}
+                   "video_url": yt_video(url), "privacy": spec.get("yt_privacy", "public"),
+                   "comment": yt_comment(fill(reply, yt_link), no), "coupang_link": yt_link}
         err = (err if only != "yt" else []) + check_yt(title, desc)
     if err:
         sys.exit("규칙 위반으로 멈춰요:\n- " + "\n- ".join(err))
