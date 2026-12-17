@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   reply:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest(26.04)에는 ffmpeg 없음(2026-12-17 게시 실패)
     steps:
       - uses: actions/checkout@v4
       - name: 댓글 모으기 / 답글 보내기
