@@ -35,6 +35,8 @@ jobs:
     runs-on: ubuntu-24.04  # ubuntu-latest(26.04)에는 ffmpeg 없음(2026-12-17 게시 실패)
     steps:
       - uses: actions/checkout@v4
+      - name: ffmpeg 설치(러너 이미지에 없음, 2026-12-17)
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: 의존성
         run: pip install -q pillow
       - name: 게시

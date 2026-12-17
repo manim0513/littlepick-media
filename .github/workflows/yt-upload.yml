@@ -20,6 +20,8 @@ jobs:
       YT_CREDENTIALS: ${{ secrets.YT_CREDENTIALS }}
     steps:
       - uses: actions/checkout@v4
+      - name: ffmpeg 설치(러너 이미지에 없음, 2026-12-17)
+        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: 대기열 업로드
         run: python3 scripts/yt_queue.py
       - name: 기록 저장
