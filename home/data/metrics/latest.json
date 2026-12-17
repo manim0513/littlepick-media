@@ -123,19 +123,31 @@
     "ig_reels_avg_watch_time": 2798
    },
    {
+    "post": "2026-12-16-entrance-mat",
+    "media_id": "17909822601354914",
+    "likes": 0,
+    "comments": 0,
+    "views": 101,
+    "reach": 101,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 2101
+   },
+   {
     "post": "2026-12-16-tape-cleaner",
     "media_id": "18133851916861753",
     "likes": 0,
     "comments": 0,
-    "views": 99,
-    "reach": 100,
+    "views": 100,
+    "reach": 101,
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 2815
+    "ig_reels_avg_watch_time": 2800
    }
   ],
-  "at_kst": "2026-12-16 18:48"
+  "at_kst": "2026-12-17 11:15"
  },
  "threads": {
   "followers": 0,
@@ -291,7 +303,37 @@
     "shares": 0
    },
    {
+    "post": "2026-12-16-entrance-mat",
+    "style": "B",
+    "views": 5,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
     "post": "2026-12-16-talk-closet",
+    "style": "T",
+    "views": 0,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-16-talk-mold",
+    "style": "T",
+    "views": 1,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-17-talk-dust",
     "style": "T",
     "views": 0,
     "likes": 0,
@@ -301,7 +343,7 @@
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-16 18:48"
+  "at_kst": "2026-12-17 11:15"
  },
  "yt": {
   "posts": [
@@ -348,7 +390,7 @@
    {
     "post": "2026-12-12-dryer-sheet",
     "video_id": "9JSYMWvBYX8",
-    "views": 81,
+    "views": 82,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -356,7 +398,7 @@
    {
     "post": "2026-12-13-nonslip-hanger",
     "video_id": "YmslPMml17I",
-    "views": 375,
+    "views": 376,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -364,7 +406,7 @@
    {
     "post": "2026-12-14-drain-trap",
     "video_id": "DtOKhLY5XT0",
-    "views": 1244,
+    "views": 1247,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -372,7 +414,7 @@
    {
     "post": "2026-12-14-mold-gel",
     "video_id": "ImEsYmm2uBo",
-    "views": 27,
+    "views": 28,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -380,20 +422,28 @@
    {
     "post": "2026-12-16-bath-mat",
     "video_id": "J9pqNXxttwk",
-    "views": 21,
+    "views": 60,
     "likes": 0,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-16-entrance-mat",
+    "video_id": "wzQnB_m6dFU",
+    "views": 647,
+    "likes": 1,
     "comments": 1,
     "privacy": "public"
    },
    {
     "post": "2026-12-16-tape-cleaner",
     "video_id": "xjHFbZG3tjs",
-    "views": 549,
+    "views": 684,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-16 18:48"
+  "at_kst": "2026-12-17 11:15"
  }
 }

@@ -124,12 +124,12 @@
     "media_id": "18121815802992638",
     "likes": 0,
     "comments": 0,
-    "views": 100,
-    "reach": 93,
+    "views": 101,
+    "reach": 94,
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 4149
+    "ig_reels_avg_watch_time": 4120
    },
    {
     "post": "2026-12-04-xmas-projector",
@@ -396,6 +396,18 @@
     "ig_reels_avg_watch_time": 2560
    },
    {
+    "post": "2026-12-16-food-jar",
+    "media_id": "18123848824786431",
+    "likes": 0,
+    "comments": 0,
+    "views": 105,
+    "reach": 97,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 3027
+   },
+   {
     "post": "2026-12-16-silicone-bib",
     "media_id": "17907625905674563",
     "likes": 0,
@@ -406,9 +418,21 @@
     "shares": 0,
     "total_interactions": 0,
     "ig_reels_avg_watch_time": 2897
+   },
+   {
+    "post": "2026-12-17-kids-slippers",
+    "media_id": "18352507108272655",
+    "likes": 0,
+    "comments": 0,
+    "views": 7,
+    "reach": 7,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 1742
    }
   ],
-  "at_kst": "2026-12-16 18:47"
+  "at_kst": "2026-12-17 11:14"
  },
  "threads": {
   "followers": 4,
@@ -1013,7 +1037,7 @@
    {
     "post": "2026-12-10-gift-bag",
     "video_id": "rUAfrrw9aPE",
-    "views": 962,
+    "views": 967,
     "likes": 8,
     "comments": 1,
     "privacy": "public"
@@ -1045,7 +1069,7 @@
    {
     "post": "2026-12-12-padding-boots",
     "video_id": "bfzszh4BBUU",
-    "views": 490,
+    "views": 488,
     "likes": 4,
     "comments": 1,
     "privacy": "public"
@@ -1053,7 +1077,7 @@
    {
     "post": "2026-12-13-baby-cream",
     "video_id": "-7kdHwitkvA",
-    "views": 698,
+    "views": 697,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -1077,20 +1101,36 @@
    {
     "post": "2026-12-16-bath-thermometer",
     "video_id": "BRMXo9FqixQ",
-    "views": 385,
+    "views": 853,
     "likes": 1,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-16-food-jar",
+    "video_id": "q-gcSJVntgo",
+    "views": 651,
+    "likes": 4,
     "comments": 1,
     "privacy": "public"
    },
    {
     "post": "2026-12-16-silicone-bib",
     "video_id": "E9TM2hcCCrc",
-    "views": 478,
-    "likes": 2,
+    "views": 991,
+    "likes": 4,
     "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-17-kids-slippers",
+    "video_id": "esU-Z-_N5gE",
+    "views": 5,
+    "likes": 0,
+    "comments": 0,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-16 18:47"
+  "at_kst": "2026-12-17 11:14"
  }
 }
