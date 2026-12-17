@@ -432,7 +432,7 @@
     "ig_reels_avg_watch_time": 1742
    }
   ],
-  "at_kst": "2026-12-17 11:14"
+  "at_kst": "2026-12-17 12:18"
  },
  "threads": {
   "followers": 4,
@@ -490,7 +490,7 @@
    {
     "post": "2026-11-28-sleep-vest",
     "style": null,
-    "views": 23,
+    "views": 24,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -520,7 +520,7 @@
    {
     "post": "2026-11-30-fishing-toy",
     "style": null,
-    "views": 25,
+    "views": 26,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -560,7 +560,7 @@
    {
     "post": "2026-12-02-handlebar-muff",
     "style": "E",
-    "views": 27,
+    "views": 35,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -570,7 +570,7 @@
    {
     "post": "2026-12-02-stroller-footmuff",
     "style": "B",
-    "views": 39,
+    "views": 44,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -580,7 +580,7 @@
    {
     "post": "2026-12-03-xmas-mini-tree",
     "style": "C",
-    "views": 24,
+    "views": 27,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -650,7 +650,7 @@
    {
     "post": "2026-12-07-icing-cookie-kit",
     "style": "A",
-    "views": 17,
+    "views": 20,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -740,7 +740,7 @@
    {
     "post": "2026-12-10-gift-bag",
     "style": "B",
-    "views": 34,
+    "views": 37,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -770,7 +770,7 @@
    {
     "post": "2026-12-11-talk-bath-time",
     "style": "T",
-    "views": 18,
+    "views": 19,
     "likes": 0,
     "replies": 2,
     "reposts": 0,
@@ -820,7 +820,7 @@
    {
     "post": "2026-12-13-baby-cream",
     "style": "B",
-    "views": 7,
+    "views": 8,
     "likes": 0,
     "replies": 3,
     "reposts": 0,
@@ -850,7 +850,7 @@
    {
     "post": "2026-12-14-straw-cup",
     "style": "C",
-    "views": 8,
+    "views": 9,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -860,7 +860,37 @@
    {
     "post": "2026-12-14-talk-bedtime",
     "style": "T",
-    "views": 15,
+    "views": 16,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-16-food-jar",
+    "style": "E",
+    "views": 13,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-16-silicone-bib",
+    "style": "A",
+    "views": 5,
+    "likes": 0,
+    "replies": 2,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-16-talk-winter-break",
+    "style": "T",
+    "views": 11,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -870,6 +900,26 @@
    {
     "post": "2026-12-16-talk-xmas-gift",
     "style": "T",
+    "views": 19,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-17-kids-slippers",
+    "style": "C",
+    "views": 15,
+    "likes": 0,
+    "replies": 2,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-17-talk-bath-time",
+    "style": "T",
     "views": 0,
     "likes": 0,
     "replies": 0,
@@ -878,7 +928,7 @@
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-16 12:17"
+  "at_kst": "2026-12-17 12:18"
  },
  "yt": {
   "posts": [
