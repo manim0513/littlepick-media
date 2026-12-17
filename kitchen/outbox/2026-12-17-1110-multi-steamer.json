@@ -1,0 +1,8 @@
+{
+ "spec": "kitchen/specs/both/multi-steamer.json",
+ "only": [
+  "ig",
+  "threads",
+  "yt"
+ ]
+}
