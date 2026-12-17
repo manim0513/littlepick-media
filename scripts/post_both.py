@@ -121,9 +121,9 @@ def check_rules(ig_caption, th_text, th_reply, link, style=None, only=None):
             lo, hi = STYLE_LEN[style]
             if not lo <= len(th_text) <= hi:
                 err.append(f"Threads {style}형 길이 {len(th_text)}자(범위 {lo}~{hi}자)")
-            if style in [p.get("style") for p in recent_threads(2)]:
+            if style in [p.get("style") for p in recent_threads(3) if p.get("text") != th_text][-2:]:  # 실패 후 재시도 때 자기 기록 제외
                 err.append(f"Threads 직전 2개 글에 {style}형이 있어요(다른 형식으로)")
-        if "1위" in th_text and any("1위" in p.get("text", "") for p in recent_threads(3)):
+        if "1위" in th_text and any("1위" in p.get("text", "") for p in [q for q in recent_threads(4) if q.get("text") != th_text][-3:]):
             err.append("Threads '랭킹 1위'가 직전 3개 글에 이미 있어요(4개 중 1개 이하)")
         if th_reply.count(link) != 1 or len(re.findall(r"https?://", th_reply)) != 1:
             err.append("Threads 댓글에 쿠팡 링크가 정확히 1번 있어야 해요")
