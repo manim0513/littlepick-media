@@ -1,0 +1,108 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 90,
+  "volume": 0.14
+ },
+ "hook": "후기 6천 개 넘는\n냉동밥 용기",
+ "highlight": [
+  "6천 개",
+  "만원대"
+ ],
+ "lines": [
+  {
+   "say": "후기 6천 개 넘는 / 냉동밥 용기예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/rice-freezer-container-2.mp4",
+     "start": 4.0,
+     "zoom": 1.2,
+     "cx": 0.5,
+     "cy": 0.6,
+     "move": "punch"
+    },
+    {
+     "video": "/tmp/claude-0/flow/rice-freezer-container-3.mp4",
+     "start": 0.5,
+     "zoom": 1.15,
+     "cx": 0.45,
+     "cy": 0.55
+    },
+    {
+     "video": "/tmp/claude-0/flow/rice-freezer-container-1.mp4",
+     "start": 1.0,
+     "zoom": 1.15,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "갓 지은 밥을 / 한 끼씩 바로 담고요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/rice-freezer-container-3.mp4",
+     "start": 2.0,
+     "zoom": 1.15,
+     "cx": 0.45,
+     "cy": 0.55,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "뚜껑 닫아 / 냉동실에 차곡차곡 쌓아요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/rice-freezer-container-1.mp4",
+     "start": 3.0,
+     "zoom": 1.1,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "내열유리라 전자레인지에 데워서 / 용기째 바로 풀어요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/rice-freezer-container-2.mp4",
+     "start": 0.5,
+     "zoom": 1.1,
+     "cx": 0.45,
+     "cy": 0.6,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "만원대 / 문찡 냉동밥 용기예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/rice-freezer-container-2.mp4",
+     "start": 5.2,
+     "zoom": 1.25,
+     "cx": 0.45,
+     "cy": 0.6,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/rice-freezer-container-1.mp4",
+     "start": 5.6,
+     "zoom": 1.15,
+     "cx": 0.5,
+     "cy": 0.5
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 90,
+  "volume": 0.14
+ },
+ "hook": "욕실 문 하나로\n수납 3칸 끝",
+ "highlight": [
+  "3칸",
+  "2만원대"
+ ],
+ "lines": [
+  {
+   "say": "욕실 문 하나로 / 수납 3칸이 생겼어요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/door-hook-shelf-3.mp4",
+     "start": 6.5,
+     "zoom": 1.2,
+     "cx": 0.45,
+     "cy": 0.45,
+     "move": "punch"
+    },
+    {
+     "video": "/tmp/claude-0/flow/door-hook-shelf-1.mp4",
+     "start": 0.3,
+     "zoom": 1.15,
+     "cx": 0.5,
+     "cy": 0.45
+    },
+    {
+     "video": "/tmp/claude-0/flow/door-hook-shelf-2.mp4",
+     "start": 7.0,
+     "zoom": 1.3,
+     "cx": 0.6,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "문 위에 고리만 걸면 / 설치 끝이에요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/door-hook-shelf-1.mp4",
+     "start": 1.5,
+     "zoom": 1.15,
+     "cx": 0.5,
+     "cy": 0.4,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "2만원대 / 코멧 3단 문걸이 선반이에요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/door-hook-shelf-1.mp4",
+     "start": 5.0,
+     "zoom": 1.2,
+     "cx": 0.55,
+     "cy": 0.45,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "세면대 위 샴푸랑 로션을 / 바구니에 옮겨 담고요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/door-hook-shelf-2.mp4",
+     "start": 0.0,
+     "zoom": 1.15,
+     "cx": 0.55,
+     "cy": 0.45,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "아래 바에는 / 수건도 걸 수 있어요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/door-hook-shelf-2.mp4",
+     "start": 5.2,
+     "zoom": 1.3,
+     "cx": 0.62,
+     "cy": 0.6,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "쓸 때는 / 손 닿는 곳에서 바로 꺼내요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/door-hook-shelf-3.mp4",
+     "start": 1.5,
+     "zoom": 1.15,
+     "cx": 0.45,
+     "cy": 0.45,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/door-hook-shelf-3.mp4",
+     "start": 4.2,
+     "zoom": 1.15,
+     "cx": 0.45,
+     "cy": 0.45
+    }
+   ]
+  }
+ ]
+}
