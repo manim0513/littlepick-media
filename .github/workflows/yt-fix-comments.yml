@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   fix:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04  # ubuntu-latest(26.04)에는 ffmpeg 없음(2026-12-17 게시 실패)
     env:
       YT_CREDENTIALS_LIFE: ${{ secrets.YT_CREDENTIALS }}
       YT_CREDENTIALS_KITCHEN: ${{ secrets.YT_CREDENTIALS_KITCHEN }}
