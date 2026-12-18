@@ -444,7 +444,7 @@
     "ig_reels_avg_watch_time": 4900
    }
   ],
-  "at_kst": "2026-12-18 10:24"
+  "at_kst": "2026-12-18 12:18"
  },
  "threads": {
   "followers": 4,
@@ -462,7 +462,7 @@
    {
     "post": "2026-11-26-stroller-cover",
     "style": null,
-    "views": 28,
+    "views": 29,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -542,7 +542,7 @@
    {
     "post": "2026-12-01-kids-balaclava",
     "style": "C",
-    "views": 34,
+    "views": 35,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -562,7 +562,7 @@
    {
     "post": "2026-12-02-fishing-toy",
     "style": "A",
-    "views": 41,
+    "views": 42,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -572,7 +572,7 @@
    {
     "post": "2026-12-02-handlebar-muff",
     "style": "E",
-    "views": 35,
+    "views": 37,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -582,7 +582,7 @@
    {
     "post": "2026-12-02-stroller-footmuff",
     "style": "B",
-    "views": 44,
+    "views": 45,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -592,7 +592,7 @@
    {
     "post": "2026-12-03-xmas-mini-tree",
     "style": "C",
-    "views": 27,
+    "views": 33,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -752,7 +752,7 @@
    {
     "post": "2026-12-10-gift-bag",
     "style": "B",
-    "views": 37,
+    "views": 39,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -792,7 +792,7 @@
    {
     "post": "2026-12-11-xmas-photozone",
     "style": "A",
-    "views": 12,
+    "views": 13,
     "likes": 0,
     "replies": 2,
     "reposts": 0,
@@ -892,7 +892,7 @@
    {
     "post": "2026-12-16-silicone-bib",
     "style": "A",
-    "views": 5,
+    "views": 8,
     "likes": 0,
     "replies": 2,
     "reposts": 0,
@@ -902,7 +902,7 @@
    {
     "post": "2026-12-16-talk-winter-break",
     "style": "T",
-    "views": 11,
+    "views": 12,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -920,9 +920,19 @@
     "shares": 0
    },
    {
+    "post": "2026-12-17-booster-cushion",
+    "style": "B",
+    "views": 6,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
     "post": "2026-12-17-kids-slippers",
     "style": "C",
-    "views": 15,
+    "views": 17,
     "likes": 0,
     "replies": 2,
     "reposts": 0,
@@ -932,6 +942,26 @@
    {
     "post": "2026-12-17-talk-bath-time",
     "style": "T",
+    "views": 14,
+    "likes": 0,
+    "replies": 3,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-17-talk-snack",
+    "style": "T",
+    "views": 5,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-18-talk-bib-type",
+    "style": "T",
     "views": 0,
     "likes": 0,
     "replies": 0,
@@ -940,7 +970,7 @@
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-17 12:18"
+  "at_kst": "2026-12-18 12:18"
  },
  "yt": {
   "posts": [
