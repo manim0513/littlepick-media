@@ -300,6 +300,29 @@ def main():
                                  "lk": link_state(s), "coupang": coupang_url(s),
                                  "flow": p.get("flow_project", "")})
             want_t.append(s)
+    # 2026-12-17부터 계정당 하루 1개: 아직 안 만든 상품은 처음 계획 날짜(prod_date) 순서대로 하루 1개씩
+    # 다음 제작일부터 예상 날짜를 다시 매기고, 처음 계획보다 밀린 것은 '이월'로 표시
+    posted_at = {(r["acct"], r["slug"]): r["at"][:10] for r in sorted(data["recent"], key=lambda r: r["at"])}
+    for w in data["week"]:  # 게시·대기 중인 것은 실제 날짜로
+        if w["status"] == "posted":
+            if (w["acct"], w["slug"]) in posted_at:
+                w["date"] = posted_at[(w["acct"], w["slug"])]
+            else:  # 같은 slug 가 오래전에 게시된 경우(예: 11/26 stroller-cover) → 이번 계획은 아직 안 만든 것
+                w["status"] = "planned"
+        elif w["status"] == "ready":
+            q = next((q for q in data["queue"].get(w["acct"], []) if q["slug"] == w["slug"]), None)
+            if q and q["date"]:
+                w["date"] = max(q["date"], TODAY)
+    for a in ORDER:
+        made_today = any(q["date"] == TODAY for q in data["queue"].get(a, [])) or any(
+            w["acct"] == a and w["status"] == "posted" and w["date"] == TODAY for w in data["week"])
+        day = NOW.date() + datetime.timedelta(days=1 if made_today or NOW.strftime("%H:%M") >= "20:00" else 0)
+        for w in sorted([w for w in data["week"] if w["acct"] == a and w["status"] == "planned"],
+                        key=lambda w: (w["date"], w["slug"])):
+            w["plan_date"] = w["date"]
+            w["date"] = day.strftime("%Y-%m-%d")
+            w["carried"] = w["date"] > w["plan_date"]
+            day += datetime.timedelta(days=1)
     data["week"].sort(key=lambda w: (w["date"], ORDER.index(w["acct"])))
     data["slots"].sort(key=lambda s: s["time"])
     data["recent"].sort(key=lambda r: r["at"], reverse=True)
