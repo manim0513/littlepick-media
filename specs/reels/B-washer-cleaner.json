@@ -1,0 +1,113 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "start": 90,
+  "volume": 0.14
+ },
+ "hook": "세탁기 고무패킹\n들춰본 적 있어요?",
+ "highlight": [
+  "한 달에 한 번",
+  "만원 안쪽"
+ ],
+ "lines": [
+  {
+   "say": "세탁기 고무패킹, / 들춰본 적 있으세요?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/washer-cleaner-1.mp4",
+     "start": 0.3,
+     "zoom": 1.35,
+     "cx": 0.45,
+     "cy": 0.5,
+     "move": "punch"
+    },
+    {
+     "video": "/tmp/claude-0/flow/washer-cleaner-3.mp4",
+     "start": 7.2,
+     "zoom": 1.5,
+     "cx": 0.45,
+     "cy": 0.5
+    }
+   ]
+  },
+  {
+   "say": "한 달에 한 번, / 이렇게만 해요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/washer-cleaner-1.mp4",
+     "start": 1.8,
+     "zoom": 1.2,
+     "cx": 0.45,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "하나, 빈 세탁기에 / 캡슐 하나 넣고요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/washer-cleaner-2.mp4",
+     "start": 0.0,
+     "zoom": 1.25,
+     "cx": 0.45,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "둘, 통세척 코스로 돌리고요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/washer-cleaner-2.mp4",
+     "start": 2.0,
+     "zoom": 1.45,
+     "cx": 0.45,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "셋, 패킹은 / 마른 천으로 쓱 닦아요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/washer-cleaner-3.mp4",
+     "start": 0.0,
+     "zoom": 1.25,
+     "cx": 0.45,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "캡슐 10개에 만원 안쪽, / 무로 세탁조 클리너예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/washer-cleaner-3.mp4",
+     "start": 3.0,
+     "zoom": 1.4,
+     "cx": 0.45,
+     "cy": 0.48,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/washer-cleaner-3.mp4",
+     "start": 5.4,
+     "zoom": 1.1,
+     "cx": 0.5,
+     "cy": 0.5
+    }
+   ]
+  }
+ ]
+}
