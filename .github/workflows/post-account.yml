@@ -16,7 +16,7 @@ on:
   # 2026-12-10: GitHub 예약(schedule)은 몇 시간씩 늦어 뺌(늦게 돌면 다음 회차 영상을 미리 꺼냄).
   #   2026-12-18~: Cloudflare 워커(worker/littlepick-dm.js scheduled, 정시)가 회차마다 수동 실행(slot=아래 cron 문자열).
   #   (그 전엔 Claude 예약이 돌렸는데 회차마다 사용량이 커서 옮김)
-  #   육아 12:17 "17 3 * * *" · 21:17 "17 12 * * *"
+  #   육아 대화형 12:17 "17 3 * * *" · 영상 21:17 "17 12 * * *"
   #   키친 11:07 "7 2 * * *" · 20:27 "27 11 * * *" / 홈 13:47 "47 4 * * *" · 22:07 "7 13 * * *"
   #   대화형 글 키친 08:37 "37 23 * * *" · 홈 09:17 "17 0 * * *"
   workflow_dispatch:
@@ -67,10 +67,7 @@ jobs:
             "17 0 * * *"|"17 6 * * *") THREADS_TOKEN="$THREADS_TOKEN_HOME" python3 scripts/post_talk.py --account home ;;
             # 육아(life): THREADS_TOKEN_LIFE 시크릿이 없으면 건너뜀(그동안은 클라우드 세션이 게시)
             "17 3 * * *") test -n "$THREADS_TOKEN_LIFE" || { echo "THREADS_TOKEN_LIFE 없음: 육아 회차 건너뜀"; exit 0; }
-                           r=0; THREADS_TOKEN="$THREADS_TOKEN_LIFE" python3 scripts/post_talk.py --account life || r=1
-                           THREADS_TOKEN="$THREADS_TOKEN_LIFE" IG_TOKEN="$IG_TOKEN_LIFE" YT_CREDENTIALS="$YT_CREDENTIALS_LIFE" \
-                             python3 scripts/collect_metrics.py --account life || true
-                           exit $r ;;  # 육아 대화형 1번째 + 성과 수집(12:17)
+                           THREADS_TOKEN="$THREADS_TOKEN_LIFE" python3 scripts/post_talk.py --account life ;;  # 육아 대화형 1번째(12:17). 성과 수집은 metrics.yml(07:07)이 세 계정 모두
             "17 12 * * *") test -n "$THREADS_TOKEN_LIFE" || { echo "THREADS_TOKEN_LIFE 없음: 육아 회차 건너뜀"; exit 0; }
                            r=0; python3 scripts/post_outbox.py --take life || r=1
                            THREADS_TOKEN="$THREADS_TOKEN_LIFE" python3 scripts/post_talk.py --account life || r=1; exit $r ;;  # 육아 영상 + 대화형 2번째(21:17)
