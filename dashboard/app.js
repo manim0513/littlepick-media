@@ -104,11 +104,11 @@ function vWeek() {
   const cnt = s => ws.filter(w => w.status === s).length;
   const bad = ws.filter(w => w.status !== 'posted' && lkBad(w.lk));
   const warn = bad.length ? `<div class="note warnbox">채널 링크가 덜 만들어진 상품 ${bad.length}개: ${bad.map(w => esc(A(w.acct).short + ' ' + w.name)).join(', ')}. 게시 전에 만들어야 파트너스 리포트에서 채널별로 나눠 볼 수 있어요.</div>` : `<div class="note">게시 전 상품은 모두 채널 링크(인스타·Threads·모음 페이지)가 준비돼 있어요.</div>`;
-  return warn + `<div class="note">게시됨 ${cnt('posted')} · 영상 완료 ${cnt('ready') + cnt('made')} · 제작 예정 ${cnt('planned')}. 상품 링크는 일반 쿠팡 상품 페이지라 눌러도 파트너스 클릭으로 잡히지 않아요.</div>` +
+  return warn + `<div class="note">게시됨 ${cnt('posted')} · 영상 완료 ${cnt('ready') + cnt('made')} · 제작 예정 ${cnt('planned')}. 제작 예정 상품은 계정마다 하루 1개씩 처음 계획 순서대로 만든다고 보고 예상 날짜로 보여 줘요(순서는 제작 때 바뀔 수 있어요). 상품 링크는 일반 쿠팡 상품 페이지라 눌러도 파트너스 클릭으로 잡히지 않아요.</div>` +
     days.map(d => `<div class="day">${esc(dayLabel(d))}${d === D.today ? '<small>오늘</small>' : ''}</div><div class="wk">` +
       ws.filter(w => w.date === d).map(w => `<div class="wi ${esc(w.acct)}">${thumb(w.slug)}<div style="flex:1">
         <div class="name" style="font-size:15px">${esc(w.name)}</div>
-        <div class="meta">${esc(A(w.acct).short)} · ${w.price ? fmt(w.price) + '원' : ''}${w.reviews ? ` · 후기 ${fmt(w.reviews)}` : ''} ${badge(w.status)}${lkBadge(w.lk)}</div>
+        <div class="meta">${esc(A(w.acct).short)} · ${w.price ? fmt(w.price) + '원' : ''}${w.reviews ? ` · 후기 ${fmt(w.reviews)}` : ''} ${badge(w.status)}${lkBadge(w.lk)}${w.carried ? `<span class="badge b-none">이월 · 처음 계획 ${esc(w.plan_date.slice(5).replace('-', '/'))}</span>` : ''}</div>
         <div class="links">${url(w.coupang) ? `<a href="${url(w.coupang)}" target="_blank" rel="noopener">상품 보기 ↗</a>` : ''}${noteBtn('상품 선정', w.slug, w.name, w.acct)}</div></div></div>`).join('') + '</div>').join('');
 }
 
