@@ -3,3 +3,7 @@ name = "littlepick-dm"
 main = "littlepick-dm.js"
 compatibility_date = "2025-06-01"
 workers_dev = true
+
+# 게시 회차 정시 실행(2026-12-18~): 매시 7·17·27·37·47분(UTC)에 scheduled() 가 회차 표와 맞으면 GitHub Actions 실행
+[triggers]
+crons = ["7,17,27,37,47 * * * *"]

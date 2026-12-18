@@ -40,7 +40,56 @@ const PUBLIC_REPLIES = [
 const TEXT_MSG = (link) =>
   `댓글 남겨주셔서 감사해요! 말씀하신 제품 링크예요 👇\n${link}\n\n(${DISCLOSURE})`;
 
+// 게시 회차 정시 실행(2026-12-18~): Cloudflare 크론(wrangler.toml [triggers])이 매시 7·17·27·37·47분에 깨우면,
+// 아래 표에 있는 시각(UTC "분 시")일 때 GitHub Actions post-account.yml 을 slot 입력으로 수동 실행.
+// GitHub 자체 예약은 몇 시간씩 늦고, Claude 예약은 회차마다 사용량이 커서 이렇게 바꿈.
+// 비밀값 GH_DISPATCH_TOKEN: GitHub 토큰(littlepick-media 저장소 Actions 쓰기 권한만).
+const SLOTS = {
+  "37 23": "키친 대화형 08:37 + 토큰 점검",
+  "17 0": "홈 대화형 09:17",
+  "17 3": "육아 대화형·성과 수집 12:17",
+  "47 4": "홈 영상 13:47 + 키친 대화형",
+  "27 11": "키친 영상 20:27 + 홈 대화형",
+  "17 12": "육아 영상·대화형 21:17",
+  "7 13": "홈 영상 22:07",
+};
+const GH_DISPATCH = "https://api.github.com/repos/manim0513/littlepick-media/actions/workflows/post-account.yml/dispatches";
+
+async function dispatchSlot(env, key) {
+  const slot = `${key} * * *`;
+  let status = 0, body = "";
+  for (let i = 0; i < 3; i++) {
+    const r = await fetch(GH_DISPATCH, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${env.GH_DISPATCH_TOKEN}`,
+        Accept: "application/vnd.github+json",
+        "User-Agent": "littlepick-scheduler",
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ ref: "main", inputs: { slot } }),
+    });
+    status = r.status;
+    if (status === 204) break;
+    body = (await r.text()).slice(0, 200);
+    await new Promise((ok) => setTimeout(ok, 5000));
+  }
+  if (env.DM_KV) {
+    const logs = (await env.DM_KV.get("cron", "json")) || [];
+    logs.unshift({ t: new Date().toISOString(), slot, name: SLOTS[key], status, body });
+    await env.DM_KV.put("cron", JSON.stringify(logs.slice(0, 30)));
+  }
+  return status;
+}
+
 export default {
+  async scheduled(event, env, ctx) {
+    if (!env.GH_DISPATCH_TOKEN) return;
+    const d = new Date(event.scheduledTime);
+    const key = `${d.getUTCMinutes()} ${d.getUTCHours()}`;
+    if (SLOTS[key]) ctx.waitUntil(dispatchSlot(env, key));
+  },
+
   async fetch(req, env, ctx) {
     const verify = env.VERIFY_TOKEN || DEFAULT_VERIFY;
     const url = new URL(req.url);
@@ -66,7 +115,9 @@ export default {
       const full = !!env.APP_SECRET && url.searchParams.get("key") === env.APP_SECRET.slice(0, 8);
       if (!full) logs.forEach((l) => { delete l.user; delete l.cid; }); // 공개 상태에선 사용자 정보 숨김
       const tokens = Object.fromEntries(ACCOUNTS.map((a) => [a.id, !!a.token(env)]));
-      return Response.json({ ok: true, token: !!env.IG_TOKEN, tokens, app_secret: !!env.APP_SECRET, kv: !!env.DM_KV, log: logs });
+      const cron = env.DM_KV ? (await env.DM_KV.get("cron", "json")) || [] : [];
+      return Response.json({ ok: true, token: !!env.IG_TOKEN, tokens, app_secret: !!env.APP_SECRET, kv: !!env.DM_KV,
+        scheduler: !!env.GH_DISPATCH_TOKEN, cron, log: logs });
     }
     return new Response("littlepick dm ok");
   },

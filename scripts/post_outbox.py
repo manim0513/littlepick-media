@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""키친·홈 게시 요청(<계정>/outbox/*.json)을 계정별 토큰으로 처리 (GitHub Actions: post-account.yml).
+"""게시 요청(<계정>/outbox/*.json)을 계정별 토큰으로 처리 (GitHub Actions: post-account.yml).
+키친·홈 + 육아(life, 2026-12-18~ 게시 회차를 Actions 로 옮김, 시크릿 THREADS_TOKEN_LIFE·IG_TOKEN·YT_CREDENTIALS).
+육아 요청 파일은 저장소 맨 위 outbox/ 에 둠.
 
 --take <계정>: 예약 시간에 <계정>/specs/both/ready/ 의 맨 앞 spec(이름순, <YYYYMMDD>-<n>-<slug>.json)을
   <계정>/specs/both/<slug>.json 으로 옮기고 요청 파일을 만든 뒤 바로 처리. 오늘 날짜보다 미래인 spec 은 꺼내지 않음.
@@ -13,6 +15,13 @@ sys.path.insert(0, os.path.dirname(__file__))
 import accounts
 
 ROOT = accounts.REPO
+
+
+def secret_env(name):
+    """계정 시크릿 환경 변수(THREADS_TOKEN_<X> 등, 육아는 _LIFE)를 THREADS_TOKEN·IG_TOKEN·YT_CREDENTIALS 로."""
+    sec = accounts.get(name)["secret"] or "LIFE"
+    return {k: os.environ[f"{k}_{sec}"] for k in ("THREADS_TOKEN", "IG_TOKEN", "YT_CREDENTIALS")
+            if os.environ.get(f"{k}_{sec}")}
 
 
 def subscribe_comments(token):
@@ -88,12 +97,7 @@ def main():
         # 매일 아침 토큰 점검: 시크릿이 있는 계정·채널을 조회해서 하나라도 끊겼으면 실패로 끝냄
         bad = []
         for name in ("life", "kitchen", "home"):
-            sec = accounts.get(name)["secret"]
-            env = {}
-            for k in ("THREADS_TOKEN", "IG_TOKEN", "YT_CREDENTIALS"):
-                v = os.environ.get(f"{k}_{sec}" if sec else f"{k}_LIFE")
-                if v:
-                    env[k] = v
+            env = secret_env(name)
             if env and not check(name, env):
                 bad.append(name)
         if bad:
@@ -104,15 +108,15 @@ def main():
     if "--take" in args:
         take(args[args.index("--take") + 1])
     fails = 0
-    for name in ("kitchen", "home"):
+    for name in ("life", "kitchen", "home"):
         acc = accounts.get(name)
         boxes = sorted(glob.glob(f"{acc['root']}/outbox/*.json"))
-        sec = acc["secret"]
         env = dict(os.environ, LP_ACCOUNT=name)
         for k in ("THREADS_TOKEN", "IG_TOKEN", "YT_CREDENTIALS"):
             env.pop(k, None)
-            if os.environ.get(f"{k}_{sec}"):
-                env[k] = os.environ[f"{k}_{sec}"]
+        env.update(secret_env(name))
+        if name == "life" and not boxes:
+            continue  # 육아 토큰 점검은 --check-all 에서
         if not boxes:
             if "--take" not in args:  # 수동 실행인데 보낼 게 없으면 토큰 점검만
                 check(name, env)
