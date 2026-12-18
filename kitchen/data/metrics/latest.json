@@ -144,22 +144,34 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 6801
+    "ig_reels_avg_watch_time": 6771
    },
    {
     "post": "2026-12-17-multi-steamer",
     "media_id": "18076601504784837",
     "likes": 0,
     "comments": 0,
-    "views": 0,
-    "reach": 0,
+    "views": 102,
+    "reach": 102,
+    "saved": 0,
+    "shares": 1,
+    "total_interactions": 1,
+    "ig_reels_avg_watch_time": 2865
+   },
+   {
+    "post": "2026-12-17-rice-freezer-container",
+    "media_id": "18111035690345437",
+    "likes": 0,
+    "comments": 0,
+    "views": 116,
+    "reach": 107,
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 0
+    "ig_reels_avg_watch_time": 4439
    }
   ],
-  "at_kst": "2026-12-17 11:14"
+  "at_kst": "2026-12-18 10:25"
  },
  "threads": {
   "followers": 0,
@@ -277,7 +289,7 @@
    {
     "post": "2026-12-14-microwave-cooker",
     "style": "B",
-    "views": 23,
+    "views": 24,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -287,7 +299,7 @@
    {
     "post": "2026-12-14-spice-jar-set",
     "style": "A",
-    "views": 20,
+    "views": 22,
     "likes": 0,
     "replies": 2,
     "reposts": 0,
@@ -327,7 +339,7 @@
    {
     "post": "2026-12-16-sponge-shelf",
     "style": "C",
-    "views": 20,
+    "views": 21,
     "likes": 0,
     "replies": 3,
     "reposts": 0,
@@ -357,7 +369,27 @@
    {
     "post": "2026-12-17-multi-steamer",
     "style": "B",
-    "views": 0,
+    "views": 22,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-17-rice-freezer-container",
+    "style": "C",
+    "views": 17,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-17-talk-knife",
+    "style": "T",
+    "views": 2,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -367,7 +399,17 @@
    {
     "post": "2026-12-17-talk-rice-store",
     "style": "T",
-    "views": 3,
+    "views": 4,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-18-talk-dish-wash",
+    "style": "T",
+    "views": 15,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -375,14 +417,14 @@
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-17 11:14"
+  "at_kst": "2026-12-18 10:25"
  },
  "yt": {
   "posts": [
    {
     "post": "2026-12-09-dashi-pack",
     "video_id": "UX69Fadzt5M",
-    "views": 1072,
+    "views": 1074,
     "likes": 3,
     "comments": 1,
     "privacy": "public"
@@ -390,7 +432,7 @@
    {
     "post": "2026-12-10-electric-chopper",
     "video_id": "_4XVxab56lk",
-    "views": 778,
+    "views": 780,
     "likes": 4,
     "comments": 1,
     "privacy": "public"
@@ -398,7 +440,7 @@
    {
     "post": "2026-12-11-egg-steamer",
     "video_id": "gAdjBMRVdeQ",
-    "views": 1215,
+    "views": 1216,
     "likes": 8,
     "comments": 1,
     "privacy": "public"
@@ -406,7 +448,7 @@
    {
     "post": "2026-12-11-magnet-slicer",
     "video_id": "3N1VjdY55Bw",
-    "views": 1000,
+    "views": 1004,
     "likes": 3,
     "comments": 1,
     "privacy": "public"
@@ -414,7 +456,7 @@
    {
     "post": "2026-12-12-door-pocket-container",
     "video_id": "kvcaFVlUxNQ",
-    "views": 1220,
+    "views": 1221,
     "likes": 6,
     "comments": 1,
     "privacy": "public"
@@ -422,7 +464,7 @@
    {
     "post": "2026-12-12-ladle-holder",
     "video_id": "w-HgRsp64ZU",
-    "views": 759,
+    "views": 761,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -430,7 +472,7 @@
    {
     "post": "2026-12-13-sink-strainer",
     "video_id": "pzpB0yYR5Do",
-    "views": 1231,
+    "views": 1232,
     "likes": 5,
     "comments": 1,
     "privacy": "public"
@@ -438,7 +480,7 @@
    {
     "post": "2026-12-14-microwave-cooker",
     "video_id": "C65_aL_vStQ",
-    "views": 1292,
+    "views": 1299,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -446,7 +488,7 @@
    {
     "post": "2026-12-14-spice-jar-set",
     "video_id": "Jq2TG4GcgV0",
-    "views": 622,
+    "views": 628,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -454,7 +496,7 @@
    {
     "post": "2026-12-16-kitchen-scale",
     "video_id": "1aYgJc5D7UQ",
-    "views": 192,
+    "views": 223,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -462,7 +504,7 @@
    {
     "post": "2026-12-16-sink-splash-guard",
     "video_id": "UdItTX2q4BU",
-    "views": 992,
+    "views": 993,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -470,7 +512,7 @@
    {
     "post": "2026-12-16-sponge-shelf",
     "video_id": "3QC7F8GPjEk",
-    "views": 983,
+    "views": 1023,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -478,12 +520,20 @@
    {
     "post": "2026-12-17-multi-steamer",
     "video_id": "gdUYu50W75U",
-    "views": 0,
-    "likes": 0,
+    "views": 822,
+    "likes": 3,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-17-rice-freezer-container",
+    "video_id": "zUqS1FKA88U",
+    "views": 674,
+    "likes": 3,
     "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-17 11:14"
+  "at_kst": "2026-12-18 10:25"
  }
 }
