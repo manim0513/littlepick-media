@@ -1,4 +1,5 @@
 name: 키친·홈 게시
+# (2026-12-18~ 육아 게시 회차도 여기서: 12:17 대화형+수집, 21:17 영상+대화형. 시크릿 THREADS_TOKEN_LIFE 가 있을 때만)
 
 # 클라우드 세션의 post_both.py --account kitchen|home 이 <계정>/outbox/ 에 게시 요청을 남기고 main 에 push 하면,
 # 여기서 계정별 GitHub 시크릿으로 인스타·Threads·유튜브에 게시하고 기록을 push 함.
@@ -13,7 +14,9 @@ on:
     branches: [main]
     paths: ["kitchen/outbox/**", "home/outbox/**"]
   # 2026-12-10: GitHub 예약(schedule)은 몇 시간씩 늦어 뺌(늦게 돌면 다음 회차 영상을 미리 꺼냄).
-  #   대신 Claude 예약이 회차마다 수동 실행(slot=아래 cron 문자열)으로 돌림.
+  #   2026-12-18~: Cloudflare 워커(worker/littlepick-dm.js scheduled, 정시)가 회차마다 수동 실행(slot=아래 cron 문자열).
+  #   (그 전엔 Claude 예약이 돌렸는데 회차마다 사용량이 커서 옮김)
+  #   육아 12:17 "17 3 * * *" · 21:17 "17 12 * * *"
   #   키친 11:07 "7 2 * * *" · 20:27 "27 11 * * *" / 홈 13:47 "47 4 * * *" · 22:07 "7 13 * * *"
   #   대화형 글 키친 08:37 "37 23 * * *" · 홈 09:17 "17 0 * * *"
   workflow_dispatch:
@@ -49,6 +52,7 @@ jobs:
           YT_CREDENTIALS_HOME: ${{ secrets.YT_CREDENTIALS_HOME }}
           IG_TOKEN_LIFE: ${{ secrets.IG_TOKEN }}
           YT_CREDENTIALS_LIFE: ${{ secrets.YT_CREDENTIALS }}
+          THREADS_TOKEN_LIFE: ${{ secrets.THREADS_TOKEN_LIFE }}
           SCHEDULE: ${{ github.event.schedule || inputs.slot }}
         run: |
           case "$SCHEDULE" in
@@ -61,6 +65,15 @@ jobs:
             "37 23 * * *"|"37 3 * * *") THREADS_TOKEN="$THREADS_TOKEN_KITCHEN" python3 scripts/post_talk.py --account kitchen
                            python3 scripts/post_outbox.py --check-all ;;  # 매일 아침 토큰 점검(실패하면 08:37 예약이 알림)
             "17 0 * * *"|"17 6 * * *") THREADS_TOKEN="$THREADS_TOKEN_HOME" python3 scripts/post_talk.py --account home ;;
+            # 육아(life): THREADS_TOKEN_LIFE 시크릿이 없으면 건너뜀(그동안은 클라우드 세션이 게시)
+            "17 3 * * *") test -n "$THREADS_TOKEN_LIFE" || { echo "THREADS_TOKEN_LIFE 없음: 육아 회차 건너뜀"; exit 0; }
+                           r=0; THREADS_TOKEN="$THREADS_TOKEN_LIFE" python3 scripts/post_talk.py --account life || r=1
+                           THREADS_TOKEN="$THREADS_TOKEN_LIFE" IG_TOKEN="$IG_TOKEN_LIFE" YT_CREDENTIALS="$YT_CREDENTIALS_LIFE" \
+                             python3 scripts/collect_metrics.py --account life || true
+                           exit $r ;;  # 육아 대화형 1번째 + 성과 수집(12:17)
+            "17 12 * * *") test -n "$THREADS_TOKEN_LIFE" || { echo "THREADS_TOKEN_LIFE 없음: 육아 회차 건너뜀"; exit 0; }
+                           r=0; python3 scripts/post_outbox.py --take life || r=1
+                           THREADS_TOKEN="$THREADS_TOKEN_LIFE" python3 scripts/post_talk.py --account life || r=1; exit $r ;;  # 육아 영상 + 대화형 2번째(21:17)
             *) python3 scripts/post_outbox.py && python3 scripts/post_outbox.py --check-all ;;
           esac
       - name: 기록 저장
@@ -68,7 +81,7 @@ jobs:
         run: |
           git config user.name "littlepick-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add -A kitchen home
+          for p in kitchen home outbox ig posts yt index.html data queue specs thumbs threads; do [ -e "$p" ] && git add -A "$p"; done
           git diff --cached --quiet && exit 0
-          git commit -m "키친·홈 게시 기록"
+          git commit -m "자동 게시 기록"
           for i in 1 2 3 4; do git pull --rebase -q && git push -q && break; sleep 5; done
