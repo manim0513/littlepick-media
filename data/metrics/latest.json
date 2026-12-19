@@ -316,12 +316,12 @@
     "media_id": "18351531400277951",
     "likes": 1,
     "comments": 0,
-    "views": 110,
-    "reach": 108,
+    "views": 111,
+    "reach": 109,
     "saved": 0,
     "shares": 0,
     "total_interactions": 1,
-    "ig_reels_avg_watch_time": 3084
+    "ig_reels_avg_watch_time": 3074
    },
    {
     "post": "2026-12-12-gauze-blanket",
@@ -442,9 +442,21 @@
     "shares": 0,
     "total_interactions": 0,
     "ig_reels_avg_watch_time": 4900
+   },
+   {
+    "post": "2026-12-18-corner-guard",
+    "media_id": "18389683477238179",
+    "likes": 0,
+    "comments": 0,
+    "views": 143,
+    "reach": 134,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 3863
    }
   ],
-  "at_kst": "2026-12-18 12:18"
+  "at_kst": "2026-12-19 10:11"
  },
  "threads": {
   "followers": 4,
@@ -452,7 +464,7 @@
    {
     "post": "2026-11-26-carrier-warmer",
     "style": null,
-    "views": 32,
+    "views": 33,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -512,7 +524,7 @@
    {
     "post": "2026-11-29-humidifier",
     "style": null,
-    "views": 47,
+    "views": 49,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -542,7 +554,7 @@
    {
     "post": "2026-12-01-kids-balaclava",
     "style": "C",
-    "views": 35,
+    "views": 36,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -882,7 +894,7 @@
    {
     "post": "2026-12-16-food-jar",
     "style": "E",
-    "views": 13,
+    "views": 14,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -942,7 +954,7 @@
    {
     "post": "2026-12-17-talk-bath-time",
     "style": "T",
-    "views": 14,
+    "views": 15,
     "likes": 0,
     "replies": 3,
     "reposts": 0,
@@ -960,9 +972,29 @@
     "shares": 0
    },
    {
+    "post": "2026-12-18-corner-guard",
+    "style": "A",
+    "views": 17,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
     "post": "2026-12-18-talk-bib-type",
     "style": "T",
-    "views": 0,
+    "views": 7,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-18-talk-xmas-gift",
+    "style": "T",
+    "views": 16,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -970,7 +1002,7 @@
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-18 12:18"
+  "at_kst": "2026-12-19 10:12"
  },
  "yt": {
   "posts": [
@@ -1017,7 +1049,7 @@
    {
     "post": "2026-12-04-xmas-pajama",
     "video_id": "iyrszFueZAI",
-    "views": 387,
+    "views": 388,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -1073,7 +1105,7 @@
    {
     "post": "2026-12-07-rudolph-headband",
     "video_id": "1GeWsGzAtb8",
-    "views": 19,
+    "views": 20,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -1113,7 +1145,7 @@
    {
     "post": "2026-12-09-santa-mickey-set",
     "video_id": "waCt9Xz13OQ",
-    "views": 499,
+    "views": 505,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -1129,7 +1161,7 @@
    {
     "post": "2026-12-10-gift-bag",
     "video_id": "rUAfrrw9aPE",
-    "views": 978,
+    "views": 987,
     "likes": 9,
     "comments": 1,
     "privacy": "public"
@@ -1145,7 +1177,7 @@
    {
     "post": "2026-12-11-xmas-photozone",
     "video_id": "zw4mvhEieQY",
-    "views": 4,
+    "views": 5,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -1161,7 +1193,7 @@
    {
     "post": "2026-12-12-padding-boots",
     "video_id": "bfzszh4BBUU",
-    "views": 488,
+    "views": 489,
     "likes": 4,
     "comments": 1,
     "privacy": "public"
@@ -1201,7 +1233,7 @@
    {
     "post": "2026-12-16-food-jar",
     "video_id": "q-gcSJVntgo",
-    "views": 775,
+    "views": 828,
     "likes": 4,
     "comments": 1,
     "privacy": "public"
@@ -1217,20 +1249,28 @@
    {
     "post": "2026-12-17-booster-cushion",
     "video_id": "FSlzoGcv2co",
-    "views": 661,
-    "likes": 3,
-    "comments": 0,
+    "views": 976,
+    "likes": 4,
+    "comments": 1,
     "privacy": "public"
    },
    {
     "post": "2026-12-17-kids-slippers",
     "video_id": "esU-Z-_N5gE",
-    "views": 212,
+    "views": 307,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
+   },
+   {
+    "post": "2026-12-18-corner-guard",
+    "video_id": "Q2vYXHugYWs",
+    "views": 454,
+    "likes": 2,
+    "comments": 0,
+    "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-18 10:24"
+  "at_kst": "2026-12-19 10:11"
  }
 }

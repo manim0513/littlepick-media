@@ -156,7 +156,7 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 4750
+    "ig_reels_avg_watch_time": 4736
    },
    {
     "post": "2026-12-17-toilet-gel-stamp",
@@ -169,9 +169,21 @@
     "shares": 0,
     "total_interactions": 0,
     "ig_reels_avg_watch_time": 3978
+   },
+   {
+    "post": "2026-12-18-washer-cleaner",
+    "media_id": "18156055498579705",
+    "likes": 0,
+    "comments": 0,
+    "views": 141,
+    "reach": 125,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 6565
    }
   ],
-  "at_kst": "2026-12-18 10:25"
+  "at_kst": "2026-12-19 10:13"
  },
  "threads": {
   "followers": 0,
@@ -405,9 +417,29 @@
     "reposts": 0,
     "quotes": 0,
     "shares": 0
+   },
+   {
+    "post": "2026-12-18-talk-towel",
+    "style": "T",
+    "views": 0,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-18-washer-cleaner",
+    "style": "B",
+    "views": 2,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
    }
   ],
-  "at_kst": "2026-12-18 10:25"
+  "at_kst": "2026-12-19 10:13"
  },
  "yt": {
   "posts": [
@@ -486,7 +518,7 @@
    {
     "post": "2026-12-16-bath-mat",
     "video_id": "J9pqNXxttwk",
-    "views": 77,
+    "views": 86,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -494,7 +526,7 @@
    {
     "post": "2026-12-16-entrance-mat",
     "video_id": "wzQnB_m6dFU",
-    "views": 647,
+    "views": 648,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -502,7 +534,7 @@
    {
     "post": "2026-12-16-tape-cleaner",
     "video_id": "xjHFbZG3tjs",
-    "views": 727,
+    "views": 723,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -510,7 +542,7 @@
    {
     "post": "2026-12-17-door-hook-shelf",
     "video_id": "7eBHJYKbBC0",
-    "views": 39,
+    "views": 58,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -518,12 +550,20 @@
    {
     "post": "2026-12-17-toilet-gel-stamp",
     "video_id": "7vk6C6qvEYM",
-    "views": 117,
+    "views": 140,
     "likes": 0,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-18-washer-cleaner",
+    "video_id": "6W6GSLa_INw",
+    "views": 1000,
+    "likes": 2,
     "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-18 10:25"
+  "at_kst": "2026-12-19 10:13"
  }
 }
