@@ -34,7 +34,13 @@ def wait_ready(cid, timeout=300):
 def publish(params):
     cid = call("POST", "me/threads", **params)["id"]
     wait_ready(cid)
-    return call("POST", "me/threads_publish", creation_id=cid)["id"]
+    for i in range(4):  # 가끔 FINISHED 직후 publish 가 "requested resource does not exist" 로 실패(12/19 2회) → 잠시 뒤 재시도
+        try:
+            return call("POST", "me/threads_publish", creation_id=cid)["id"]
+        except RuntimeError as e:
+            if "does not exist" not in str(e) or i == 3:
+                raise
+            time.sleep(15 * (i + 1))
 
 def run(p):
     main_params = {"text": p["text"]}
