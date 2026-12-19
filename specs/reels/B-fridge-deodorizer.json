@@ -1,0 +1,110 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "volume": 0.14,
+  "start": 70
+ },
+ "hook": "후기 1만 개\n냉장고 탈취제",
+ "highlight": [
+  "1만 개",
+  "만원 안쪽"
+ ],
+ "lines": [
+  {
+   "say": "후기 1만 개 넘는 / 냉장고 탈취제예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/fd-c.mp4",
+     "start": 0.5,
+     "zoom": 1.2,
+     "cx": 0.4,
+     "cy": 0.45,
+     "move": "punch"
+    },
+    {
+     "video": "/tmp/claude-0/flow/fd-a.mp4",
+     "start": 0.0,
+     "zoom": 1.15,
+     "cx": 0.45,
+     "cy": 0.55,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "냉장고 문 열 때마다 / 김치 냄새 훅 올라오죠?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/fd-a.mp4",
+     "start": 1.5,
+     "zoom": 1.15,
+     "cx": 0.5,
+     "cy": 0.55,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/fd-c.mp4",
+     "start": 4.0,
+     "zoom": 1.2,
+     "cx": 0.4,
+     "cy": 0.45,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "칸 구석에 / 쏙 넣어두기만 하면 돼요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/fd-c.mp4",
+     "start": 2.0,
+     "zoom": 1.2,
+     "cx": 0.45,
+     "cy": 0.45,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "두 개 들어 있어서 / 김치냉장고에도 하나.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/fd-b.mp4",
+     "start": 0.3,
+     "zoom": 1.15,
+     "cx": 0.45,
+     "cy": 0.55,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "만원 안쪽, / 초강력 냉장고 탈취제예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/fd-b.mp4",
+     "start": 4.0,
+     "zoom": 1.2,
+     "cx": 0.45,
+     "cy": 0.55,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/fd-c.mp4",
+     "start": 5.5,
+     "zoom": 1.1,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  }
+ ]
+}
