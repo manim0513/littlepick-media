@@ -1,0 +1,102 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "volume": 0.14,
+  "start": 20
+ },
+ "hook": "꺼낸 겨울옷\n둘 데 없죠?",
+ "highlight": [
+  "2만원대",
+  "6천 개"
+ ],
+ "lines": [
+  {
+   "say": "꺼낸 겨울옷, / 둘 데가 없으시죠?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/box-a.mp4",
+     "start": 0.0,
+     "zoom": 1.3,
+     "cx": 0.55,
+     "cy": 0.75,
+     "move": "punch"
+    },
+    {
+     "video": "/tmp/claude-0/flow/box-c.mp4",
+     "start": 0.0,
+     "zoom": 1.2,
+     "cx": 0.45,
+     "cy": 0.6,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "침대 밑에서 / 낮은 리빙박스를 꺼내서",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/box-a.mp4",
+     "start": 1.5,
+     "zoom": 1.15,
+     "cx": 0.45,
+     "cy": 0.55,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "니트랑 담요를 / 차곡차곡 넣고",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/box-b.mp4",
+     "start": 0.5,
+     "zoom": 1.15,
+     "cx": 0.5,
+     "cy": 0.55,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "다시 쓱 밀어 넣으면 / 방이 넓어져요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/box-c.mp4",
+     "start": 1.5,
+     "zoom": 1.1,
+     "cx": 0.5,
+     "cy": 0.55,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "후기 6천 개 넘는, / 2개 2만원대 수납함이에요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/box-b.mp4",
+     "start": 4.0,
+     "zoom": 1.3,
+     "cx": 0.5,
+     "cy": 0.6,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/box-c.mp4",
+     "start": 5.5,
+     "zoom": 1.1,
+     "cx": 0.5,
+     "cy": 0.55,
+     "move": "in"
+    }
+   ]
+  }
+ ]
+}

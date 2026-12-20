@@ -1,0 +1,102 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "volume": 0.14,
+  "start": 150
+ },
+ "hook": "뚜껑·국자 자리\n1만원대로 끝",
+ "highlight": [
+  "1만원대",
+  "천 개"
+ ],
+ "lines": [
+  {
+   "say": "찌개 끓이다 뚜껑 열면 / 둘 데가 없죠?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/lid-a.mp4",
+     "start": 0.3,
+     "zoom": 1.2,
+     "cx": 0.4,
+     "cy": 0.45,
+     "move": "punch"
+    },
+    {
+     "video": "/tmp/claude-0/flow/lid-b.mp4",
+     "start": 0.0,
+     "zoom": 1.25,
+     "cx": 0.35,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "뜨거운 뚜껑은 / 홀더에 그대로 세워두고",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/lid-a.mp4",
+     "start": 3.0,
+     "zoom": 1.15,
+     "cx": 0.4,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "국물 묻은 국자는 / 받침에 올리면 끝이에요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/lid-b.mp4",
+     "start": 2.5,
+     "zoom": 1.15,
+     "cx": 0.35,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "조리대에 국물 자국이 / 안 남아요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/lid-b.mp4",
+     "start": 5.5,
+     "zoom": 1.5,
+     "cx": 0.3,
+     "cy": 0.65,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "후기 천 개 넘는 / 1만원대 스텐 홀더예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/lid-c.mp4",
+     "start": 0.0,
+     "zoom": 1.15,
+     "cx": 0.4,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "링크는 / 댓글로 알려드릴게요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/lid-c.mp4",
+     "start": 5.0,
+     "zoom": 1.1,
+     "cx": 0.55,
+     "cy": 0.55,
+     "move": "in"
+    }
+   ]
+  }
+ ]
+}
