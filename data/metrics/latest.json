@@ -213,7 +213,7 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 2440
+    "ig_reels_avg_watch_time": 2839
    },
    {
     "post": "2026-12-08-beam-projector-toy",
@@ -417,7 +417,7 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 2897
+    "ig_reels_avg_watch_time": 2904
    },
    {
     "post": "2026-12-17-booster-cushion",
@@ -454,9 +454,21 @@
     "shares": 0,
     "total_interactions": 0,
     "ig_reels_avg_watch_time": 3863
+   },
+   {
+    "post": "2026-12-19-tub-suction-mat",
+    "media_id": "18122704952117512",
+    "likes": 0,
+    "comments": 0,
+    "views": 110,
+    "reach": 105,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 3698
    }
   ],
-  "at_kst": "2026-12-19 10:11"
+  "at_kst": "2026-12-20 09:47"
  },
  "threads": {
   "followers": 4,
@@ -464,7 +476,7 @@
    {
     "post": "2026-11-26-carrier-warmer",
     "style": null,
-    "views": 33,
+    "views": 34,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -654,7 +666,7 @@
    {
     "post": "2026-12-05-xmas-socks",
     "style": "A",
-    "views": 26,
+    "views": 27,
     "likes": 1,
     "replies": 0,
     "reposts": 0,
@@ -894,7 +906,7 @@
    {
     "post": "2026-12-16-food-jar",
     "style": "E",
-    "views": 14,
+    "views": 15,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -914,7 +926,7 @@
    {
     "post": "2026-12-16-talk-winter-break",
     "style": "T",
-    "views": 12,
+    "views": 13,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -974,7 +986,7 @@
    {
     "post": "2026-12-18-corner-guard",
     "style": "A",
-    "views": 17,
+    "views": 18,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -994,7 +1006,27 @@
    {
     "post": "2026-12-18-talk-xmas-gift",
     "style": "T",
-    "views": 16,
+    "views": 17,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-19-talk-cold-out",
+    "style": "T",
+    "views": 39,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-19-tub-suction-mat",
+    "style": "C",
+    "views": 21,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -1002,7 +1034,7 @@
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-19 10:12"
+  "at_kst": "2026-12-20 09:48"
  },
  "yt": {
   "posts": [
@@ -1145,7 +1177,7 @@
    {
     "post": "2026-12-09-santa-mickey-set",
     "video_id": "waCt9Xz13OQ",
-    "views": 505,
+    "views": 506,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -1177,7 +1209,7 @@
    {
     "post": "2026-12-11-xmas-photozone",
     "video_id": "zw4mvhEieQY",
-    "views": 5,
+    "views": 6,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -1217,7 +1249,7 @@
    {
     "post": "2026-12-14-straw-cup",
     "video_id": "Oq8XGVSlQlM",
-    "views": 666,
+    "views": 667,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -1225,7 +1257,7 @@
    {
     "post": "2026-12-16-bath-thermometer",
     "video_id": "BRMXo9FqixQ",
-    "views": 885,
+    "views": 886,
     "likes": 2,
     "comments": 1,
     "privacy": "public"
@@ -1233,7 +1265,7 @@
    {
     "post": "2026-12-16-food-jar",
     "video_id": "q-gcSJVntgo",
-    "views": 828,
+    "views": 830,
     "likes": 4,
     "comments": 1,
     "privacy": "public"
@@ -1241,7 +1273,7 @@
    {
     "post": "2026-12-16-silicone-bib",
     "video_id": "E9TM2hcCCrc",
-    "views": 996,
+    "views": 999,
     "likes": 4,
     "comments": 1,
     "privacy": "public"
@@ -1249,7 +1281,7 @@
    {
     "post": "2026-12-17-booster-cushion",
     "video_id": "FSlzoGcv2co",
-    "views": 976,
+    "views": 994,
     "likes": 4,
     "comments": 1,
     "privacy": "public"
@@ -1257,7 +1289,7 @@
    {
     "post": "2026-12-17-kids-slippers",
     "video_id": "esU-Z-_N5gE",
-    "views": 307,
+    "views": 309,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -1265,12 +1297,20 @@
    {
     "post": "2026-12-18-corner-guard",
     "video_id": "Q2vYXHugYWs",
-    "views": 454,
-    "likes": 2,
+    "views": 632,
+    "likes": 3,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-19-tub-suction-mat",
+    "video_id": "cMONf1hKuq0",
+    "views": 1,
+    "likes": 0,
     "comments": 0,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-19 10:11"
+  "at_kst": "2026-12-20 09:47"
  }
 }

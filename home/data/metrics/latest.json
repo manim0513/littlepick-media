@@ -175,15 +175,27 @@
     "media_id": "18156055498579705",
     "likes": 0,
     "comments": 0,
-    "views": 141,
-    "reach": 125,
+    "views": 143,
+    "reach": 126,
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 6565
+    "ig_reels_avg_watch_time": 6497
+   },
+   {
+    "post": "2026-12-19-fridge-deodorizer",
+    "media_id": "18129296962938581",
+    "likes": 0,
+    "comments": 0,
+    "views": 103,
+    "reach": 103,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 1898
    }
   ],
-  "at_kst": "2026-12-19 10:13"
+  "at_kst": "2026-12-20 09:48"
  },
  "threads": {
   "followers": 0,
@@ -437,9 +449,39 @@
     "reposts": 0,
     "quotes": 0,
     "shares": 0
+   },
+   {
+    "post": "2026-12-19-fridge-deodorizer",
+    "style": "E",
+    "views": 2,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-19-talk-shoes",
+    "style": "T",
+    "views": 14,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-20-talk-year-clean",
+    "style": "T",
+    "views": 1,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
    }
   ],
-  "at_kst": "2026-12-19 10:13"
+  "at_kst": "2026-12-20 09:48"
  },
  "yt": {
   "posts": [
@@ -486,7 +528,7 @@
    {
     "post": "2026-12-12-dryer-sheet",
     "video_id": "9JSYMWvBYX8",
-    "views": 82,
+    "views": 84,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -526,7 +568,7 @@
    {
     "post": "2026-12-16-entrance-mat",
     "video_id": "wzQnB_m6dFU",
-    "views": 648,
+    "views": 647,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -542,7 +584,7 @@
    {
     "post": "2026-12-17-door-hook-shelf",
     "video_id": "7eBHJYKbBC0",
-    "views": 58,
+    "views": 62,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -550,7 +592,7 @@
    {
     "post": "2026-12-17-toilet-gel-stamp",
     "video_id": "7vk6C6qvEYM",
-    "views": 140,
+    "views": 142,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -558,12 +600,20 @@
    {
     "post": "2026-12-18-washer-cleaner",
     "video_id": "6W6GSLa_INw",
-    "views": 1000,
+    "views": 998,
     "likes": 2,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-19-fridge-deodorizer",
+    "video_id": "JSUFZX_dH8E",
+    "views": 583,
+    "likes": 1,
     "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-19 10:13"
+  "at_kst": "2026-12-20 09:48"
  }
 }

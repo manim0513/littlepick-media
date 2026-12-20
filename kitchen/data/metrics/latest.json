@@ -163,12 +163,12 @@
     "media_id": "18111035690345437",
     "likes": 0,
     "comments": 0,
-    "views": 116,
-    "reach": 107,
+    "views": 117,
+    "reach": 108,
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 4439
+    "ig_reels_avg_watch_time": 4412
    },
    {
     "post": "2026-12-18-towel-holder",
@@ -180,10 +180,22 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 4573
+    "ig_reels_avg_watch_time": 4523
+   },
+   {
+    "post": "2026-12-19-oil-spray",
+    "media_id": "18130404379911237",
+    "likes": 0,
+    "comments": 0,
+    "views": 123,
+    "reach": 114,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 4544
    }
   ],
-  "at_kst": "2026-12-19 10:13"
+  "at_kst": "2026-12-20 09:48"
  },
  "threads": {
   "followers": 0,
@@ -311,7 +323,7 @@
    {
     "post": "2026-12-14-spice-jar-set",
     "style": "A",
-    "views": 28,
+    "views": 29,
     "likes": 0,
     "replies": 2,
     "reposts": 0,
@@ -371,7 +383,7 @@
    {
     "post": "2026-12-16-talk-rice-side",
     "style": "T",
-    "views": 141,
+    "views": 142,
     "likes": 1,
     "replies": 3,
     "reposts": 0,
@@ -431,7 +443,7 @@
    {
     "post": "2026-12-18-talk-xmas-menu",
     "style": "T",
-    "views": 21,
+    "views": 22,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -441,7 +453,7 @@
    {
     "post": "2026-12-18-towel-holder",
     "style": "E",
-    "views": 26,
+    "views": 30,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -449,9 +461,39 @@
     "shares": 0
    },
    {
+    "post": "2026-12-19-oil-spray",
+    "style": "B",
+    "views": 37,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-19-talk-fridge",
+    "style": "T",
+    "views": 17,
+    "likes": 0,
+    "replies": 4,
+    "reposts": 1,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
     "post": "2026-12-19-talk-oil",
     "style": "T",
-    "views": 1,
+    "views": 2,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-20-talk-cutting",
+    "style": "T",
+    "views": 8,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -459,7 +501,7 @@
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-19 10:13"
+  "at_kst": "2026-12-20 09:48"
  },
  "yt": {
   "posts": [
@@ -482,7 +524,7 @@
    {
     "post": "2026-12-11-egg-steamer",
     "video_id": "gAdjBMRVdeQ",
-    "views": 1220,
+    "views": 1221,
     "likes": 8,
     "comments": 1,
     "privacy": "public"
@@ -506,7 +548,7 @@
    {
     "post": "2026-12-12-ladle-holder",
     "video_id": "w-HgRsp64ZU",
-    "views": 762,
+    "views": 763,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -522,7 +564,7 @@
    {
     "post": "2026-12-14-microwave-cooker",
     "video_id": "C65_aL_vStQ",
-    "views": 1304,
+    "views": 1314,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -538,7 +580,7 @@
    {
     "post": "2026-12-16-kitchen-scale",
     "video_id": "1aYgJc5D7UQ",
-    "views": 225,
+    "views": 233,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -562,7 +604,7 @@
    {
     "post": "2026-12-17-multi-steamer",
     "video_id": "gdUYu50W75U",
-    "views": 1191,
+    "views": 1193,
     "likes": 3,
     "comments": 1,
     "privacy": "public"
@@ -570,7 +612,7 @@
    {
     "post": "2026-12-17-rice-freezer-container",
     "video_id": "zUqS1FKA88U",
-    "views": 990,
+    "views": 1020,
     "likes": 5,
     "comments": 1,
     "privacy": "public"
@@ -578,12 +620,20 @@
    {
     "post": "2026-12-18-towel-holder",
     "video_id": "7CWQoFm3DYo",
-    "views": 860,
+    "views": 1004,
     "likes": 6,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-19-oil-spray",
+    "video_id": "4COD6l1KbKw",
+    "views": 0,
+    "likes": 0,
     "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-19 10:13"
+  "at_kst": "2026-12-20 09:48"
  }
 }
