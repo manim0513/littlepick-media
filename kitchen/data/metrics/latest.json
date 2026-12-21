@@ -193,9 +193,21 @@
     "shares": 0,
     "total_interactions": 0,
     "ig_reels_avg_watch_time": 4544
+   },
+   {
+    "post": "2026-12-20-lid-holder",
+    "media_id": "17925310959242524",
+    "likes": 0,
+    "comments": 0,
+    "views": 121,
+    "reach": 112,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 6063
    }
   ],
-  "at_kst": "2026-12-20 09:48"
+  "at_kst": "2026-12-21 10:10"
  },
  "threads": {
   "followers": 0,
@@ -223,7 +235,7 @@
    {
     "post": "2026-12-10-talk-soup-pick",
     "style": "T",
-    "views": 26,
+    "views": 27,
     "likes": 0,
     "replies": 2,
     "reposts": 0,
@@ -323,7 +335,7 @@
    {
     "post": "2026-12-14-spice-jar-set",
     "style": "A",
-    "views": 29,
+    "views": 30,
     "likes": 0,
     "replies": 2,
     "reposts": 0,
@@ -403,7 +415,7 @@
    {
     "post": "2026-12-17-rice-freezer-container",
     "style": "C",
-    "views": 20,
+    "views": 21,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -413,7 +425,7 @@
    {
     "post": "2026-12-17-talk-knife",
     "style": "T",
-    "views": 2,
+    "views": 3,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -463,7 +475,7 @@
    {
     "post": "2026-12-19-oil-spray",
     "style": "B",
-    "views": 37,
+    "views": 43,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -473,9 +485,9 @@
    {
     "post": "2026-12-19-talk-fridge",
     "style": "T",
-    "views": 17,
+    "views": 23,
     "likes": 0,
-    "replies": 4,
+    "replies": 5,
     "reposts": 1,
     "quotes": 0,
     "shares": 0
@@ -491,9 +503,39 @@
     "shares": 0
    },
    {
+    "post": "2026-12-20-lid-holder",
+    "style": "A",
+    "views": 14,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
     "post": "2026-12-20-talk-cutting",
     "style": "T",
-    "views": 8,
+    "views": 12,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-20-talk-kimchi",
+    "style": "T",
+    "views": 11,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-21-talk-airfryer",
+    "style": "T",
+    "views": 36,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -501,7 +543,7 @@
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-20 09:48"
+  "at_kst": "2026-12-21 10:10"
  },
  "yt": {
   "posts": [
@@ -540,7 +582,7 @@
    {
     "post": "2026-12-12-door-pocket-container",
     "video_id": "kvcaFVlUxNQ",
-    "views": 1227,
+    "views": 1228,
     "likes": 6,
     "comments": 1,
     "privacy": "public"
@@ -564,7 +606,7 @@
    {
     "post": "2026-12-14-microwave-cooker",
     "video_id": "C65_aL_vStQ",
-    "views": 1314,
+    "views": 1319,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -580,7 +622,7 @@
    {
     "post": "2026-12-16-kitchen-scale",
     "video_id": "1aYgJc5D7UQ",
-    "views": 233,
+    "views": 238,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -596,7 +638,7 @@
    {
     "post": "2026-12-16-sponge-shelf",
     "video_id": "3QC7F8GPjEk",
-    "views": 1022,
+    "views": 1023,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -612,7 +654,7 @@
    {
     "post": "2026-12-17-rice-freezer-container",
     "video_id": "zUqS1FKA88U",
-    "views": 1020,
+    "views": 1022,
     "likes": 5,
     "comments": 1,
     "privacy": "public"
@@ -632,8 +674,16 @@
     "likes": 0,
     "comments": 1,
     "privacy": "public"
+   },
+   {
+    "post": "2026-12-20-lid-holder",
+    "video_id": "vewK0BPT-38",
+    "views": 1,
+    "likes": 0,
+    "comments": 1,
+    "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-20 09:48"
+  "at_kst": "2026-12-21 10:10"
  }
 }
