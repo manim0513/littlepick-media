@@ -207,7 +207,7 @@
     "ig_reels_avg_watch_time": 6063
    }
   ],
-  "at_kst": "2026-12-21 10:10"
+  "at_kst": "2026-12-22 12:18"
  },
  "threads": {
   "followers": 0,
@@ -335,7 +335,7 @@
    {
     "post": "2026-12-14-spice-jar-set",
     "style": "A",
-    "views": 30,
+    "views": 33,
     "likes": 0,
     "replies": 2,
     "reposts": 0,
@@ -375,7 +375,7 @@
    {
     "post": "2026-12-16-sponge-shelf",
     "style": "C",
-    "views": 21,
+    "views": 22,
     "likes": 0,
     "replies": 3,
     "reposts": 0,
@@ -475,7 +475,7 @@
    {
     "post": "2026-12-19-oil-spray",
     "style": "B",
-    "views": 43,
+    "views": 45,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -485,7 +485,7 @@
    {
     "post": "2026-12-19-talk-fridge",
     "style": "T",
-    "views": 23,
+    "views": 24,
     "likes": 0,
     "replies": 5,
     "reposts": 1,
@@ -515,7 +515,7 @@
    {
     "post": "2026-12-20-talk-cutting",
     "style": "T",
-    "views": 12,
+    "views": 13,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -535,7 +535,27 @@
    {
     "post": "2026-12-21-talk-airfryer",
     "style": "T",
-    "views": 36,
+    "views": 38,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-21-talk-leftover",
+    "style": "T",
+    "views": 9,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-22-talk-year-party",
+    "style": "T",
+    "views": 8,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -543,7 +563,7 @@
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-21 10:10"
+  "at_kst": "2026-12-22 12:18"
  },
  "yt": {
   "posts": [
@@ -622,7 +642,7 @@
    {
     "post": "2026-12-16-kitchen-scale",
     "video_id": "1aYgJc5D7UQ",
-    "views": 238,
+    "views": 239,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -654,7 +674,7 @@
    {
     "post": "2026-12-17-rice-freezer-container",
     "video_id": "zUqS1FKA88U",
-    "views": 1022,
+    "views": 1027,
     "likes": 5,
     "comments": 1,
     "privacy": "public"
@@ -662,7 +682,7 @@
    {
     "post": "2026-12-18-towel-holder",
     "video_id": "7CWQoFm3DYo",
-    "views": 1004,
+    "views": 1007,
     "likes": 6,
     "comments": 1,
     "privacy": "public"
@@ -678,12 +698,12 @@
    {
     "post": "2026-12-20-lid-holder",
     "video_id": "vewK0BPT-38",
-    "views": 1,
+    "views": 2,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-21 10:10"
+  "at_kst": "2026-12-22 12:18"
  }
 }

@@ -120,7 +120,7 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 2798
+    "ig_reels_avg_watch_time": 2793
    },
    {
     "post": "2026-12-16-entrance-mat",
@@ -204,10 +204,10 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 2192
+    "ig_reels_avg_watch_time": 2185
    }
   ],
-  "at_kst": "2026-12-21 10:11"
+  "at_kst": "2026-12-22 12:19"
  },
  "threads": {
   "followers": 0,
@@ -455,7 +455,7 @@
    {
     "post": "2026-12-18-washer-cleaner",
     "style": "B",
-    "views": 2,
+    "views": 3,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -513,7 +513,27 @@
     "shares": 0
    },
    {
+    "post": "2026-12-21-talk-rug",
+    "style": "T",
+    "views": 0,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
     "post": "2026-12-21-talk-toilet",
+    "style": "T",
+    "views": 0,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-22-talk-window",
     "style": "T",
     "views": 0,
     "likes": 0,
@@ -523,7 +543,7 @@
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-21 10:11"
+  "at_kst": "2026-12-22 12:19"
  },
  "yt": {
   "posts": [
@@ -570,7 +590,7 @@
    {
     "post": "2026-12-12-dryer-sheet",
     "video_id": "9JSYMWvBYX8",
-    "views": 85,
+    "views": 88,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -610,7 +630,7 @@
    {
     "post": "2026-12-16-entrance-mat",
     "video_id": "wzQnB_m6dFU",
-    "views": 647,
+    "views": 649,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -642,7 +662,7 @@
    {
     "post": "2026-12-18-washer-cleaner",
     "video_id": "6W6GSLa_INw",
-    "views": 1015,
+    "views": 1018,
     "likes": 2,
     "comments": 1,
     "privacy": "public"
@@ -650,20 +670,20 @@
    {
     "post": "2026-12-19-fridge-deodorizer",
     "video_id": "JSUFZX_dH8E",
-    "views": 986,
-    "likes": 1,
+    "views": 1006,
+    "likes": 2,
     "comments": 1,
     "privacy": "public"
    },
    {
     "post": "2026-12-20-underbed-storage",
     "video_id": "B0Qk4BEtJEI",
-    "views": 1032,
+    "views": 1042,
     "likes": 2,
     "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-21 10:11"
+  "at_kst": "2026-12-22 12:19"
  }
 }
