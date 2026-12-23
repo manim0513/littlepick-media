@@ -478,9 +478,21 @@
     "shares": 0,
     "total_interactions": 0,
     "ig_reels_avg_watch_time": 3838
+   },
+   {
+    "post": "2026-12-23-kids-lip-balm",
+    "media_id": "18115504886239855",
+    "likes": 0,
+    "comments": 0,
+    "views": 0,
+    "reach": 0,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 0
    }
   ],
-  "at_kst": "2026-12-23 08:44"
+  "at_kst": "2026-12-23 11:11"
  },
  "threads": {
   "followers": 5,
@@ -1018,7 +1030,7 @@
    {
     "post": "2026-12-18-talk-xmas-gift",
     "style": "T",
-    "views": 17,
+    "views": 18,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -1078,7 +1090,7 @@
    {
     "post": "2026-12-21-talk-tv-time",
     "style": "T",
-    "views": 13,
+    "views": 14,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -1098,7 +1110,7 @@
    {
     "post": "2026-12-22-talk-bath-toy",
     "style": "T",
-    "views": 18,
+    "views": 22,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -1114,9 +1126,29 @@
     "reposts": 0,
     "quotes": 0,
     "shares": 0
+   },
+   {
+    "post": "2026-12-23-kids-lip-balm",
+    "style": "B",
+    "views": 0,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-23-talk-drawer",
+    "style": "T",
+    "views": 0,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
    }
   ],
-  "at_kst": "2026-12-23 08:44"
+  "at_kst": "2026-12-23 11:11"
  },
  "yt": {
   "posts": [
@@ -1139,7 +1171,7 @@
    {
     "post": "2026-12-02-stroller-footmuff",
     "video_id": "zCnbTASGguc",
-    "views": 598,
+    "views": 599,
     "likes": 4,
     "comments": 1,
     "privacy": "public"
@@ -1259,7 +1291,7 @@
    {
     "post": "2026-12-09-santa-mickey-set",
     "video_id": "waCt9Xz13OQ",
-    "views": 521,
+    "views": 533,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -1275,7 +1307,7 @@
    {
     "post": "2026-12-10-gift-bag",
     "video_id": "rUAfrrw9aPE",
-    "views": 993,
+    "views": 996,
     "likes": 9,
     "comments": 1,
     "privacy": "public"
@@ -1331,7 +1363,7 @@
    {
     "post": "2026-12-14-straw-cup",
     "video_id": "Oq8XGVSlQlM",
-    "views": 669,
+    "views": 670,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -1339,7 +1371,7 @@
    {
     "post": "2026-12-16-bath-thermometer",
     "video_id": "BRMXo9FqixQ",
-    "views": 899,
+    "views": 900,
     "likes": 2,
     "comments": 1,
     "privacy": "public"
@@ -1363,7 +1395,7 @@
    {
     "post": "2026-12-17-booster-cushion",
     "video_id": "FSlzoGcv2co",
-    "views": 1003,
+    "views": 1006,
     "likes": 4,
     "comments": 1,
     "privacy": "public"
@@ -1395,12 +1427,20 @@
    {
     "post": "2026-12-20-art-apron",
     "video_id": "sdVL_Ly0WYM",
-    "views": 6,
+    "views": 8,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-23-kids-lip-balm",
+    "video_id": "2M1t_o2E35E",
+    "views": 0,
     "likes": 0,
     "comments": 0,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-22 12:17"
+  "at_kst": "2026-12-23 11:11"
  }
 }

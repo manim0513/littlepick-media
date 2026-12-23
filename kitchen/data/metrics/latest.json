@@ -205,9 +205,21 @@
     "shares": 0,
     "total_interactions": 0,
     "ig_reels_avg_watch_time": 6063
+   },
+   {
+    "post": "2026-12-23-kimchi-container",
+    "media_id": "18355729246252030",
+    "likes": 0,
+    "comments": 0,
+    "views": 0,
+    "reach": 0,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 0
    }
   ],
-  "at_kst": "2026-12-22 12:18"
+  "at_kst": "2026-12-23 11:11"
  },
  "threads": {
   "followers": 0,
@@ -335,7 +347,7 @@
    {
     "post": "2026-12-14-spice-jar-set",
     "style": "A",
-    "views": 33,
+    "views": 37,
     "likes": 0,
     "replies": 2,
     "reposts": 0,
@@ -425,7 +437,7 @@
    {
     "post": "2026-12-17-talk-knife",
     "style": "T",
-    "views": 3,
+    "views": 4,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -485,7 +497,7 @@
    {
     "post": "2026-12-19-talk-fridge",
     "style": "T",
-    "views": 24,
+    "views": 26,
     "likes": 0,
     "replies": 5,
     "reposts": 1,
@@ -553,6 +565,16 @@
     "shares": 0
    },
    {
+    "post": "2026-12-22-talk-breakfast",
+    "style": "T",
+    "views": 4,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
     "post": "2026-12-22-talk-year-party",
     "style": "T",
     "views": 8,
@@ -561,9 +583,29 @@
     "reposts": 0,
     "quotes": 0,
     "shares": 0
+   },
+   {
+    "post": "2026-12-23-kimchi-container",
+    "style": "E",
+    "views": 0,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-23-talk-sink",
+    "style": "T",
+    "views": 0,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
    }
   ],
-  "at_kst": "2026-12-22 12:18"
+  "at_kst": "2026-12-23 11:11"
  },
  "yt": {
   "posts": [
@@ -626,7 +668,7 @@
    {
     "post": "2026-12-14-microwave-cooker",
     "video_id": "C65_aL_vStQ",
-    "views": 1319,
+    "views": 1320,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -642,7 +684,7 @@
    {
     "post": "2026-12-16-kitchen-scale",
     "video_id": "1aYgJc5D7UQ",
-    "views": 239,
+    "views": 241,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -658,7 +700,7 @@
    {
     "post": "2026-12-16-sponge-shelf",
     "video_id": "3QC7F8GPjEk",
-    "views": 1023,
+    "views": 1024,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -682,7 +724,7 @@
    {
     "post": "2026-12-18-towel-holder",
     "video_id": "7CWQoFm3DYo",
-    "views": 1007,
+    "views": 1009,
     "likes": 6,
     "comments": 1,
     "privacy": "public"
@@ -702,8 +744,16 @@
     "likes": 0,
     "comments": 1,
     "privacy": "public"
+   },
+   {
+    "post": "2026-12-23-kimchi-container",
+    "video_id": "vYJiUOZ0Q2Q",
+    "views": 11,
+    "likes": 0,
+    "comments": 1,
+    "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-22 12:18"
+  "at_kst": "2026-12-23 11:11"
  }
 }
