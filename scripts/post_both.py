@@ -99,6 +99,18 @@ def add_share_line(caption, fmt, slug):
     return "\n".join(lines)
 
 
+RESULT_CLAIM = r"닦여|닦이|닦으면|지워|때.{0,6}(빠지|빠져|벗겨|하얗)|얼룩.{0,8}(빠지|빠져|없어|사라)|하얗게|새것처럼"
+
+
+def check_result(spec, caption, text):
+    """'닦여요·지워져요' 같은 결과를 말하면 영상에 그 결과가 보였다는 확인 기록(result_check)이 있어야 함(룰북 3-1장)."""
+    m = re.search(RESULT_CLAIM, f"{caption}\n{text}")
+    if m and len(str(spec.get("result_check") or "").strip()) < 10:
+        return [f"글에 결과 표현('{m.group(0)}')이 있는데 result_check 기록이 없어요. 완성 영상에서 전→중간→후가 실제로 보이는지 "
+                "확인해 적고(예: '3.0초 낙서 있음 → 4.5초 절반 → 6.0초 깨끗'), 안 보이면 장면을 고치거나 그 표현을 빼세요"]
+    return []
+
+
 def check_rules(ig_caption, th_text, th_reply, link, style=None, only=None):
     """docs/RULEBOOK.md 의 자동 검사 규칙. 어기면 게시하지 않고 멈춤."""
     err = []
@@ -287,6 +299,7 @@ def main():
         th_post["style"] = spec["style"]  # docs/RULEBOOK.md 형식 순환 기록
     err = check_rules(ig_post["caption"], th_post["text"], th_post["reply"], th_link,
                       spec.get("style"), "ig" if (spec.get("skip_threads") and not only) else only)
+    err += check_result(spec, ig_post["caption"], th_post["text"])
     err += check_link(slug, link, no, ig_post["caption"]) + cl.check(entry, slug)
     use_yt = only in (None, "yt") and not spec.get("skip_yt")  # 유튜브는 기본 포함
     if use_yt:
