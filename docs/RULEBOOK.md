@@ -99,11 +99,11 @@
 
 대상: 닦기·지우기·세척·긁어내기(스파츌라로 볼 비우기)·흡수·거르기·정리(어질러짐 → 정돈)처럼 행동의 결과를 말하는 모든 장면.
 
-1. **닦기·지우기 장면은 `scripts/wipe_reveal.py` 로 만듭니다.** Veo 는 시작(더러움)·끝(깨끗함) 프레임을 고정해도 문지르는 동안 안 지워지다 한 번에 사라지거나 얼룩을 더 그립니다. 깨끗한 면을 닦는 동작은 잘 만드므로 얼룩은 편집에서 얹습니다.
-   - ① 더러운 장면 이미지: 카메라 고정, 얼룩은 **한 덩어리로 작게**(손바닥 크기, 화면 가운데), 손·도구는 얼룩 옆(가리지 않게). 상품 사진 참조.
-   - ② ①을 참조로 "Exactly the same photo a few seconds later, the only change: the stain is completely gone" 깨끗한 장면 이미지.
-   - ③ 시작 ①·끝 ②로 클립 1개(10크레딧). 프롬프트 첫 문장 "Locked-off camera on a tripod, no camera movement, no zoom". 뒷부분에 깨끗한 면을 닦는 구간이 2.5초 이상 있으면 이것 하나로 끝. 없으면 시작·끝을 모두 ②로 한 클립 더("wipes the whole center area with wide slow strokes").
-   - ④ `python3 scripts/wipe_reveal.py wipe.mp4 out.mp4 --dirty before.mp4 --dirty-at <얼룩이 다 보이는 초> --box x0,y0,x1,y1 --start <깨끗해진 뒤 초> --sheet check.jpg`. 97% 미만이면 실패로 끝남 → 민무늬 면이면 `--shift 0,0.05` 처럼 얼룩을 손이 지나는 자리로 옮기고, 무늬 있는 면이면 클립을 다시 만듦.
+1. **닦기·지우기 장면은 전·후 이미지를 먼저 만들고, 안 지워지면 `scripts/wipe_reveal.py` 로 보정합니다.** (12/23 시험: 젖은 물감은 아래 ①~③만으로 자연스럽게 닦였고, 크레파스 낙서는 시작·끝을 고정해도 안 지워지다 한 번에 사라져 ④가 필요했음)
+   - ① 더러운 장면 이미지: 카메라 고정, 얼룩은 **한 덩어리로 작게**(손바닥 크기, 화면 가운데), 손·도구는 얼룩 옆(가리지 않게). 상품 사진 참조. 화면 곳곳에 얼룩을 흩뿌리면 다 안 닦임.
+   - ② ①을 참조로 "Exactly the same photo a few seconds later ... The only change: the stain is completely gone, spotless, no trace" 깨끗한 장면 이미지(도구에 묻어난 색 조금).
+   - ③ 시작 ①·끝 ②로 클립 1개(10크레딧). 프롬프트: "Locked-off camera on a tripod, no camera movement, no zoom. The hand covers the stain with the cloth and it is wiped off at the first stroke. For the rest of the clip the hand keeps wiping the clean center with wide slow strokes; it stays spotless, no stain comes back, no new marks." → 2fps 시트에서 얼룩이 닦는 동안 점점 줄면 그대로 사용(구석에 새 무늬가 생기면 확대해서 잘라냄).
+   - ④ 안 줄거나 한 번에 사라지면: 뒷부분의 깨끗한 면을 닦는 구간(2.5초 이상)에 얼룩을 얹음. `python3 scripts/wipe_reveal.py wipe.mp4 out.mp4 --dirty before.mp4 --dirty-at <얼룩이 다 보이는 초> --box x0,y0,x1,y1 --start <깨끗해진 뒤 초> --hold 0.6 --speed 0.8 --sheet check.jpg`. 97% 미만이면 실패로 끝남 → 민무늬 면이면 `--shift 0,0.07` 처럼 얼룩을 손이 지나는 자리로 옮김. 그런 구간이 없으면 시작·끝을 모두 ②로 한 클립 더.
    - ⑤ check.jpg 를 눈으로 확인(손이 지나간 자리만 깨끗해지는지, 얼룩 가장자리가 네모나게 잘리지 않았는지).
 2. 닦기가 아닌 결과(비우기·정리·거르기)는 전 상태와 후 상태를 **각각 다른 클립**으로 만들고 컷으로 이어 붙입니다.
 3. **편집 순서는 전 → 중간 → 후 한 방향.** 같은 클립의 뒷부분을 먼저 쓰고 앞부분을 나중에 쓰면 다시 더러워진 것처럼 보입니다. 결과를 맨 앞에 보여주는 훅은 완전히 깨끗한 컷만 씁니다. 결과를 말하는 대사에는 '후' 장면이 보이는 컷을 0.7초 이상 넣습니다.
