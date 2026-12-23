@@ -1,0 +1,115 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "volume": 0.14,
+  "start": 60
+ },
+ "hook": "후기 2,952개\n아이 입술 립밤",
+ "highlight": [
+  "2천9백 개",
+  "만원 안쪽"
+ ],
+ "lines": [
+  {
+   "say": "후기 2천9백 개, / 아이 입술 지키는 립밤이에요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/balm-a.mp4",
+     "start": 0.0,
+     "zoom": 1.2,
+     "cx": 0.45,
+     "cy": 0.4,
+     "move": "punch"
+    },
+    {
+     "video": "/tmp/claude-0/flow/balm-b.mp4",
+     "start": 0.0,
+     "zoom": 1.2,
+     "cx": 0.4,
+     "cy": 0.6,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "외출 전 현관에서 / 한 번 쓱 발라주고",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/balm-a.mp4",
+     "start": 2.0,
+     "zoom": 1.15,
+     "cx": 0.45,
+     "cy": 0.45,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "놀이터에서 / 한 번 더 발라줘요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/balm-b.mp4",
+     "start": 2.0,
+     "zoom": 1.2,
+     "cx": 0.4,
+     "cy": 0.6,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "후기엔 무향이라 / 아이가 싫어하지 않는대요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/balm-c.mp4",
+     "start": 0.0,
+     "zoom": 1.15,
+     "cx": 0.45,
+     "cy": 0.55,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "자기 전에 발라두면 / 다음 날까지 촉촉하대요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/balm-c.mp4",
+     "start": 1.8,
+     "zoom": 1.3,
+     "cx": 0.4,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "두 개에 / 만원 안쪽이에요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/balm-b.mp4",
+     "start": 4.0,
+     "zoom": 1.25,
+     "cx": 0.5,
+     "cy": 0.6,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "궁금하시면 / 댓글 남겨주세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/balm-a.mp4",
+     "start": 4.5,
+     "zoom": 1.1,
+     "cx": 0.5,
+     "cy": 0.45,
+     "move": "in"
+    }
+   ]
+  }
+ ]
+}

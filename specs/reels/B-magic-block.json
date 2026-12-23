@@ -1,0 +1,102 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "volume": 0.14,
+  "start": 60
+ },
+ "hook": "물만 묻혀 문질렀는데\n크레파스가 지워져요",
+ "highlight": [
+  "물만",
+  "1만원대"
+ ],
+ "lines": [
+  {
+   "say": "벽 낙서, / 물만 묻혀 문지르면 지워져요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/block-a.mp4",
+     "start": 5.5,
+     "zoom": 1.15,
+     "cx": 0.5,
+     "cy": 0.45,
+     "move": "punch"
+    },
+    {
+     "video": "/tmp/claude-0/flow/block-b.mp4",
+     "start": 0.5,
+     "zoom": 1.2,
+     "cx": 0.45,
+     "cy": 0.6,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "크레파스 자국도 / 몇 번 문지르면 흐려지고",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/block-a.mp4",
+     "start": 0.0,
+     "zoom": 1.2,
+     "cx": 0.45,
+     "cy": 0.4,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "수전에 낀 물때도 / 쓱쓱 닦이고",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/block-b.mp4",
+     "start": 2.0,
+     "zoom": 1.25,
+     "cx": 0.5,
+     "cy": 0.55,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "운동화 밑창 / 누런 때까지 하얗게.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/block-c.mp4",
+     "start": 0.0,
+     "zoom": 1.2,
+     "cx": 0.5,
+     "cy": 0.6,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "후기 1만2천 개 넘는, / 1만원대 매직블럭이에요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/block-c.mp4",
+     "start": 3.0,
+     "zoom": 1.3,
+     "cx": 0.45,
+     "cy": 0.6,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "궁금하시면 / 댓글 남겨주세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/block-a.mp4",
+     "start": 3.0,
+     "zoom": 1.1,
+     "cx": 0.5,
+     "cy": 0.45,
+     "move": "in"
+    }
+   ]
+  }
+ ]
+}
