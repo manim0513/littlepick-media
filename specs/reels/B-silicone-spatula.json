@@ -1,0 +1,96 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "volume": 0.14,
+  "start": 60
+ },
+ "hook": "부침개 반죽\n볼에 늘 남죠?",
+ "highlight": [
+  "천8백 개",
+  "1만원대"
+ ],
+ "lines": [
+  {
+   "say": "부침개 반죽 / 볼에 늘 남죠?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/spat-b.mp4",
+     "start": 0.0,
+     "move": "punch"
+    },
+    {
+     "video": "/tmp/claude-0/flow/spat-a.mp4",
+     "start": 0.0,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "실리콘 주걱으로 / 고루 섞고",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/spat-a.mp4",
+     "start": 1.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "크기 다른 3종이 / 한 세트예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/spat-a.mp4",
+     "start": 3.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "팬에 부을 때 / 볼 벽을 쓱 긁어내면",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/spat-b.mp4",
+     "start": 1.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "볼 벽까지 싹 긁혀서 / 거의 안 남아요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/spat-c.mp4",
+     "start": 0.0,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/spat-c-crop.mp4",
+     "start": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "후기 천8백 개 넘는, / 1만원대 스파츌라예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/spat-c-crop.mp4",
+     "start": 2.0,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "궁금하시면 / 댓글 남겨주세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/spat-a.mp4",
+     "start": 5.5,
+     "move": "in"
+    }
+   ]
+  }
+ ]
+}
