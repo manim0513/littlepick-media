@@ -1,9 +1,11 @@
 name: 내 게시물 댓글 답글
 
 # 고정 문구 자동 답글 대신 맞춤 답글(2026-12-14).
-#  collect: 수동 실행(Claude 예약이 하루 3번 부름) → 답 안 한 댓글을 <계정>/data/reply_pending.json 에 저장
+#  collect: Cloudflare 워커가 하루 3번(10:37·16:37·23:37 KST) 정시 실행(2026-12-23~) → 답 안 한 댓글을
+#           <계정>/data/reply_pending.json 에, 수집 시각·개수·오류를 replies/collect_status.json 에 저장.
+#           16분 뒤 Claude 답글 회차(10:53·16:53·23:53)는 이 파일만 읽음(워크플로를 직접 실행하지 않음).
 #  send   : Claude 가 쓴 replies/outbox/*.json 이 push 되면 게시 → replies/sent/ 로 옮김
-# 키친·홈: Threads·유튜브. 육아: 유튜브만(육아 Threads 는 토큰이 클라우드 세션에 있어 Claude 가 직접).
+# 세 계정 모두 Threads·유튜브. 오류가 있으면 기록은 저장하고 실행은 실패로 끝남(GitHub 메일 알림).
 # 인스타 댓글은 즉시 DM 서버(worker)가 DM과 안내 답글을 담.
 on:
   workflow_dispatch:
@@ -24,14 +26,13 @@ permissions:
 
 jobs:
   reply:
-    runs-on: ubuntu-24.04  # ubuntu-latest(26.04)에는 ffmpeg 없음(2026-12-17 게시 실패)
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: ffmpeg 설치(러너 이미지에 없음, 2026-12-17)
-        run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: 댓글 모으기 / 답글 보내기
         env:
           MODE: ${{ github.event_name == 'push' && 'send' || inputs.mode || 'collect' }}
+          THREADS_TOKEN_LIFE: ${{ secrets.THREADS_TOKEN_LIFE }}
           YT_LIFE: ${{ secrets.YT_CREDENTIALS }}
           THREADS_TOKEN_KITCHEN: ${{ secrets.THREADS_TOKEN_KITCHEN }}
           YT_CREDENTIALS_KITCHEN: ${{ secrets.YT_CREDENTIALS_KITCHEN }}
@@ -46,13 +47,17 @@ jobs:
           else
             ARGS="collect"
           fi
-          YT_CREDENTIALS="$YT_LIFE" python3 scripts/auto_reply.py --account life --only yt $ARGS || true
+          r=0
+          THREADS_TOKEN="$THREADS_TOKEN_LIFE" YT_CREDENTIALS="$YT_LIFE" \
+            python3 scripts/auto_reply.py --account life $ARGS || r=1
           THREADS_TOKEN="$THREADS_TOKEN_KITCHEN" YT_CREDENTIALS="$YT_CREDENTIALS_KITCHEN" \
-            python3 scripts/auto_reply.py --account kitchen $ARGS || true
+            python3 scripts/auto_reply.py --account kitchen $ARGS || r=1
           THREADS_TOKEN="$THREADS_TOKEN_HOME" YT_CREDENTIALS="$YT_CREDENTIALS_HOME" \
-            python3 scripts/auto_reply.py --account home $ARGS || true
+            python3 scripts/auto_reply.py --account home $ARGS || r=1
           if [ -n "$FILES" ]; then mkdir -p replies/sent && git mv $FILES replies/sent/ 2>/dev/null || mv $FILES replies/sent/; fi
+          exit $r
       - name: 기록 저장
+        if: always()
         run: |
           git config user.name "littlepick-bot"
           git config user.email "actions@users.noreply.github.com"

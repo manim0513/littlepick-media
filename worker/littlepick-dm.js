@@ -53,13 +53,18 @@ const SLOTS = {
   "17 12": "육아 영상·대화형 21:17",
   "7 13": "홈 영상 22:07",
 };
-const GH_DISPATCH = "https://api.github.com/repos/manim0513/littlepick-media/actions/workflows/post-account.yml/dispatches";
+// 댓글 모으기(2026-12-23~): auto-reply.yml 을 mode=collect 로 실행. Claude 답글 회차(10:53·16:53·23:53 KST)보다 16분 먼저.
+const COLLECT_SLOTS = {
+  "37 1": "댓글 모으기 10:37",
+  "37 7": "댓글 모으기 16:37",
+  "37 14": "댓글 모으기 23:37",
+};
+const GH_WORKFLOWS = "https://api.github.com/repos/manim0513/littlepick-media/actions/workflows";
 
-async function dispatchSlot(env, key) {
-  const slot = `${key} * * *`;
+async function dispatch(env, workflow, inputs, name) {
   let status = 0, body = "";
   for (let i = 0; i < 3; i++) {
-    const r = await fetch(GH_DISPATCH, {
+    const r = await fetch(`${GH_WORKFLOWS}/${workflow}/dispatches`, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${env.GH_DISPATCH_TOKEN}`,
@@ -67,7 +72,7 @@ async function dispatchSlot(env, key) {
         "User-Agent": "littlepick-scheduler",
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({ ref: "main", inputs: { slot } }),
+      body: JSON.stringify({ ref: "main", inputs }),
     });
     status = r.status;
     if (status === 204) break;
@@ -76,7 +81,7 @@ async function dispatchSlot(env, key) {
   }
   if (env.DM_KV) {
     const logs = (await env.DM_KV.get("cron", "json")) || [];
-    logs.unshift({ t: new Date().toISOString(), slot, name: SLOTS[key], status, body });
+    logs.unshift({ t: new Date().toISOString(), name, status, body });
     await env.DM_KV.put("cron", JSON.stringify(logs.slice(0, 30)));
   }
   return status;
@@ -87,7 +92,8 @@ export default {
     if (!env.GH_DISPATCH_TOKEN) return;
     const d = new Date(event.scheduledTime);
     const key = `${d.getUTCMinutes()} ${d.getUTCHours()}`;
-    if (SLOTS[key]) ctx.waitUntil(dispatchSlot(env, key));
+    if (SLOTS[key]) ctx.waitUntil(dispatch(env, "post-account.yml", { slot: `${key} * * *` }, SLOTS[key]));
+    if (COLLECT_SLOTS[key]) ctx.waitUntil(dispatch(env, "auto-reply.yml", { mode: "collect" }, COLLECT_SLOTS[key]));
   },
 
   async fetch(req, env, ctx) {

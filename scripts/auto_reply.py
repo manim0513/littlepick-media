@@ -3,12 +3,14 @@
 
 고정 문구 자동 답글은 댓글 내용과 엇나가 역효과 → 2단계로 바꿈(2026-12-14):
   1) collect: 아직 답 안 한 남의 댓글을 모아 <계정>/data/reply_pending.json 에 저장(글 본문·댓글 함께).
+     계정별 수집 시각·개수·오류는 replies/collect_status.json 에 남김(답글 회차는 이 파일부터 읽음).
   2) Claude 가 댓글을 읽고 답글을 써서 replies/outbox/<시각>.json 에 넣고 push
      → send: 답글 게시 + <계정>/data/auto_reply.json 에 기록. text 가 빈 항목은 '답 안 함'으로 기록만.
+- 오류가 있으면 기록은 저장하고 종료 코드 1(Actions 실패 메일이 가도록).
 
 - 최근 DAYS 일 게시물, 다른 사람 댓글만, 같은 사람·같은 게시물 1번. 링크 든 댓글·내 댓글 제외.
 - 다른 사람 게시물에는 절대 달지 않음.
-토큰: Threads THREADS_TOKEN(키친·홈, life 는 클라우드 세션 네트워크 시크릿), 유튜브 YT_CREDENTIALS.
+토큰: Threads THREADS_TOKEN, 유튜브 YT_CREDENTIALS (GitHub 시크릿, 계정별).
 사용: auto_reply.py --account kitchen collect [--only threads|yt]
       auto_reply.py --account kitchen send replies/outbox/x.json [--only threads|yt]
 """
@@ -57,6 +59,24 @@ def records(A, base):
 
 def pending_path(A):
     return os.path.join(A["root"], "data", "reply_pending.json")
+
+
+def load_pending(A):
+    try:
+        return json.load(open(pending_path(A)))
+    except Exception:
+        return []
+
+
+def save_status(A, pending, errors):
+    path = os.path.join(accounts.REPO, "replies", "collect_status.json")
+    try:
+        status = json.load(open(path))
+    except Exception:
+        status = {}
+    now = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)
+    status[A["id"]] = {"at_kst": now.strftime("%Y-%m-%d %H:%M"), "pending": pending, "errors": errors}
+    json.dump(status, open(path, "w"), ensure_ascii=False, indent=1)
 
 
 def add(out, done, seen, **c):
@@ -191,8 +211,10 @@ def main():
                 except Exception as e:
                     sent.append({"reply_to": item["reply_to"], "error": str(e)[:200]})
         json.dump(st, open(state_path(A), "w"), ensure_ascii=False, indent=1)
+        left = [p for p in load_pending(A) if p["reply_to"] not in st[p["platform"]]]
+        json.dump(left, open(pending_path(A), "w"), ensure_ascii=False, indent=1)
         print(json.dumps({A["id"]: {"sent": sent}}, ensure_ascii=False))
-        return
+        sys.exit(1 if any("error" in s for s in sent) else 0)
 
     out, errors = [], {}
     for kind, fn in (("threads", th_collect), ("yt", yt_collect)):
@@ -206,13 +228,12 @@ def main():
     for c in out:
         st[c["platform"]] = sorted(set(st[c["platform"]]) - {c["reply_to"]})
     json.dump(st, open(state_path(A), "w"), ensure_ascii=False, indent=1)
-    prev = []
-    try:
-        prev = [p for p in json.load(open(pending_path(A))) if p["platform"] not in kinds]
-    except Exception:
-        pass
+    # 이번에 못 모은 플랫폼(대상 아님·오류)은 이전에 모은 것을 그대로 둠
+    prev = [p for p in load_pending(A) if p["platform"] not in kinds or p["platform"] in errors]
     json.dump(prev + out, open(pending_path(A), "w"), ensure_ascii=False, indent=1)
-    print(json.dumps({A["id"]: {"pending": len(out), "errors": errors}}, ensure_ascii=False))
+    save_status(A, len(prev + out), errors)
+    print(json.dumps({A["id"]: {"pending": len(prev + out), "errors": errors}}, ensure_ascii=False))
+    sys.exit(1 if errors else 0)
 
 
 if __name__ == "__main__":
