@@ -1,0 +1,92 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "volume": 0.14,
+  "start": 60
+ },
+ "hook": "서랍 여는 아기 손,\n이거면 안 열려요",
+ "highlight": [
+  "1만원대",
+  "안 열려요"
+ ],
+ "lines": [
+  {
+   "say": "서랍 여는 / 아기 손?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/dlock-a.mp4",
+     "start": 0.3,
+     "zoom": 1.12,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "punch"
+    },
+    {
+     "video": "/tmp/claude-0/flow/dlock-b.mp4",
+     "start": 5.5,
+     "zoom": 1.1,
+     "cx": 0.45,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "잠금 붙이면 / 안 열려요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/dlock-a.mp4",
+     "start": 2.0,
+     "zoom": 1.05,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "엄마는 다이얼 돌려 / 바로 열고",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/dlock-b.mp4",
+     "start": 1.0,
+     "zoom": 1.08,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/dlock-c.mp4",
+     "start": 0.0,
+     "zoom": 1.05,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "1만원대, 궁금하시면 / 댓글 남겨주세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/dlock-c.mp4",
+     "start": 2.0,
+     "zoom": 1.08,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/dlock-c.mp4",
+     "start": 5.0,
+     "zoom": 1.05,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  }
+ ]
+}
