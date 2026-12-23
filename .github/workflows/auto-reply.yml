@@ -20,6 +20,7 @@ on:
 concurrency:
   group: post-account
   cancel-in-progress: false
+  queue: max  # 기본값은 대기 1개라 겹치면 앞 대기가 취소됨(2026-12-23 답글·게시 취소)
 
 permissions:
   contents: write
@@ -29,6 +30,8 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main  # 대기하는 동안 앞 실행이 올린 기록까지 받아 중복 게시 방지
       - name: 댓글 모으기 / 답글 보내기
         env:
           MODE: ${{ github.event_name == 'push' && 'send' || inputs.mode || 'collect' }}
