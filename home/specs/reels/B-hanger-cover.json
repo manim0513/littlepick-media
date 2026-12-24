@@ -1,0 +1,81 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "volume": 0.14,
+  "start": 60
+ },
+ "hook": "어수선한 옷 행거,\n가리개 하나로 끝",
+ "highlight": [
+  "1만원대",
+  "싹 가려져서"
+ ],
+ "lines": [
+  {
+   "say": "행거 옷, / 어수선하죠?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/hcov-a-crop.mp4",
+     "start": 0.0,
+     "move": "punch"
+    },
+    {
+     "video": "/tmp/claude-0/flow/hcov-b.mp4",
+     "start": 0.0,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "가리개 씌우고 / 지퍼만 쭉 올리면",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/hcov-b.mp4",
+     "start": 1.6,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "옷이 싹 가려져서 / 방이 정돈돼 보여요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/hcov-c.mp4",
+     "start": 0.0,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "반투명이라 / 어떤 옷인지는 보이고요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/hcov-b.mp4",
+     "start": 4.6,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "후기 2천4백 개 넘는, / 1만원대 행거 가리개예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/hcov-c.mp4",
+     "start": 2.6,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "궁금하시면 / 댓글 남겨주세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/hcov-c.mp4",
+     "start": 5.0,
+     "move": "in"
+    }
+   ]
+  }
+ ]
+}
