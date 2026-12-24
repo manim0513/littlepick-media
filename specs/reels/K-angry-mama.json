@@ -1,0 +1,132 @@
+{
+ "voice": "ko-KR-InJoonNeural",
+ "rate": "+14%",
+ "music": {
+  "file": "/mnt/project-files/music/cello-pizzicato.mp3",
+  "start": 23,
+  "volume": 0.12
+ },
+ "sub_y": 0.2,
+ "lines": [
+  {
+   "say": "화난 엄마를 / 전자레인지에 넣었어요.",
+   "pause": 0.15,
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/am-A.mp4",
+     "start": 0.3,
+     "speed": 0.8,
+     "zoom": 1.08,
+     "cy": 0.45
+    }
+   ]
+  },
+  {
+   "say": "몇 분 뒤 / 머리 끝까지 김이 나요.",
+   "pause": 0.2,
+   "sfx": [
+    {
+     "name": "pop",
+     "at": 1.5,
+     "vol": 0.16
+    }
+   ],
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/am-A.mp4",
+     "start": 4.0,
+     "zoom": 1.2,
+     "cx": 0.5,
+     "cy": 0.35,
+     "speed": 0.85
+    }
+   ]
+  },
+  {
+   "say": "청소용 / 스팀 클리너거든요.",
+   "pause": 0.3,
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/am-A.mp4",
+     "start": 2.6,
+     "speed": 0.6,
+     "zoom": 1.6,
+     "cx": 0.5,
+     "cy": 0.47
+    }
+   ]
+  },
+  {
+   "say": "씩씩대는 동안 / 찌든 때가 불어요.",
+   "pause": 0.15,
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/am-A.mp4",
+     "start": 6.85,
+     "speed": 0.9,
+     "dur": 1.3,
+     "zoom": 1.05
+    },
+    {
+     "video": "/tmp/claude-0/flow/am-B.mp4",
+     "start": 0.0,
+     "speed": 0.6,
+     "zoom": 1.35,
+     "cx": 0.3,
+     "cy": 0.4
+    }
+   ]
+  },
+  {
+   "say": "그다음 행주로 / 닦기만 하면 됩니다.",
+   "pause": 0.25,
+   "sfx": [
+    {
+     "name": "tap",
+     "at": 0.6,
+     "vol": 0.1
+    }
+   ],
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/am-B.mp4",
+     "start": 1.7,
+     "speed": 2.8,
+     "dur": 1.75,
+     "zoom": 1.2,
+     "cx": 0.35,
+     "cy": 0.4
+    },
+    {
+     "video": "/tmp/claude-0/flow/am-B.mp4",
+     "start": 6.95,
+     "zoom": 1.2,
+     "cx": 0.35,
+     "cy": 0.4
+    }
+   ]
+  },
+  {
+   "say": "엄마는 / 아직 안 풀렸습니다.",
+   "pause": 0.45,
+   "punch": true,
+   "music": false,
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/am-C.mp4",
+     "start": 3.4,
+     "zoom": 1.15,
+     "cx": 0.5,
+     "cy": 0.45
+    },
+    {
+     "video": "/tmp/claude-0/flow/am-A.mp4",
+     "start": 0.0,
+     "dur": 0.3,
+     "zoom": 1.08,
+     "cy": 0.45
+    }
+   ]
+  }
+ ]
+}
