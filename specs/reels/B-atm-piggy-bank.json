@@ -1,0 +1,119 @@
+{
+ "voice": "ko-KR-InJoonNeural",
+ "rate": "+14%",
+ "music": {
+  "file": "/mnt/project-files/music/cello-pizzicato.mp3",
+  "start": 40,
+  "volume": 0.12
+ },
+ "sub_y": 0.2,
+ "lines": [
+  {
+   "say": "아이 방에 / 은행이 생겼어요.",
+   "pause": 0.2,
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/atm-b.mp4",
+     "start": 1.2,
+     "zoom": 1.08,
+     "cx": 0.5,
+     "cy": 0.45
+    }
+   ]
+  },
+  {
+   "say": "은행장은 / 잠옷을 입고 근무합니다.",
+   "pause": 0.25,
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/atm-a.mp4",
+     "start": 4.0,
+     "zoom": 1.15,
+     "cx": 0.55,
+     "cy": 0.35
+    }
+   ]
+  },
+  {
+   "say": "금고 모양 / 저금통이거든요.",
+   "pause": 0.25,
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/atm-d-slow.mp4",
+     "start": 0.0,
+     "zoom": 1.35,
+     "cx": 0.5,
+     "cy": 0.37
+    }
+   ],
+   "sfx": [
+    {
+     "name": "tap",
+     "at": 1.2,
+     "vol": 0.12
+    }
+   ]
+  },
+  {
+   "say": "아빠가 / 대출을 받으러 왔는데",
+   "pause": 0.2,
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/atm-c.mp4",
+     "start": 0.3,
+     "zoom": 1.05,
+     "cx": 0.5,
+     "cy": 0.45
+    }
+   ]
+  },
+  {
+   "say": "빈손입니다.",
+   "pause": 0.8,
+   "music": false,
+   "sfx": [
+    {
+     "name": "tick",
+     "at": 0.9,
+     "vol": 0.1
+    },
+    {
+     "name": "tick",
+     "at": 1.4,
+     "vol": 0.1
+    }
+   ],
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/atm-c.mp4",
+     "start": 5.15,
+     "zoom": 1.95,
+     "cx": 0.58,
+     "cy": 0.257
+    }
+   ]
+  },
+  {
+   "say": "오늘 업무는 / 마감됐습니다.",
+   "pause": 0.5,
+   "punch": true,
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/atm-d.mp4",
+     "start": 4.6,
+     "zoom": 1.27,
+     "cx": 0.4,
+     "cy": 0.4,
+     "dur": 1.3
+    },
+    {
+     "video": "/tmp/claude-0/flow/atm-b.mp4",
+     "start": 0.0,
+     "zoom": 1.08,
+     "cx": 0.5,
+     "cy": 0.45
+    }
+   ]
+  }
+ ]
+}
