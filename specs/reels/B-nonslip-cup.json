@@ -1,0 +1,124 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "volume": 0.14,
+  "start": 60
+ },
+ "hook": "아이 컵,\n식탁에서 자꾸 밀리죠?",
+ "highlight": [
+  "제자리",
+  "만 3천 원대",
+  "논슬립"
+ ],
+ "lines": [
+  {
+   "say": "아이 컵, / 식탁에서 자꾸 밀리죠?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/cup-c.mp4",
+     "start": 0.0,
+     "zoom": 1.0,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "punch"
+    },
+    {
+     "video": "/tmp/claude-0/flow/cup-a.mp4",
+     "start": 0.0,
+     "zoom": 1.0,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/cup-b.mp4",
+     "start": 5.0,
+     "zoom": 1.0,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "작은 손에 쏙 잡히는 / 한손 손잡이 컵이에요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/cup-a.mp4",
+     "start": 2.0,
+     "zoom": 1.0,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "혼자 들고 / 꿀꺽꿀꺽 마시고",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/cup-b.mp4",
+     "start": 0.5,
+     "zoom": 1.0,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "바닥이 논슬립이라 / 톡 건드려도 제자리예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/cup-c.mp4",
+     "start": 1.6,
+     "zoom": 1.0,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "공룡이랑 토끼, / 두 개 세트예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/cup-c.mp4",
+     "start": 4.6,
+     "zoom": 1.0,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "후기 천 개 넘는, / 만 3천 원대예요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/cup-b.mp4",
+     "start": 2.8,
+     "zoom": 1.0,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "궁금하시면 / 댓글 남겨주세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/cup-a.mp4",
+     "start": 5.4,
+     "zoom": 1.0,
+     "cx": 0.5,
+     "cy": 0.5,
+     "move": "in"
+    }
+   ]
+  }
+ ]
+}
