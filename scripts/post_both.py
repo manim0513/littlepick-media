@@ -315,6 +315,8 @@ def main():
     out["account"] = A["id"]
     if dry:
         out.update(ig=ig_post, threads=th_post, **({"yt": yt_post} if use_yt else {}))
+        if use_yt and not yt_post["video_url"].endswith("-yt.mp4"):
+            out["yt_warning"] = "쇼츠 전용 파일(-yt.mp4)이 없어 대가성 표시가 빠져요: scripts/make_yt_end.py 를 먼저 실행하세요"
         print(json.dumps(out, ensure_ascii=False, indent=1)); return
     if A["secret"] and not (os.environ.get("THREADS_TOKEN") or os.environ.get("IG_TOKEN")):
         # 토큰이 없는 곳: 게시 요청만 남기고, main push 때 Actions 가 계정 시크릿으로 게시
