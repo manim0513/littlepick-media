@@ -65,13 +65,13 @@
    {
     "post": "2026-12-12-ladle-holder",
     "media_id": "17995138392111629",
-    "likes": 3,
+    "likes": 4,
     "comments": 0,
     "views": 120,
     "reach": 108,
     "saved": 0,
     "shares": 0,
-    "total_interactions": 3,
+    "total_interactions": 4,
     "ig_reels_avg_watch_time": 6321
    },
    {
@@ -96,7 +96,7 @@
     "saved": 1,
     "shares": 0,
     "total_interactions": 1,
-    "ig_reels_avg_watch_time": 2558
+    "ig_reels_avg_watch_time": 2601
    },
    {
     "post": "2026-12-14-spice-jar-set",
@@ -204,22 +204,34 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 6063
+    "ig_reels_avg_watch_time": 6021
    },
    {
     "post": "2026-12-23-kimchi-container",
     "media_id": "18355729246252030",
     "likes": 0,
     "comments": 0,
-    "views": 0,
-    "reach": 0,
+    "views": 107,
+    "reach": 102,
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 0
+    "ig_reels_avg_watch_time": 2816
+   },
+   {
+    "post": "2026-12-23-silicone-spatula",
+    "media_id": "17999210706060919",
+    "likes": 0,
+    "comments": 0,
+    "views": 148,
+    "reach": 138,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 44984
    }
   ],
-  "at_kst": "2026-12-23 11:11"
+  "at_kst": "2026-12-24 11:27"
  },
  "threads": {
   "followers": 0,
@@ -447,7 +459,7 @@
    {
     "post": "2026-12-17-talk-rice-store",
     "style": "T",
-    "views": 4,
+    "views": 5,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -587,7 +599,17 @@
    {
     "post": "2026-12-23-kimchi-container",
     "style": "E",
-    "views": 0,
+    "views": 16,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-23-silicone-spatula",
+    "style": "B",
+    "views": 18,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -603,9 +625,29 @@
     "reposts": 0,
     "quotes": 0,
     "shares": 0
+   },
+   {
+    "post": "2026-12-23-talk-spatula",
+    "style": "T",
+    "views": 3,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-24-talk-airfryer",
+    "style": "T",
+    "views": 12,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
    }
   ],
-  "at_kst": "2026-12-23 11:11"
+  "at_kst": "2026-12-24 11:27"
  },
  "yt": {
   "posts": [
@@ -636,7 +678,7 @@
    {
     "post": "2026-12-11-magnet-slicer",
     "video_id": "3N1VjdY55Bw",
-    "views": 1010,
+    "views": 1011,
     "likes": 3,
     "comments": 1,
     "privacy": "public"
@@ -684,7 +726,7 @@
    {
     "post": "2026-12-16-kitchen-scale",
     "video_id": "1aYgJc5D7UQ",
-    "views": 241,
+    "views": 248,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -716,7 +758,7 @@
    {
     "post": "2026-12-17-rice-freezer-container",
     "video_id": "zUqS1FKA88U",
-    "views": 1027,
+    "views": 1029,
     "likes": 5,
     "comments": 1,
     "privacy": "public"
@@ -724,7 +766,7 @@
    {
     "post": "2026-12-18-towel-holder",
     "video_id": "7CWQoFm3DYo",
-    "views": 1009,
+    "views": 1014,
     "likes": 6,
     "comments": 1,
     "privacy": "public"
@@ -748,12 +790,20 @@
    {
     "post": "2026-12-23-kimchi-container",
     "video_id": "vYJiUOZ0Q2Q",
-    "views": 11,
-    "likes": 0,
+    "views": 1047,
+    "likes": 6,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-23-silicone-spatula",
+    "video_id": "pAMlkxukV9s",
+    "views": 1088,
+    "likes": 5,
     "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-23 11:11"
+  "at_kst": "2026-12-24 11:27"
  }
 }

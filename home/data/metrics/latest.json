@@ -96,7 +96,7 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 2449
+    "ig_reels_avg_watch_time": 2433
    },
    {
     "post": "2026-12-14-mold-gel",
@@ -211,15 +211,27 @@
     "media_id": "18408064780201142",
     "likes": 0,
     "comments": 0,
-    "views": 0,
-    "reach": 0,
+    "views": 114,
+    "reach": 106,
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 0
+    "ig_reels_avg_watch_time": 4299
+   },
+   {
+    "post": "2026-12-23-multitap-box",
+    "media_id": "18159989482529888",
+    "likes": 0,
+    "comments": 0,
+    "views": 110,
+    "reach": 102,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 3395
    }
   ],
-  "at_kst": "2026-12-23 11:12"
+  "at_kst": "2026-12-24 11:28"
  },
  "threads": {
   "followers": 0,
@@ -547,9 +559,9 @@
    {
     "post": "2026-12-22-talk-closet",
     "style": "T",
-    "views": 0,
+    "views": 2,
     "likes": 0,
-    "replies": 2,
+    "replies": 3,
     "reposts": 0,
     "quotes": 0,
     "shares": 0
@@ -557,7 +569,7 @@
    {
     "post": "2026-12-22-talk-window",
     "style": "T",
-    "views": 0,
+    "views": 1,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -567,7 +579,17 @@
    {
     "post": "2026-12-23-magic-block",
     "style": "A",
-    "views": 0,
+    "views": 5,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-23-multitap-box",
+    "style": "E",
+    "views": 1,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -577,7 +599,27 @@
    {
     "post": "2026-12-23-talk-drying",
     "style": "T",
+    "views": 1,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-23-talk-multitap",
+    "style": "T",
     "views": 0,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-24-talk-hanger",
+    "style": "T",
+    "views": 7,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -585,7 +627,7 @@
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-23 11:12"
+  "at_kst": "2026-12-24 11:28"
  },
  "yt": {
   "posts": [
@@ -672,7 +714,7 @@
    {
     "post": "2026-12-16-entrance-mat",
     "video_id": "wzQnB_m6dFU",
-    "views": 650,
+    "views": 651,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -720,7 +762,7 @@
    {
     "post": "2026-12-20-underbed-storage",
     "video_id": "B0Qk4BEtJEI",
-    "views": 1042,
+    "views": 1045,
     "likes": 2,
     "comments": 1,
     "privacy": "public"
@@ -728,12 +770,20 @@
    {
     "post": "2026-12-23-magic-block",
     "video_id": "Ga-JSximfIQ",
-    "views": 0,
+    "views": 38,
+    "likes": 0,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-23-multitap-box",
+    "video_id": "swC0u7FGeoQ",
+    "views": 30,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-23 11:12"
+  "at_kst": "2026-12-24 11:28"
  }
 }
