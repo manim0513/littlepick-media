@@ -1,0 +1,76 @@
+{
+ "voice": "ko-KR-SunHiNeural",
+ "rate": "+5%",
+ "music": {
+  "file": "/tmp/claude-0/work/music/lofi-goodnight.mp3",
+  "volume": 0.14,
+  "start": 60
+ },
+ "hook": "에어프라이어\n바스켓 설거지?",
+ "highlight": [
+  "8,900원",
+  "90장"
+ ],
+ "lines": [
+  {
+   "say": "설거지 귀찮죠?",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/afp-a.mp4",
+     "start": 0.0,
+     "move": "punch"
+    },
+    {
+     "video": "/tmp/claude-0/flow/afp-b.mp4",
+     "start": 0.0,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/afp-c.mp4",
+     "start": 0.0,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "종이 한 장 깔고 / 그대로 구우면",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/afp-a.mp4",
+     "start": 2.0,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/afp-b.mp4",
+     "start": 1.8,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "종이째 쏙 / 들어내면 끝!",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/afp-c.mp4",
+     "start": 3.4,
+     "move": "in"
+    }
+   ]
+  },
+  {
+   "say": "90장에 8,900원, / 궁금하면 댓글 주세요.",
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/afp-c.mp4",
+     "start": 5.2,
+     "move": "in"
+    },
+    {
+     "video": "/tmp/claude-0/flow/afp-a.mp4",
+     "start": 5.0,
+     "move": "in"
+    }
+   ]
+  }
+ ]
+}
