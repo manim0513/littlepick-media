@@ -1,0 +1,34 @@
+{
+ "cuts": [
+  {
+   "clip": "/tmp/claude-0/flow/bt-gm.mp4",
+   "start": 0.6,
+   "dur": 3.9,
+   "caption": "할머니가 새한테 인사하심",
+   "gain": 16
+  },
+  {
+   "clip": "/tmp/claude-0/flow/bt-press.mp4",
+   "start": 2.9,
+   "dur": 3.5,
+   "caption": "새도 인사함",
+   "at": 0.9,
+   "gain": 8
+  },
+  {
+   "clip": "/tmp/claude-0/flow/bt-dad-one-a.mp4",
+   "start": 0,
+   "dur": 1.7,
+   "caption": "이쑤시개 꺼내 주는 새",
+   "gain": 8
+  },
+  {
+   "clip": "/tmp/claude-0/flow/bt-gm.mp4",
+   "start": 5.4,
+   "dur": 2.1,
+   "caption": "고맙다고 하심",
+   "at": 0.4,
+   "gain": 16
+  }
+ ]
+}

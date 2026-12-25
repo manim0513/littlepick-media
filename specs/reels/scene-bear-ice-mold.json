@@ -1,0 +1,43 @@
+{
+ "cuts": [
+  {
+   "clip": "/tmp/claude-0/flow/ice-pour2.mp4",
+   "start": 0.2,
+   "dur": 2.9,
+   "caption": "커피에 들어간 곰",
+   "gain": 10,
+   "crop": [
+    0.1,
+    0.05,
+    0.81
+   ]
+  },
+  {
+   "clip": "/tmp/claude-0/flow/ice-mold.mp4",
+   "start": 0.2,
+   "dur": 2.4,
+   "caption": "커피 얼린 곰 얼음",
+   "gain": 10
+  },
+  {
+   "clip": "/tmp/claude-0/flow/ice-pour2.mp4",
+   "start": 5.2,
+   "dur": 2.3,
+   "caption": "",
+   "gain": 10,
+   "crop": [
+    0.1,
+    0.05,
+    0.81
+   ]
+  },
+  {
+   "clip": "/tmp/claude-0/flow/ice-mold.mp4",
+   "start": 3.5,
+   "dur": 4.0,
+   "caption": "너무 오래 들어가 있었음",
+   "at": 1.0,
+   "gain": 10
+  }
+ ]
+}

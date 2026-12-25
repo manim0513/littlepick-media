@@ -1,0 +1,26 @@
+{
+ "cuts": [
+  {
+   "clip": "/tmp/claude-0/flow/atm-d.mp4",
+   "start": 0,
+   "dur": 2.6,
+   "caption": "아이 방에 생긴 은행",
+   "gain": 8
+  },
+  {
+   "clip": "/tmp/claude-0/flow/atm-b.mp4",
+   "start": 0.3,
+   "dur": 3.0,
+   "caption": "비밀번호는 본인만 앎",
+   "gain": 8
+  },
+  {
+   "clip": "/tmp/claude-0/flow/atm-c.mp4",
+   "start": 2.0,
+   "dur": 4.5,
+   "caption": "아빠는 출금 거절",
+   "at": 2.1,
+   "gain": 5
+  }
+ ]
+}
