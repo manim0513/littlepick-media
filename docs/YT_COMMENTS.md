@@ -23,14 +23,17 @@ o
 ```js
 const w=ms=>new Promise(r=>setTimeout(r,ms));
 for(let i=0;i<20&&!document.querySelector('#enablement-state-select');i++){const t=[...document.querySelectorAll('#toggle-button')].find(e=>e.offsetParent&&/자세히 보기/.test(e.innerText)); if(t)t.click(); await w(500);} await w(800);
-const pick=async(sel,txt)=>{if(document.querySelector(sel).innerText.includes(txt))return;for(let k=0;k<3;k++){document.querySelector(sel+' ytcp-dropdown-trigger').click();await w(1200);const it=[...document.querySelectorAll('tp-yt-paper-item')].filter(e=>e.offsetParent&&e.innerText.trim().startsWith(txt))[0];if(it){it.click();await w(500);return;}document.body.click();await w(500);}};
+const item=t=>[...document.querySelectorAll('tp-yt-paper-item')].find(e=>e.getClientRects().length&&e.innerText.trim().startsWith(t));
+const pick=async(sel,txt)=>{const s=document.querySelector(sel);if(s.innerText.includes(txt))return;s.scrollIntoView({block:'center'});if(!item(txt))s.querySelector('ytcp-dropdown-trigger').click();for(let k=0;k<12&&!item(txt);k++)await w(250);if(!item(txt))throw new Error('항목 없음: '+txt);await w(300);item(txt).click();await w(800);};
 const before=document.querySelector('#enablement-state-select').innerText.replace(/\s+/g,' ');
 await pick('#enablement-state-select','켜짐'); await pick('#moderation-type-select','기본');
-const b=[...document.querySelectorAll('#save')].find(e=>e.offsetParent); b.click(); await w(3000);
+const b=[...document.querySelectorAll('#save')].find(e=>e.offsetParent); b.click(); await w(5000);
 [location.pathname, before, document.querySelector('#enablement-state-select').innerText.replace(/\s+/g,' '), document.querySelector('#moderation-type-select').innerText.replace(/\s+/g,' '), b.getAttribute('aria-disabled')]
 ```
+   - `항목 없음` 오류가 나면: 메뉴는 열렸지만 화면이 아직 안 그려진 것. **스크린샷을 한 번 찍고(화면이 그려짐) 같은 JS 를 그대로 다시 실행**하면 이어서 저장됩니다(12/26 확인). 그래도 안 되면 스크린샷 화면에서 직접 클릭.
 3. 다 고친 뒤 점검 JS 를 다시 돌려 모두 `on` 인지 확인하고, 해당 `result.json` 의 `comments` 를 `"on"` 으로 맞춥니다.
 
 ## 기록
 - 2026-12-08: 12/6~7 영상 4개 꺼짐 → 사용자가 켬.
 - 2026-12-16: 12/8~12/14 육아 영상 14개 전부 꺼짐(키친·홈 18개는 정상) → Claude가 스튜디오에서 모두 켬(검토 '기본'), 공개 페이지에서 켜짐 확인.
+- 2026-12-26: 최근 영상 65개(육아 23·키친 21·홈 21) 점검, 육아 2개(12/24 미끄럼방지 컵, 12/25 토끼 카레 틀) 꺼짐 → 다시 켬, 공개 페이지에서 켜짐 확인.
