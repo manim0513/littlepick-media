@@ -4,7 +4,7 @@ ig,2026-12-10-door-draft-seal,112,106,0,0,,0,0,13866,
 ig,2026-12-11-condensation-tape,113,105,0,0,,0,0,3250,
 ig,2026-12-11-shoe-dryer,111,105,0,0,,0,0,2062,
 ig,2026-12-12-closet-dehumidifier,107,104,0,0,,0,0,1885,
-ig,2026-12-12-dryer-sheet,109,104,0,0,,0,0,2701,
+ig,2026-12-12-dryer-sheet,109,104,0,0,,0,0,2684,
 ig,2026-12-13-nonslip-hanger,105,100,0,0,,0,0,1860,
 ig,2026-12-14-drain-trap,114,111,0,0,,0,0,2433,
 ig,2026-12-14-mold-gel,107,99,0,0,,0,0,3883,
@@ -18,6 +18,7 @@ ig,2026-12-19-fridge-deodorizer,103,103,0,0,,0,0,1898,
 ig,2026-12-20-underbed-storage,102,102,0,0,,0,0,2185,
 ig,2026-12-23-magic-block,114,106,0,0,,0,0,4299,
 ig,2026-12-23-multitap-box,110,102,0,0,,0,0,3395,
+ig,2026-12-24-hanger-cover,79,75,0,0,,0,0,2630,
 threads,2026-12-09-window-bubble-wrap,2,,0,,0,,0,,E
 threads,2026-12-10-talk-cold-spot,11,,0,,0,,0,,T
 threads,2026-12-11-condensation-tape,2,,0,,0,,0,,A
@@ -56,7 +57,10 @@ threads,2026-12-23-magic-block,5,,0,,0,,0,,A
 threads,2026-12-23-multitap-box,1,,0,,0,,0,,E
 threads,2026-12-23-talk-drying,1,,0,,0,,0,,T
 threads,2026-12-23-talk-multitap,0,,0,,0,,0,,T
+threads,2026-12-24-hanger-cover,4,,0,,0,,0,,B
 threads,2026-12-24-talk-hanger,7,,0,,0,,0,,T
+threads,2026-12-24-talk-new-year,1,,0,,0,,0,,T
+threads,2026-12-25-talk-tissue,15,,0,,0,,0,,T
 yt,2026-12-09-window-bubble-wrap,2,,0,1,,,,,
 yt,2026-12-10-door-draft-seal,731,,7,1,,,,,
 yt,2026-12-11-condensation-tape,50,,0,1,,,,,
@@ -74,5 +78,6 @@ yt,2026-12-17-toilet-gel-stamp,142,,0,1,,,,,
 yt,2026-12-18-washer-cleaner,1022,,2,1,,,,,
 yt,2026-12-19-fridge-deodorizer,1008,,2,1,,,,,
 yt,2026-12-20-underbed-storage,1045,,2,1,,,,,
-yt,2026-12-23-magic-block,38,,0,1,,,,,
-yt,2026-12-23-multitap-box,30,,0,1,,,,,
+yt,2026-12-23-magic-block,41,,0,1,,,,,
+yt,2026-12-23-multitap-box,36,,0,1,,,,,
+yt,2026-12-24-hanger-cover,347,,0,1,,,,,

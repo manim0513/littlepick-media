@@ -72,7 +72,7 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 2701
+    "ig_reels_avg_watch_time": 2684
    },
    {
     "post": "2026-12-13-nonslip-hanger",
@@ -229,9 +229,21 @@
     "shares": 0,
     "total_interactions": 0,
     "ig_reels_avg_watch_time": 3395
+   },
+   {
+    "post": "2026-12-24-hanger-cover",
+    "media_id": "17996909033861123",
+    "likes": 0,
+    "comments": 0,
+    "views": 79,
+    "reach": 75,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 2630
    }
   ],
-  "at_kst": "2026-12-24 11:28"
+  "at_kst": "2026-12-25 11:27"
  },
  "threads": {
   "followers": 0,
@@ -617,6 +629,16 @@
     "shares": 0
    },
    {
+    "post": "2026-12-24-hanger-cover",
+    "style": "B",
+    "views": 4,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
     "post": "2026-12-24-talk-hanger",
     "style": "T",
     "views": 7,
@@ -625,9 +647,29 @@
     "reposts": 0,
     "quotes": 0,
     "shares": 0
+   },
+   {
+    "post": "2026-12-24-talk-new-year",
+    "style": "T",
+    "views": 1,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-25-talk-tissue",
+    "style": "T",
+    "views": 15,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
    }
   ],
-  "at_kst": "2026-12-24 11:28"
+  "at_kst": "2026-12-25 11:27"
  },
  "yt": {
   "posts": [
@@ -770,7 +812,7 @@
    {
     "post": "2026-12-23-magic-block",
     "video_id": "Ga-JSximfIQ",
-    "views": 38,
+    "views": 41,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -778,12 +820,20 @@
    {
     "post": "2026-12-23-multitap-box",
     "video_id": "swC0u7FGeoQ",
-    "views": 30,
+    "views": 36,
+    "likes": 0,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-24-hanger-cover",
+    "video_id": "Dvo-aJ1STBI",
+    "views": 347,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-24 11:28"
+  "at_kst": "2026-12-25 11:27"
  }
 }
