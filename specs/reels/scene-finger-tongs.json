@@ -1,0 +1,32 @@
+{
+ "cuts": [
+  {
+   "clip": "/tmp/claude-0/flow/ft-A.mp4",
+   "start": 0.3,
+   "dur": 3.7,
+   "caption": "손에 과자 가루 안 묻히는 집게",
+   "gain": 10
+  },
+  {
+   "clip": "/tmp/claude-0/flow/ft-C.mp4",
+   "start": 0.1,
+   "dur": 2.1,
+   "caption": "팝콘도 한 알씩",
+   "gain": 12
+  },
+  {
+   "clip": "/tmp/claude-0/flow/ft-B.mp4",
+   "start": 4.1,
+   "dur": 3.8,
+   "crop": [
+    0,
+    0,
+    0.9
+   ],
+   "caption": "바지는 못 지켜 줌",
+   "at": 2.4,
+   "y": 1160,
+   "gain": 12
+  }
+ ]
+}
