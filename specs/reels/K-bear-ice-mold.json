@@ -1,0 +1,130 @@
+{
+ "voice": "ko-KR-InJoonNeural",
+ "rate": "+14%",
+ "music": {
+  "file": "/mnt/project-files/music/cello-pizzicato.mp3",
+  "start": 87,
+  "volume": 0.12
+ },
+ "sub_y": 0.2,
+ "lines": [
+  {
+   "say": "커피에 곰이 / 들어가 앉았어요.",
+   "pause": 0.25,
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/ice-pour2.mp4",
+     "start": 0.8,
+     "zoom": 1.35,
+     "cx": 0.4,
+     "cy": 0.45,
+     "sound": 0.25
+    }
+   ]
+  },
+  {
+   "say": "톡톡 두드려도 / 안 나옵니다.",
+   "pause": 0.3,
+   "sfx": [
+    {
+     "name": "tap",
+     "at": 0.5,
+     "vol": 0.1
+    }
+   ],
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/ice-pour2.mp4",
+     "start": 5.35,
+     "zoom": 1.7,
+     "cx": 0.5,
+     "cy": 0.45
+    }
+   ]
+  },
+  {
+   "say": "곰 틀에 얼린 / 커피거든요.",
+   "pause": 0.2,
+   "sfx": [
+    {
+     "name": "pop",
+     "at": 0.05,
+     "vol": 0.16
+    }
+   ],
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/ice-mold.mp4",
+     "start": 0.0,
+     "zoom": 1.2,
+     "cx": 0.75,
+     "cy": 0.42,
+     "speed": 0.7
+    }
+   ]
+  },
+  {
+   "say": "조금 지나니 / 코까지 잠겼습니다.",
+   "pause": 0.25,
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/ice-mold.mp4",
+     "start": 3.25,
+     "zoom": 1.12,
+     "cx": 0.45,
+     "cy": 0.55
+    }
+   ]
+  },
+  {
+   "say": "반신욕이 / 길었습니다.",
+   "pause": 0.9,
+   "music": false,
+   "sfx": [
+    {
+     "name": "tick",
+     "at": 1.3,
+     "vol": 0.1
+    },
+    {
+     "name": "tick",
+     "at": 1.8,
+     "vol": 0.1
+    }
+   ],
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/ice-mold.mp4",
+     "start": 5.75,
+     "zoom": 1.7,
+     "cx": 0.45,
+     "cy": 0.42,
+     "speed": 0.85
+    }
+   ]
+  },
+  {
+   "say": "다음 곰이 / 대기 중입니다.",
+   "pause": 1.05,
+   "punch": true,
+   "shots": [
+    {
+     "video": "/tmp/claude-0/flow/ice-mold.mp4",
+     "start": 1.52,
+     "zoom": 1.75,
+     "cx": 0.97,
+     "cy": 0.42,
+     "speed": 0.6
+    },
+    {
+     "video": "/tmp/claude-0/flow/ice-pour2.mp4",
+     "start": 0.0,
+     "zoom": 1.35,
+     "cx": 0.4,
+     "cy": 0.45,
+     "dur": 0.8
+    }
+   ]
+  }
+ ]
+}
