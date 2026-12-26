@@ -1,16 +1,16 @@
 {
  "life": {
-  "at_kst": "2026-12-25 23:38",
-  "pending": 1,
+  "at_kst": "2026-12-26 10:38",
+  "pending": 0,
   "errors": {}
  },
  "kitchen": {
-  "at_kst": "2026-12-25 23:38",
+  "at_kst": "2026-12-26 10:38",
   "pending": 0,
   "errors": {}
  },
  "home": {
-  "at_kst": "2026-12-25 23:38",
+  "at_kst": "2026-12-26 10:38",
   "pending": 0,
   "errors": {}
  }
