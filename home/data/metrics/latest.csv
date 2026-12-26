@@ -18,7 +18,8 @@ ig,2026-12-19-fridge-deodorizer,103,103,0,0,,0,0,1898,
 ig,2026-12-20-underbed-storage,102,102,0,0,,0,0,2185,
 ig,2026-12-23-magic-block,114,106,0,0,,0,0,4299,
 ig,2026-12-23-multitap-box,110,102,0,0,,0,0,3395,
-ig,2026-12-24-hanger-cover,79,75,0,0,,0,0,2630,
+ig,2026-12-24-hanger-cover,103,97,1,0,,0,0,2549,
+ig,2026-12-25-moai-tissue,113,104,0,0,,0,0,3344,
 threads,2026-12-09-window-bubble-wrap,2,,0,,0,,0,,E
 threads,2026-12-10-talk-cold-spot,11,,0,,0,,0,,T
 threads,2026-12-11-condensation-tape,2,,0,,0,,0,,A
@@ -60,7 +61,10 @@ threads,2026-12-23-talk-multitap,0,,0,,0,,0,,T
 threads,2026-12-24-hanger-cover,4,,0,,0,,0,,B
 threads,2026-12-24-talk-hanger,7,,0,,0,,0,,T
 threads,2026-12-24-talk-new-year,1,,0,,0,,0,,T
+threads,2026-12-25-moai-tissue,2,,0,,0,,0,,C
 threads,2026-12-25-talk-tissue,15,,0,,0,,0,,T
+threads,2026-12-25-talk-xmas,0,,0,,0,,0,,T
+threads,2026-12-26-talk-slippers,1,,0,,0,,0,,T
 yt,2026-12-09-window-bubble-wrap,2,,0,1,,,,,
 yt,2026-12-10-door-draft-seal,731,,7,1,,,,,
 yt,2026-12-11-condensation-tape,50,,0,1,,,,,
@@ -79,5 +83,6 @@ yt,2026-12-18-washer-cleaner,1022,,2,1,,,,,
 yt,2026-12-19-fridge-deodorizer,1008,,2,1,,,,,
 yt,2026-12-20-underbed-storage,1045,,2,1,,,,,
 yt,2026-12-23-magic-block,41,,0,1,,,,,
-yt,2026-12-23-multitap-box,36,,0,1,,,,,
-yt,2026-12-24-hanger-cover,347,,0,1,,,,,
+yt,2026-12-23-multitap-box,39,,1,1,,,,,
+yt,2026-12-24-hanger-cover,475,,0,1,,,,,
+yt,2026-12-25-moai-tissue,83,,3,1,,,,,

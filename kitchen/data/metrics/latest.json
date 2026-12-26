@@ -241,9 +241,21 @@
     "shares": 0,
     "total_interactions": 0,
     "ig_reels_avg_watch_time": 2933
+   },
+   {
+    "post": "2026-12-25-angry-mama",
+    "media_id": "18008201498808346",
+    "likes": 0,
+    "comments": 0,
+    "views": 108,
+    "reach": 99,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 4092
    }
   ],
-  "at_kst": "2026-12-25 11:26"
+  "at_kst": "2026-12-26 11:14"
  },
  "threads": {
   "followers": 0,
@@ -371,7 +383,7 @@
    {
     "post": "2026-12-14-spice-jar-set",
     "style": "A",
-    "views": 39,
+    "views": 43,
     "likes": 0,
     "replies": 2,
     "reposts": 0,
@@ -531,7 +543,7 @@
    {
     "post": "2026-12-19-talk-oil",
     "style": "T",
-    "views": 2,
+    "views": 3,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -641,7 +653,7 @@
    {
     "post": "2026-12-23-talk-spatula",
     "style": "T",
-    "views": 3,
+    "views": 4,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -651,7 +663,7 @@
    {
     "post": "2026-12-24-airfryer-paper",
     "style": "A",
-    "views": 25,
+    "views": 27,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -679,17 +691,47 @@
     "shares": 0
    },
    {
+    "post": "2026-12-25-angry-mama",
+    "style": "E",
+    "views": 21,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-25-talk-cake",
+    "style": "T",
+    "views": 32,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
     "post": "2026-12-25-talk-microwave",
     "style": "T",
-    "views": 23,
+    "views": 28,
     "likes": 0,
     "replies": 6,
     "reposts": 0,
     "quotes": 0,
     "shares": 0
+   },
+   {
+    "post": "2026-12-26-talk-snack-hand",
+    "style": "T",
+    "views": 3,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
    }
   ],
-  "at_kst": "2026-12-25 11:26"
+  "at_kst": "2026-12-26 11:14"
  },
  "yt": {
   "posts": [
@@ -768,7 +810,7 @@
    {
     "post": "2026-12-16-kitchen-scale",
     "video_id": "1aYgJc5D7UQ",
-    "views": 250,
+    "views": 249,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -832,7 +874,7 @@
    {
     "post": "2026-12-23-kimchi-container",
     "video_id": "vYJiUOZ0Q2Q",
-    "views": 1059,
+    "views": 1065,
     "likes": 6,
     "comments": 1,
     "privacy": "public"
@@ -840,7 +882,7 @@
    {
     "post": "2026-12-23-silicone-spatula",
     "video_id": "pAMlkxukV9s",
-    "views": 1415,
+    "views": 1544,
     "likes": 5,
     "comments": 1,
     "privacy": "public"
@@ -848,12 +890,20 @@
    {
     "post": "2026-12-24-airfryer-paper",
     "video_id": "erR9PptmnwA",
-    "views": 42,
+    "views": 47,
     "likes": 1,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-25-angry-mama",
+    "video_id": "iMuE2XqcQsg",
+    "views": 27,
+    "likes": 0,
     "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-25 11:26"
+  "at_kst": "2026-12-26 11:14"
  }
 }
