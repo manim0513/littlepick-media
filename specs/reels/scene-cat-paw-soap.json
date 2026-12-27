@@ -1,0 +1,39 @@
+{
+ "cuts": [
+  {
+   "clip": "/tmp/claude-0/flow/cp-cat-room.mp4",
+   "start": 0.0,
+   "dur": 3.2,
+   "caption": "손바닥에 고양이 발자국",
+   "y": 1440,
+   "gain": 12,
+   "crop": [
+    0.005,
+    0.005,
+    0.99
+   ]
+  },
+  {
+   "clip": "/tmp/claude-0/flow/cp-pump.mp4",
+   "start": 0.8,
+   "dur": 2.6,
+   "caption": "거품 비누임",
+   "y": 1540,
+   "gain": 9
+  },
+  {
+   "clip": "/tmp/claude-0/flow/cp-cat-room.mp4",
+   "start": 3.2,
+   "dur": 4.3,
+   "caption": "본인 확인 중",
+   "at": 1.0,
+   "y": 1440,
+   "gain": 12,
+   "crop": [
+    0.005,
+    0.005,
+    0.99
+   ]
+  }
+ ]
+}
