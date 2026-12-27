@@ -3,21 +3,21 @@
   {
    "clip": "/tmp/claude-0/flow/bk-b.mp4",
    "start": 0,
-   "dur": 3.8,
+   "dur": 3.15,
    "caption": "비상금은 책 속에",
-   "gain": 10,
+   "gain": 11,
    "crop": [
-    0.02,
-    0.1,
-    0.88
+    0.01,
+    0.01,
+    0.98
    ]
   },
   {
    "clip": "/tmp/claude-0/flow/bk-a.mp4",
-   "start": 3.0,
-   "dur": 1.7,
+   "start": 0.9,
+   "dur": 2.1,
    "caption": "",
-   "gain": 10,
+   "gain": 15,
    "crop": [
     0.02,
     0.02,
@@ -25,29 +25,16 @@
    ]
   },
   {
-   "clip": "/tmp/claude-0/flow/bk-c.mp4",
+   "clip": "/tmp/claude-0/flow/bk-tangerine.mp4",
    "start": 0,
-   "dur": 4.4,
-   "caption": "하필 바로 옆 책을 꺼냄",
-   "at": 1.4,
-   "gain": 10,
+   "dur": 5.9,
+   "caption": "다음 날",
+   "until": 1.2,
+   "gain": 11,
    "crop": [
-    0.02,
-    0.02,
-    0.83
-   ]
-  },
-  {
-   "clip": "/tmp/claude-0/flow/bk-c.mp4",
-   "start": 5.4,
-   "dur": 2.3,
-   "caption": "안 들킴",
-   "at": 0.6,
-   "gain": 10,
-   "crop": [
-    0.02,
-    0.02,
-    0.83
+    0.01,
+    0.01,
+    0.98
    ]
   }
  ]

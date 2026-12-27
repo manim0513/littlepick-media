@@ -7,7 +7,7 @@ spec 예시:
   {"clip": "/path/a.mp4", "start": 0.3, "dur": 3.7, "caption": "손에 과자 가루 안 묻히는 집게", "gain": 10},
   {"clip": "/path/b.mp4", "start": 4.1, "dur": 3.8, "crop": [0, 0, 0.9], "caption": "바지는 못 지켜 줌", "at": 2.4, "y": 1160, "gain": 12}
 ]}
-crop = [왼쪽, 위, 비율] (원본 대비 0~1), at = 자막이 나오는 시각(컷 안 초), y = 자막 위치(px), gain = 소리 크기(dB).
+crop = [왼쪽, 위, 비율] (원본 대비 0~1), at = 자막이 나오는 시각(컷 안 초), until = 자막이 사라지는 시각(컷 안 초, 없으면 끝까지), y = 자막 위치(px), gain = 소리 크기(dB).
 """
 import json, os, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFont
@@ -76,7 +76,7 @@ def main():
             x, y, r = c.get("crop", [0, 0, 1])
             vf = (f"[0:v]crop=iw*{r}:ih*{r}:iw*{x}:ih*{y},scale={W}:{H}:force_original_aspect_ratio=increase,"
                   f"crop={W}:{H},fps=30,eq=saturation=0.86:contrast=0.97,noise=alls=5:allf=t[v];"
-                  f"[v][1:v]overlay=0:0:enable='gte(t,{c.get('at', 0)})'[o];"
+                  f"[v][1:v]overlay=0:0:enable='between(t,{c.get('at', 0)},{c.get('until', 99)})'[o];"
                   f"[0:a:0]volume={c.get('gain', 10)}dB,alimiter=limit=0.7:level=false,"
                   f"afade=t=in:d=0.04,aresample=48000[a]")
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(c["start"]), "-t", str(c["dur"]),
