@@ -253,9 +253,21 @@
     "shares": 0,
     "total_interactions": 0,
     "ig_reels_avg_watch_time": 4092
+   },
+   {
+    "post": "2026-12-26-finger-tongs",
+    "media_id": "18087161153347756",
+    "likes": 0,
+    "comments": 0,
+    "views": 127,
+    "reach": 115,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 3519
    }
   ],
-  "at_kst": "2026-12-26 11:14"
+  "at_kst": "2026-12-27 10:24"
  },
  "threads": {
   "followers": 0,
@@ -523,7 +535,7 @@
    {
     "post": "2026-12-19-oil-spray",
     "style": "B",
-    "views": 46,
+    "views": 47,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -721,6 +733,26 @@
     "shares": 0
    },
    {
+    "post": "2026-12-26-finger-tongs",
+    "style": "B",
+    "views": 19,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-26-talk-freezer",
+    "style": "T",
+    "views": 6,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
     "post": "2026-12-26-talk-snack-hand",
     "style": "T",
     "views": 3,
@@ -729,9 +761,19 @@
     "reposts": 0,
     "quotes": 0,
     "shares": 0
+   },
+   {
+    "post": "2026-12-27-talk-ice",
+    "style": "T",
+    "views": 4,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
    }
   ],
-  "at_kst": "2026-12-26 11:14"
+  "at_kst": "2026-12-27 10:24"
  },
  "yt": {
   "posts": [
@@ -810,7 +852,7 @@
    {
     "post": "2026-12-16-kitchen-scale",
     "video_id": "1aYgJc5D7UQ",
-    "views": 249,
+    "views": 251,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -874,7 +916,7 @@
    {
     "post": "2026-12-23-kimchi-container",
     "video_id": "vYJiUOZ0Q2Q",
-    "views": 1065,
+    "views": 1066,
     "likes": 6,
     "comments": 1,
     "privacy": "public"
@@ -882,7 +924,7 @@
    {
     "post": "2026-12-23-silicone-spatula",
     "video_id": "pAMlkxukV9s",
-    "views": 1544,
+    "views": 1566,
     "likes": 5,
     "comments": 1,
     "privacy": "public"
@@ -898,12 +940,20 @@
    {
     "post": "2026-12-25-angry-mama",
     "video_id": "iMuE2XqcQsg",
-    "views": 27,
+    "views": 35,
+    "likes": 0,
+    "comments": 1,
+    "privacy": "public"
+   },
+   {
+    "post": "2026-12-26-finger-tongs",
+    "video_id": "jm8LuEmRgYk",
+    "views": 10,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-26 11:14"
+  "at_kst": "2026-12-27 10:24"
  }
 }

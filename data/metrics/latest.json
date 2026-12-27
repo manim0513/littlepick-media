@@ -381,7 +381,7 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 2848
+    "ig_reels_avg_watch_time": 2862
    },
    {
     "post": "2026-12-16-bath-thermometer",
@@ -520,23 +520,35 @@
     "media_id": "17896612671457667",
     "likes": 0,
     "comments": 0,
-    "views": 123,
-    "reach": 104,
+    "views": 135,
+    "reach": 116,
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 9760
+    "ig_reels_avg_watch_time": 9066
+   },
+   {
+    "post": "2026-12-26-bee-head-cushion",
+    "media_id": "18020677392004836",
+    "likes": 0,
+    "comments": 0,
+    "views": 115,
+    "reach": 105,
+    "saved": 0,
+    "shares": 1,
+    "total_interactions": 1,
+    "ig_reels_avg_watch_time": 3394
    }
   ],
-  "at_kst": "2026-12-26 11:13"
+  "at_kst": "2026-12-27 10:23"
  },
  "threads": {
-  "followers": 5,
+  "followers": 7,
   "posts": [
    {
     "post": "2026-11-26-carrier-warmer",
     "style": null,
-    "views": 36,
+    "views": 37,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -626,7 +638,7 @@
    {
     "post": "2026-12-01-kids-balaclava",
     "style": "C",
-    "views": 44,
+    "views": 46,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -966,7 +978,7 @@
    {
     "post": "2026-12-16-food-jar",
     "style": "E",
-    "views": 19,
+    "views": 20,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -1146,7 +1158,7 @@
    {
     "post": "2026-12-22-talk-bath-toy",
     "style": "T",
-    "views": 24,
+    "views": 25,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -1226,7 +1238,7 @@
    {
     "post": "2026-12-24-talk-new-year",
     "style": "T",
-    "views": 159,
+    "views": 160,
     "likes": 0,
     "replies": 3,
     "reposts": 0,
@@ -1236,7 +1248,7 @@
    {
     "post": "2026-12-25-rabbit-curry-mold",
     "style": "E",
-    "views": 21,
+    "views": 23,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -1246,7 +1258,7 @@
    {
     "post": "2026-12-25-talk-veggie",
     "style": "T",
-    "views": 93,
+    "views": 94,
     "likes": 0,
     "replies": 3,
     "reposts": 0,
@@ -1256,7 +1268,37 @@
    {
     "post": "2026-12-25-talk-xmas",
     "style": "T",
-    "views": 114,
+    "views": 115,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-26-bee-head-cushion",
+    "style": "B",
+    "views": 18,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-26-talk-bump",
+    "style": "T",
+    "views": 85,
+    "likes": 0,
+    "replies": 3,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-26-talk-weekend",
+    "style": "T",
+    "views": 26,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -1264,7 +1306,7 @@
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-26 11:14"
+  "at_kst": "2026-12-27 10:24"
  },
  "yt": {
   "posts": [
@@ -1279,7 +1321,7 @@
    {
     "post": "2026-12-02-handlebar-muff",
     "video_id": "1YlLq-ve-UQ",
-    "views": 545,
+    "views": 546,
     "likes": 5,
     "comments": 1,
     "privacy": "public"
@@ -1407,7 +1449,7 @@
    {
     "post": "2026-12-09-santa-mickey-set",
     "video_id": "waCt9Xz13OQ",
-    "views": 548,
+    "views": 549,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -1423,7 +1465,7 @@
    {
     "post": "2026-12-10-gift-bag",
     "video_id": "rUAfrrw9aPE",
-    "views": 1006,
+    "views": 1009,
     "likes": 9,
     "comments": 1,
     "privacy": "public"
@@ -1455,7 +1497,7 @@
    {
     "post": "2026-12-12-padding-boots",
     "video_id": "bfzszh4BBUU",
-    "views": 491,
+    "views": 492,
     "likes": 4,
     "comments": 1,
     "privacy": "public"
@@ -1487,7 +1529,7 @@
    {
     "post": "2026-12-16-bath-thermometer",
     "video_id": "BRMXo9FqixQ",
-    "views": 908,
+    "views": 909,
     "likes": 2,
     "comments": 1,
     "privacy": "public"
@@ -1495,7 +1537,7 @@
    {
     "post": "2026-12-16-food-jar",
     "video_id": "q-gcSJVntgo",
-    "views": 834,
+    "views": 836,
     "likes": 4,
     "comments": 1,
     "privacy": "public"
@@ -1519,7 +1561,7 @@
    {
     "post": "2026-12-17-kids-slippers",
     "video_id": "esU-Z-_N5gE",
-    "views": 311,
+    "views": 312,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -1527,7 +1569,7 @@
    {
     "post": "2026-12-18-corner-guard",
     "video_id": "Q2vYXHugYWs",
-    "views": 645,
+    "views": 649,
     "likes": 3,
     "comments": 1,
     "privacy": "public"
@@ -1559,7 +1601,7 @@
    {
     "post": "2026-12-23-kids-lip-balm",
     "video_id": "2M1t_o2E35E",
-    "views": 6,
+    "views": 8,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -1567,7 +1609,7 @@
    {
     "post": "2026-12-24-nonslip-cup",
     "video_id": "QrfNb4rzBaI",
-    "views": 17,
+    "views": 18,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -1575,12 +1617,20 @@
    {
     "post": "2026-12-25-rabbit-curry-mold",
     "video_id": "11VCFhK4DXs",
-    "views": 1,
+    "views": 3,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
+   },
+   {
+    "post": "2026-12-26-bee-head-cushion",
+    "video_id": "XPc7rWOxmYs",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-26 11:13"
+  "at_kst": "2026-12-27 10:23"
  }
 }

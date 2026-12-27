@@ -20,6 +20,7 @@ ig,2026-12-23-kimchi-container,107,102,0,0,,0,0,2816,
 ig,2026-12-23-silicone-spatula,172,161,0,0,,0,0,39662,
 ig,2026-12-24-airfryer-paper,114,101,0,0,,0,0,2933,
 ig,2026-12-25-angry-mama,108,99,0,0,,0,0,4092,
+ig,2026-12-26-finger-tongs,127,115,0,0,,0,0,3519,
 threads,2026-12-09-dashi-pack,7,,0,,0,,0,,A
 threads,2026-12-10-electric-chopper,1,,0,,0,,0,,C
 threads,2026-12-10-talk-soup-pick,27,,0,,2,,0,,T
@@ -46,7 +47,7 @@ threads,2026-12-17-talk-rice-store,5,,0,,0,,0,,T
 threads,2026-12-18-talk-dish-wash,18,,0,,0,,0,,T
 threads,2026-12-18-talk-xmas-menu,22,,0,,0,,0,,T
 threads,2026-12-18-towel-holder,30,,0,,0,,0,,E
-threads,2026-12-19-oil-spray,46,,0,,0,,0,,B
+threads,2026-12-19-oil-spray,47,,0,,0,,0,,B
 threads,2026-12-19-talk-fridge,26,,0,,5,,0,,T
 threads,2026-12-19-talk-oil,3,,0,,0,,0,,T
 threads,2026-12-20-lid-holder,14,,0,,0,,0,,A
@@ -66,7 +67,10 @@ threads,2026-12-24-talk-new-year,5,,0,,0,,0,,T
 threads,2026-12-25-angry-mama,21,,0,,0,,0,,E
 threads,2026-12-25-talk-cake,32,,0,,0,,0,,T
 threads,2026-12-25-talk-microwave,28,,0,,6,,0,,T
+threads,2026-12-26-finger-tongs,19,,0,,0,,0,,B
+threads,2026-12-26-talk-freezer,6,,0,,0,,0,,T
 threads,2026-12-26-talk-snack-hand,3,,0,,0,,0,,T
+threads,2026-12-27-talk-ice,4,,0,,0,,0,,T
 yt,2026-12-09-dashi-pack,1079,,3,1,,,,,
 yt,2026-12-10-electric-chopper,785,,4,1,,,,,
 yt,2026-12-11-egg-steamer,1221,,8,1,,,,,
@@ -76,7 +80,7 @@ yt,2026-12-12-ladle-holder,763,,1,1,,,,,
 yt,2026-12-13-sink-strainer,1233,,5,1,,,,,
 yt,2026-12-14-microwave-cooker,1322,,1,1,,,,,
 yt,2026-12-14-spice-jar-set,629,,1,1,,,,,
-yt,2026-12-16-kitchen-scale,249,,1,1,,,,,
+yt,2026-12-16-kitchen-scale,251,,1,1,,,,,
 yt,2026-12-16-sink-splash-guard,1014,,0,1,,,,,
 yt,2026-12-16-sponge-shelf,1024,,1,1,,,,,
 yt,2026-12-17-multi-steamer,1193,,3,1,,,,,
@@ -84,7 +88,8 @@ yt,2026-12-17-rice-freezer-container,1029,,5,1,,,,,
 yt,2026-12-18-towel-holder,1015,,6,1,,,,,
 yt,2026-12-19-oil-spray,0,,0,1,,,,,
 yt,2026-12-20-lid-holder,2,,0,1,,,,,
-yt,2026-12-23-kimchi-container,1065,,6,1,,,,,
-yt,2026-12-23-silicone-spatula,1544,,5,1,,,,,
+yt,2026-12-23-kimchi-container,1066,,6,1,,,,,
+yt,2026-12-23-silicone-spatula,1566,,5,1,,,,,
 yt,2026-12-24-airfryer-paper,47,,1,1,,,,,
-yt,2026-12-25-angry-mama,27,,0,1,,,,,
+yt,2026-12-25-angry-mama,35,,0,1,,,,,
+yt,2026-12-26-finger-tongs,10,,0,1,,,,,
