@@ -1,0 +1,95 @@
+{
+ "note": "모두 Veo 원본 클립 소리. 외부 음원 없음",
+ "fps": 24,
+ "cuts": [
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/croc-a.mp4",
+   "start": 0.2,
+   "dur": 2.7
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/croc-b.mp4",
+   "start": 0.2,
+   "dur": 2.0
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/croc-c.mp4",
+   "start": 0.4,
+   "dur": 2.55
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/croc-c.mp4",
+   "start": 3.2,
+   "dur": 2.3,
+   "crop": [
+    0.05,
+    0.03,
+    0.89
+   ],
+   "zoom": 0.2
+  }
+ ],
+ "story": [
+  {
+   "at": 0,
+   "until": 2.7,
+   "text": "밥 먹는데\n*악어가* 만두를 가져감"
+  },
+  {
+   "at": 2.7,
+   "until": 4.7,
+   "text": "어? *밥까지?*"
+  },
+  {
+   "at": 5.0,
+   "until": 7.25,
+   "text": "*뜨거운 냄비*\n놓을 자리였음"
+  },
+  {
+   "at": 7.25,
+   "until": 9.55,
+   "text": "입으로 꽉 물어 주는\n*악어 냄비 손잡이*"
+  }
+ ],
+ "sfx": [
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/croc-b.mp4",
+   "start": 3.6,
+   "dur": 4.2,
+   "to": 0,
+   "gain": 7,
+   "loop": true,
+   "in": 0.05,
+   "out": 0.15
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/croc-a.mp4",
+   "start": 4.0,
+   "dur": 1.35,
+   "to": 0.45,
+   "gain": 19,
+   "af": "highpass=f=450,highpass=f=450",
+   "in": 0.2,
+   "out": 0.35
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/croc-b.mp4",
+   "start": 1.42,
+   "dur": 0.8,
+   "to": 3.4,
+   "gain": 21,
+   "af": "highpass=f=450,highpass=f=450",
+   "in": 0.08,
+   "out": 0.3
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/croc-c.mp4",
+   "start": 2.0,
+   "dur": 1.1,
+   "to": 6.3,
+   "gain": 0,
+   "in": 0.005,
+   "out": 0.4
+  }
+ ]
+}
