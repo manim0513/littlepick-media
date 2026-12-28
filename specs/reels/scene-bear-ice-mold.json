@@ -1,8 +1,8 @@
 {
  "cuts": [
-  {"clip": "/tmp/claude-0/flow/ice-bath-pour-snd.mp4", "start": 2.75, "dur": 3.7, "caption": "반신욕 중인 곰", "at": 0.6, "gain": 17, "crop": [0.01, 0.16, 0.79]},
-  {"clip": "/tmp/claude-0/flow/ice-bath-snd.mp4", "start": 0.1, "dur": 3.0, "caption": "", "gain": 17, "crop": [0.01, 0.04, 0.93]},
-  {"clip": "/tmp/claude-0/flow/ice-bath-snd.mp4", "start": 4.365, "dur": 1.6, "caption": "", "gain": 17, "crop": [0.01, 0.04, 0.93]},
-  {"clip": "/tmp/claude-0/flow/ice-bath-snd.mp4", "start": 5.97, "dur": 2.0, "caption": "물 빠짐", "gain": 19, "crop": [0.1, 0.3, 0.7]}
+  {"clip": "/tmp/claude-0/flow/ice-bath-pour2-fix.mp4", "start": 3.0, "dur": 4.0, "caption": "반신욕 중인 곰", "at": 0.6, "gain": 9, "crop": [0.01, 0.04, 0.93]},
+  {"clip": "/tmp/claude-0/flow/ice-bath-snd.mp4", "start": 0.0, "dur": 3.05, "caption": "", "gain": 17, "crop": [0.01, 0.04, 0.93]},
+  {"clip": "/tmp/claude-0/flow/ice-bath-snd.mp4", "start": 4.365, "dur": 1.1, "caption": "", "gain": 17, "crop": [0.01, 0.04, 0.93]},
+  {"clip": "/tmp/claude-0/flow/ice-bath-snd.mp4", "start": 5.47, "dur": 1.9, "caption": "물 빠짐", "gain": 19, "crop": [0.1, 0.3, 0.7]}
  ]
 }
