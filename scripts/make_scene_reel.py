@@ -6,12 +6,13 @@ spec 예시:
 {"cuts": [
   {"clip": "/path/a.mp4", "start": 0.3, "dur": 3.7, "caption": "손에 과자 가루 안 묻히는 집게", "gain": 10},
   {"clip": "/path/b.mp4", "start": 4.1, "dur": 3.8, "crop": [0, 0, 0.9], "caption": "바지는 못 지켜 줌", "at": 2.4, "y": 1160, "gain": 12}
-]}
+], "sounds": [{"file": "/path/tap.wav", "at": 5.0, "gain": 0}]}
 crop = [왼쪽, 위, 비율] (원본 대비 0~1), at = 자막이 나오는 시각(컷 안 초), until = 자막이 사라지는 시각(컷 안 초, 없으면 끝까지), y = 자막 위치(px), gain = 소리 크기(dB).
-선택 옵션(없으면 예전과 똑같이 동작):
+sounds = 동작에 맞춰 얹는 효과음(생략 가능), at = 완성 영상 기준 초. 완성본 소리는 마지막에 TARGET_LUFS 로 맞춤.
+선택 옵션:
 - 컷: speed = 재생 배속(기본 1). start 는 원본 시각, dur 는 완성본에서의 길이. cx = 자막 가운데 가로 위치(px, 기본 540).
-- 맨 위: "grade": false = 색 빼기·잡음을 넣지 않음, "fps": 24 = 프레임 수(기본 30, Veo 원본은 24).
-- 맨 위: "sfx" = 컷 소리 대신 쓸 소리 목록. {"clip", "start", "dur", "to"(완성본 시각), "gain", "in", "out"(페이드 초), "af"(ffmpeg 소리 필터), "loop": true(실내음처럼 끝까지 반복)}
+- 맨 위: "fps": 24 = 프레임 수(기본 30, Veo 원본은 24).
+- 맨 위: "sfx" = 컷 소리를 모두 빼고 대신 쓸 소리 목록(sounds 와 함께 쓰지 않음). {"clip", "start", "dur", "to"(완성본 시각), "gain", "in", "out"(페이드 초), "af"(ffmpeg 소리 필터), "loop": true(실내음처럼 끝까지 반복)}
   "lufs": -16 = sfx 를 섞은 뒤 맞출 전체 크기.
 """
 import json, os, re, subprocess, sys, tempfile
@@ -23,6 +24,8 @@ TOP_Y = 365  # 쇼츠 전용 파일의 대가성 표시(위쪽)를 피한 기본
 # 쇼츠 전용 파일(make_yt_end.py)이 글자를 얹는 높이: 대가성 표시, 끝 2초 번호 자막
 YT_TOP = (265, 345)
 YT_END = (1262, 1365)
+TARGET_LUFS = -16
+MAX_BOOST = 12  # 이보다 더 키워야 하면 원본이 거의 무음이라 잡음만 커짐
 
 
 def box(y):
@@ -51,8 +54,8 @@ def check(cuts):
     """막지는 않고 룰북에서 벗어난 점을 알려 줌."""
     notes = []
     total = sum(c["dur"] for c in cuts)
-    if not 10 <= total <= 15:
-        notes.append(f"길이 {total:.1f}초 (기본 10~15초)")
+    if not 7 <= total <= 10:
+        notes.append(f"길이 {total:.1f}초 (기본 7~10초)")
     if sum(1 for c in cuts if c.get("caption")) > 4:
         notes.append("자막이 4개를 넘음")
     t = 0
@@ -111,11 +114,38 @@ def mix(video, sfx, lufs, out, tmp):
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
 
 
+def loudness(path):
+    log = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", path, "-map", "0:a", "-af", "ebur128",
+                          "-f", "null", "-"], capture_output=True, text=True, check=True).stderr
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", log)[-1])
+
+
+def finish_audio(src, sounds, tmp, out):
+    """효과음을 얹고 전체 소리 크기를 맞춤. 화면은 다시 압축하지 않음."""
+    mixed = f"{tmp}/mixed.mov"
+    cmd, chains, labels = ["ffmpeg", "-v", "error", "-y", "-i", src], "", "[0:a]"
+    for i, s in enumerate(sounds, 1):
+        cmd += ["-i", s["file"]]
+        ms = int(s["at"] * 1000)
+        chains += (f"[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={s.get('gain', 0)}dB,"
+                   f"adelay={ms}:all=1[s{i}];")
+        labels += f"[s{i}]"
+    chains += f"{labels}amix=inputs={len(sounds) + 1}:duration=first:normalize=0[a]"
+    subprocess.run(cmd + ["-filter_complex", chains, "-map", "0:v", "-map", "[a]", "-c:v", "copy",
+                          "-c:a", "pcm_f32le", mixed], check=True)
+    need = TARGET_LUFS - loudness(mixed)
+    if need > MAX_BOOST:
+        print(f"주의: 소리가 너무 작아 {need:.0f}dB 를 키워야 함. {MAX_BOOST}dB 만 키웠으니 효과음을 넣으세요")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mixed, "-map", "0:v", "-map", "0:a", "-c:v", "copy",
+                    "-af", f"volume={min(need, MAX_BOOST):.2f}dB,alimiter=limit=0.84:level=false",
+                    "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", out], check=True)
+    print(f"소리 {loudness(out):.1f} LUFS (목표 {TARGET_LUFS})")
+
+
 def main():
     spec_path, out = sys.argv[1], sys.argv[2]
     spec = json.load(open(spec_path))
     cuts, fps = spec["cuts"], spec.get("fps", 30)
-    grade = ",eq=saturation=0.86:contrast=0.97,noise=alls=5:allf=t" if spec.get("grade", True) else ""
     for n in check(cuts):
         print("주의:", n)
     with tempfile.TemporaryDirectory() as tmp:
@@ -127,7 +157,7 @@ def main():
             speed = c.get("speed", 1)
             pts, tempo = (f"setpts=(PTS-STARTPTS)/{speed},", f"atempo={speed},") if speed != 1 else ("", "")
             vf = (f"[0:v]{pts}crop=iw*{r}:ih*{r}:iw*{x}:ih*{y},scale={W}:{H}:force_original_aspect_ratio=increase,"
-                  f"crop={W}:{H},fps={fps}{grade}[v];"
+                  f"crop={W}:{H},fps={fps}[v];"
                   f"[v][1:v]overlay=0:0:enable='between(t,{c.get('at', 0)},{c.get('until', 99)})'[o];"
                   f"[0:a:0]{tempo}volume={c.get('gain', 10)}dB,alimiter=limit=0.7:level=false,"
                   f"afade=t=in:d=0.04,aresample=48000[a]")
@@ -140,11 +170,13 @@ def main():
         listing = f"{tmp}/list.txt"
         with open(listing, "w") as f:
             f.writelines(f"file '{p}'\n" for p in parts)
+        joined = f"{tmp}/joined.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", listing,
-                        "-c", "copy", "-movflags", "+faststart", out if not spec.get("sfx") else f"{tmp}/all.mp4"],
-                       check=True)
+                        "-c", "copy", joined], check=True)
         if spec.get("sfx"):
-            mix(f"{tmp}/all.mp4", spec["sfx"], spec.get("lufs", -16), out, tmp)
+            mix(joined, spec["sfx"], spec.get("lufs", TARGET_LUFS), out, tmp)
+        else:
+            finish_audio(joined, spec.get("sounds", []), tmp, out)
     print(out)
 
 
