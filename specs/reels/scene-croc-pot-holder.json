@@ -1,0 +1,23 @@
+{
+ "sound_source": "모두 이 영상의 Veo 원본 클립 소리(접시 끌림 a, 그릇 끌림 b, 냄비 턱 c, 실내음 b). 외부 음원 없음",
+ "grade": false,
+ "fps": 24,
+ "lufs": -16,
+ "cuts": [
+  {"clip": "/tmp/claude-0/flow/croc-a.mp4", "start": 0.2, "dur": 2.5, "crop": [0.01, 0.01, 0.98], "caption": "만두를 뺏어 가는 악어", "y": 365, "cx": 440},
+  {"clip": "/tmp/claude-0/flow/croc-b.mp4", "start": 0.25, "dur": 0.5, "crop": [0.01, 0.01, 0.98], "caption": "밥도 가져감", "y": 365, "cx": 440},
+  {"clip": "/tmp/claude-0/flow/croc-b.mp4", "start": 0.75, "dur": 0.375, "speed": 2, "crop": [0.01, 0.01, 0.98], "caption": "밥도 가져감", "y": 365, "cx": 440},
+  {"clip": "/tmp/claude-0/flow/croc-b.mp4", "start": 1.5, "dur": 0.16667, "speed": 5, "crop": [0.01, 0.01, 0.98], "caption": "밥도 가져감", "y": 365, "cx": 440},
+  {"clip": "/tmp/claude-0/flow/croc-b.mp4", "start": 2.3334, "dur": 1.0, "crop": [0.01, 0.01, 0.98], "caption": "밥도 가져감", "y": 365, "cx": 440},
+  {"clip": "/tmp/claude-0/flow/croc-c.mp4", "start": 0.875, "dur": 0.70834, "crop": [0.01, 0.01, 0.98]},
+  {"clip": "/tmp/claude-0/flow/croc-c.mp4", "start": 2.0, "dur": 1.08334, "crop": [0.01, 0.01, 0.98], "caption": "냄비 놓을 자리였음", "y": 365, "cx": 440},
+  {"clip": "/tmp/claude-0/flow/croc-c.mp4", "start": 3.375, "dur": 0.91667, "crop": [0.26, 0.2, 0.72], "caption": "냄비 놓을 자리였음", "y": 365, "cx": 440}
+ ],
+ "sfx": [
+  {"clip": "/tmp/claude-0/flow/croc-b.mp4", "start": 3.6, "dur": 4.2, "to": 0, "gain": 7, "loop": true, "in": 0.05, "out": 0.15},
+  {"clip": "/tmp/claude-0/flow/croc-a.mp4", "start": 4.0, "dur": 1.35, "to": 0.45, "gain": 19, "af": "highpass=f=450,highpass=f=450,treble=g=9:f=2500", "in": 0.2, "out": 0.35},
+  {"clip": "/tmp/claude-0/flow/croc-b.mp4", "start": 0.62, "dur": 0.62, "to": 2.85, "gain": 16, "af": "highpass=f=450,highpass=f=450,treble=g=9:f=2500", "in": 0.08, "out": 0.12},
+  {"clip": "/tmp/claude-0/flow/croc-b.mp4", "start": 1.42, "dur": 0.8, "to": 3.56, "gain": 21, "af": "highpass=f=450,highpass=f=450,treble=g=9:f=2500", "in": 0.08, "out": 0.3},
+  {"clip": "/tmp/claude-0/flow/croc-c.mp4", "start": 2.0, "dur": 1.1, "to": 5.25, "gain": 0, "in": 0.005, "out": 0.4}
+ ]
+}
