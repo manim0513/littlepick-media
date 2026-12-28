@@ -1,1 +1,22 @@
-[]
+[
+ {
+  "platform": "threads",
+  "account": "kitchen",
+  "post": "2026-12-27-talk-tool",
+  "kind": "talk",
+  "post_text": "주방에서 제일 자주 쓰는 도구 하나만 꼽으면 뭐야? 없으면 요리 못 하겠다 싶은 거 있잖아?",
+  "reply_to": "18004761719824705",
+  "user": "gonongbu_",
+  "comment": "칼이지 칼 없으면 시작을 못해 ㅎㅎ 🤤 참외농부라 자주 소통하자"
+ },
+ {
+  "platform": "threads",
+  "account": "kitchen",
+  "post": "2026-12-27-talk-tool",
+  "kind": "talk",
+  "post_text": "주방에서 제일 자주 쓰는 도구 하나만 꼽으면 뭐야? 없으면 요리 못 하겠다 싶은 거 있잖아?",
+  "reply_to": "18138813535794432",
+  "user": "hee_ja64",
+  "comment": "가위"
+ }
+]
