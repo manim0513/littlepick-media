@@ -1,6 +1,6 @@
 {
  "ig": {
-  "followers": 1,
+  "followers": 2,
   "posts": [
    {
     "post": "2026-11-27-kids-padding-boots",
@@ -453,7 +453,7 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 3863
+    "ig_reels_avg_watch_time": 3847
    },
    {
     "post": "2026-12-19-tub-suction-mat",
@@ -532,15 +532,15 @@
     "media_id": "18020677392004836",
     "likes": 0,
     "comments": 0,
-    "views": 115,
-    "reach": 105,
+    "views": 119,
+    "reach": 106,
     "saved": 0,
     "shares": 1,
     "total_interactions": 1,
-    "ig_reels_avg_watch_time": 3394
+    "ig_reels_avg_watch_time": 3619
    }
   ],
-  "at_kst": "2026-12-27 10:23"
+  "at_kst": "2026-12-28 11:01"
  },
  "threads": {
   "followers": 7,
@@ -608,7 +608,7 @@
    {
     "post": "2026-11-29-humidifier",
     "style": null,
-    "views": 59,
+    "views": 64,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -638,7 +638,7 @@
    {
     "post": "2026-12-01-kids-balaclava",
     "style": "C",
-    "views": 46,
+    "views": 48,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -678,7 +678,7 @@
    {
     "post": "2026-12-02-stroller-footmuff",
     "style": "B",
-    "views": 45,
+    "views": 46,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -748,7 +748,7 @@
    {
     "post": "2026-12-06-kids-camera",
     "style": "B",
-    "views": 97,
+    "views": 98,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -888,7 +888,7 @@
    {
     "post": "2026-12-11-xmas-photozone",
     "style": "A",
-    "views": 13,
+    "views": 14,
     "likes": 0,
     "replies": 2,
     "reposts": 0,
@@ -908,7 +908,7 @@
    {
     "post": "2026-12-12-padding-boots",
     "style": "C",
-    "views": 7,
+    "views": 8,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -1038,7 +1038,7 @@
    {
     "post": "2026-12-17-talk-bath-time",
     "style": "T",
-    "views": 20,
+    "views": 21,
     "likes": 0,
     "replies": 3,
     "reposts": 0,
@@ -1138,7 +1138,7 @@
    {
     "post": "2026-12-21-talk-tv-time",
     "style": "T",
-    "views": 15,
+    "views": 16,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -1158,7 +1158,7 @@
    {
     "post": "2026-12-22-talk-bath-toy",
     "style": "T",
-    "views": 25,
+    "views": 26,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -1178,7 +1178,7 @@
    {
     "post": "2026-12-23-drawer-lock",
     "style": "C",
-    "views": 13,
+    "views": 14,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -1278,7 +1278,7 @@
    {
     "post": "2026-12-26-bee-head-cushion",
     "style": "B",
-    "views": 18,
+    "views": 21,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -1288,7 +1288,7 @@
    {
     "post": "2026-12-26-talk-bump",
     "style": "T",
-    "views": 85,
+    "views": 86,
     "likes": 0,
     "replies": 3,
     "reposts": 0,
@@ -1304,9 +1304,29 @@
     "reposts": 0,
     "quotes": 0,
     "shares": 0
+   },
+   {
+    "post": "2026-12-27-talk-handwash",
+    "style": "T",
+    "views": 9,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-27-talk-snack",
+    "style": "T",
+    "views": 69,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
    }
   ],
-  "at_kst": "2026-12-27 10:24"
+  "at_kst": "2026-12-28 11:02"
  },
  "yt": {
   "posts": [
@@ -1497,7 +1517,7 @@
    {
     "post": "2026-12-12-padding-boots",
     "video_id": "bfzszh4BBUU",
-    "views": 492,
+    "views": 493,
     "likes": 4,
     "comments": 1,
     "privacy": "public"
@@ -1553,7 +1573,7 @@
    {
     "post": "2026-12-17-booster-cushion",
     "video_id": "FSlzoGcv2co",
-    "views": 1015,
+    "views": 1017,
     "likes": 4,
     "comments": 1,
     "privacy": "public"
@@ -1601,7 +1621,7 @@
    {
     "post": "2026-12-23-kids-lip-balm",
     "video_id": "2M1t_o2E35E",
-    "views": 8,
+    "views": 9,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -1617,7 +1637,7 @@
    {
     "post": "2026-12-25-rabbit-curry-mold",
     "video_id": "11VCFhK4DXs",
-    "views": 3,
+    "views": 6,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -1627,10 +1647,10 @@
     "video_id": "XPc7rWOxmYs",
     "views": 0,
     "likes": 0,
-    "comments": 0,
+    "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-27 10:23"
+  "at_kst": "2026-12-28 11:01"
  }
 }

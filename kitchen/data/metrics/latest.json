@@ -168,7 +168,7 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 4412
+    "ig_reels_avg_watch_time": 4391
    },
    {
     "post": "2026-12-18-towel-holder",
@@ -264,10 +264,10 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 3519
+    "ig_reels_avg_watch_time": 3502
    }
   ],
-  "at_kst": "2026-12-27 10:24"
+  "at_kst": "2026-12-28 11:03"
  },
  "threads": {
   "followers": 0,
@@ -395,7 +395,7 @@
    {
     "post": "2026-12-14-spice-jar-set",
     "style": "A",
-    "views": 43,
+    "views": 45,
     "likes": 0,
     "replies": 2,
     "reposts": 0,
@@ -705,7 +705,7 @@
    {
     "post": "2026-12-25-angry-mama",
     "style": "E",
-    "views": 21,
+    "views": 22,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -735,7 +735,7 @@
    {
     "post": "2026-12-26-finger-tongs",
     "style": "B",
-    "views": 19,
+    "views": 24,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -771,9 +771,29 @@
     "reposts": 0,
     "quotes": 0,
     "shares": 0
+   },
+   {
+    "post": "2026-12-27-talk-tool",
+    "style": "T",
+    "views": 13,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-28-talk-winter-ice",
+    "style": "T",
+    "views": 3,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
    }
   ],
-  "at_kst": "2026-12-27 10:24"
+  "at_kst": "2026-12-28 11:03"
  },
  "yt": {
   "posts": [
@@ -836,7 +856,7 @@
    {
     "post": "2026-12-14-microwave-cooker",
     "video_id": "C65_aL_vStQ",
-    "views": 1322,
+    "views": 1324,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -852,7 +872,7 @@
    {
     "post": "2026-12-16-kitchen-scale",
     "video_id": "1aYgJc5D7UQ",
-    "views": 251,
+    "views": 254,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -916,7 +936,7 @@
    {
     "post": "2026-12-23-kimchi-container",
     "video_id": "vYJiUOZ0Q2Q",
-    "views": 1066,
+    "views": 1068,
     "likes": 6,
     "comments": 1,
     "privacy": "public"
@@ -924,8 +944,8 @@
    {
     "post": "2026-12-23-silicone-spatula",
     "video_id": "pAMlkxukV9s",
-    "views": 1566,
-    "likes": 5,
+    "views": 1579,
+    "likes": 6,
     "comments": 1,
     "privacy": "public"
    },
@@ -940,7 +960,7 @@
    {
     "post": "2026-12-25-angry-mama",
     "video_id": "iMuE2XqcQsg",
-    "views": 35,
+    "views": 39,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -948,12 +968,12 @@
    {
     "post": "2026-12-26-finger-tongs",
     "video_id": "jm8LuEmRgYk",
-    "views": 10,
+    "views": 47,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-27 10:24"
+  "at_kst": "2026-12-28 11:03"
  }
 }
