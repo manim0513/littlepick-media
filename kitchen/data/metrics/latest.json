@@ -192,7 +192,7 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 4537
+    "ig_reels_avg_watch_time": 4502
    },
    {
     "post": "2026-12-20-lid-holder",
@@ -264,10 +264,22 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 3502
+    "ig_reels_avg_watch_time": 3516
+   },
+   {
+    "post": "2026-12-29-croc-pot-holder",
+    "media_id": "18140079190756084",
+    "likes": 0,
+    "comments": 0,
+    "views": 117,
+    "reach": 107,
+    "saved": 0,
+    "shares": 0,
+    "total_interactions": 0,
+    "ig_reels_avg_watch_time": 3211
    }
   ],
-  "at_kst": "2026-12-29 13:13"
+  "at_kst": "2026-12-30 08:56"
  },
  "threads": {
   "followers": 0,
@@ -395,7 +407,7 @@
    {
     "post": "2026-12-14-spice-jar-set",
     "style": "A",
-    "views": 46,
+    "views": 47,
     "likes": 0,
     "replies": 2,
     "reposts": 0,
@@ -445,7 +457,7 @@
    {
     "post": "2026-12-16-talk-dish-time",
     "style": "T",
-    "views": 27,
+    "views": 28,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -485,7 +497,7 @@
    {
     "post": "2026-12-17-talk-knife",
     "style": "T",
-    "views": 5,
+    "views": 7,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -803,7 +815,37 @@
     "shares": 0
    },
    {
+    "post": "2026-12-29-croc-pot-holder",
+    "style": "C",
+    "views": 17,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
     "post": "2026-12-29-talk-hot-pot",
+    "style": "T",
+    "views": 1,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-29-talk-tteokguk",
+    "style": "T",
+    "views": 136,
+    "likes": 0,
+    "replies": 12,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-30-talk-egg-crack",
     "style": "T",
     "views": 0,
     "likes": 0,
@@ -813,7 +855,7 @@
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-29 13:13"
+  "at_kst": "2026-12-30 08:56"
  },
  "yt": {
   "posts": [
@@ -844,7 +886,7 @@
    {
     "post": "2026-12-11-magnet-slicer",
     "video_id": "3N1VjdY55Bw",
-    "views": 1011,
+    "views": 1012,
     "likes": 3,
     "comments": 1,
     "privacy": "public"
@@ -876,7 +918,7 @@
    {
     "post": "2026-12-14-microwave-cooker",
     "video_id": "C65_aL_vStQ",
-    "views": 1327,
+    "views": 1331,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -956,7 +998,7 @@
    {
     "post": "2026-12-23-kimchi-container",
     "video_id": "vYJiUOZ0Q2Q",
-    "views": 1070,
+    "views": 1071,
     "likes": 6,
     "comments": 1,
     "privacy": "public"
@@ -964,7 +1006,7 @@
    {
     "post": "2026-12-23-silicone-spatula",
     "video_id": "pAMlkxukV9s",
-    "views": 1591,
+    "views": 1593,
     "likes": 6,
     "comments": 1,
     "privacy": "public"
@@ -992,8 +1034,16 @@
     "likes": 0,
     "comments": 1,
     "privacy": "public"
+   },
+   {
+    "post": "2026-12-29-croc-pot-holder",
+    "video_id": "RXsTW3FENwU",
+    "views": 5,
+    "likes": 0,
+    "comments": 1,
+    "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-29 13:13"
+  "at_kst": "2026-12-30 08:56"
  }
 }

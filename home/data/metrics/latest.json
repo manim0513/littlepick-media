@@ -264,10 +264,10 @@
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 3535
+    "ig_reels_avg_watch_time": 3519
    }
   ],
-  "at_kst": "2026-12-29 13:14"
+  "at_kst": "2026-12-30 08:57"
  },
  "threads": {
   "followers": 0,
@@ -775,7 +775,17 @@
    {
     "post": "2026-12-28-talk-throwaway",
     "style": "T",
-    "views": 7,
+    "views": 10,
+    "likes": 0,
+    "replies": 3,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
+    "post": "2026-12-29-talk-routine",
+    "style": "T",
+    "views": 1,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -793,7 +803,7 @@
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-29 13:14"
+  "at_kst": "2026-12-30 08:57"
  },
  "yt": {
   "posts": [
@@ -840,7 +850,7 @@
    {
     "post": "2026-12-12-dryer-sheet",
     "video_id": "9JSYMWvBYX8",
-    "views": 93,
+    "views": 94,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -880,7 +890,7 @@
    {
     "post": "2026-12-16-entrance-mat",
     "video_id": "wzQnB_m6dFU",
-    "views": 651,
+    "views": 652,
     "likes": 1,
     "comments": 1,
     "privacy": "public"
@@ -974,6 +984,6 @@
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-29 13:14"
+  "at_kst": "2026-12-30 08:57"
  }
 }

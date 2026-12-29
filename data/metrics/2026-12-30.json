@@ -552,7 +552,7 @@
     "ig_reels_avg_watch_time": 2808
    }
   ],
-  "at_kst": "2026-12-30 08:44"
+  "at_kst": "2026-12-30 08:56"
  },
  "threads": {
   "followers": 7,
@@ -1388,7 +1388,7 @@
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-30 08:44"
+  "at_kst": "2026-12-30 08:56"
  },
  "yt": {
   "posts": [
@@ -1651,7 +1651,7 @@
    {
     "post": "2026-12-18-corner-guard",
     "video_id": "Q2vYXHugYWs",
-    "views": 649,
+    "views": 650,
     "likes": 3,
     "comments": 1,
     "privacy": "public"
@@ -1667,7 +1667,7 @@
    {
     "post": "2026-12-20-art-apron",
     "video_id": "sdVL_Ly0WYM",
-    "views": 12,
+    "views": 16,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -1683,7 +1683,7 @@
    {
     "post": "2026-12-23-kids-lip-balm",
     "video_id": "2M1t_o2E35E",
-    "views": 13,
+    "views": 16,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -1715,12 +1715,12 @@
    {
     "post": "2026-12-28-cat-paw-soap",
     "video_id": "IA1RJOTfd7c",
-    "views": 1125,
+    "views": 1157,
     "likes": 8,
-    "comments": 0,
+    "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2026-12-29 13:12"
+  "at_kst": "2026-12-30 08:56"
  }
 }
