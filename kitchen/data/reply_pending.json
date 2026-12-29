@@ -1,1 +1,32 @@
-[]
+[
+ {
+  "platform": "threads",
+  "account": "kitchen",
+  "post": "2026-12-29-talk-tteokguk",
+  "kind": "talk",
+  "post_text": "떡국 육수는 뭐로 내? 사골? 멸치? 소고기? 집마다 다 다르던데 너네 집은 어때?",
+  "reply_to": "18175444786473313",
+  "user": "dove_han1",
+  "comment": "고기고명 있을땐 사골육수.. 고명 없거나 키타 다른 굴같은거랑 끓일땐 멸치육수."
+ },
+ {
+  "platform": "threads",
+  "account": "kitchen",
+  "post": "2026-12-29-talk-tteokguk",
+  "kind": "talk",
+  "post_text": "떡국 육수는 뭐로 내? 사골? 멸치? 소고기? 집마다 다 다르던데 너네 집은 어때?",
+  "reply_to": "18133062719515112",
+  "user": "janelovesjesus",
+  "comment": "코코코인 육수 좋아…"
+ },
+ {
+  "platform": "threads",
+  "account": "kitchen",
+  "post": "2026-12-29-talk-tteokguk",
+  "kind": "talk",
+  "post_text": "떡국 육수는 뭐로 내? 사골? 멸치? 소고기? 집마다 다 다르던데 너네 집은 어때?",
+  "reply_to": "18114418741907644",
+  "user": "pacarnya96",
+  "comment": "한톨육수 쓰는데! 맛있어!!"
+ }
+]
