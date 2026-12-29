@@ -544,15 +544,15 @@
     "media_id": "18045649391847990",
     "likes": 0,
     "comments": 0,
-    "views": 69,
-    "reach": 60,
+    "views": 73,
+    "reach": 64,
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 2857
+    "ig_reels_avg_watch_time": 2808
    }
   ],
-  "at_kst": "2026-12-29 13:12"
+  "at_kst": "2026-12-30 08:44"
  },
  "threads": {
   "followers": 7,
@@ -740,7 +740,7 @@
    {
     "post": "2026-12-05-xmas-magnet-tile",
     "style": "C",
-    "views": 14,
+    "views": 15,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -1050,7 +1050,7 @@
    {
     "post": "2026-12-17-talk-bath-time",
     "style": "T",
-    "views": 21,
+    "views": 22,
     "likes": 0,
     "replies": 3,
     "reposts": 0,
@@ -1170,7 +1170,7 @@
    {
     "post": "2026-12-22-talk-bath-toy",
     "style": "T",
-    "views": 30,
+    "views": 32,
     "likes": 0,
     "replies": 2,
     "reposts": 0,
@@ -1180,7 +1180,7 @@
    {
     "post": "2026-12-22-talk-winter-cloth",
     "style": "T",
-    "views": 35,
+    "views": 36,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -1230,7 +1230,7 @@
    {
     "post": "2026-12-24-nonslip-cup",
     "style": "A",
-    "views": 25,
+    "views": 26,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -1300,7 +1300,7 @@
    {
     "post": "2026-12-26-talk-bump",
     "style": "T",
-    "views": 87,
+    "views": 88,
     "likes": 0,
     "replies": 3,
     "reposts": 0,
@@ -1340,7 +1340,7 @@
    {
     "post": "2026-12-28-cat-paw-soap",
     "style": "C",
-    "views": 11,
+    "views": 13,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -1350,7 +1350,7 @@
    {
     "post": "2026-12-28-talk-small-clothes",
     "style": "T",
-    "views": 39,
+    "views": 42,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -1368,9 +1368,19 @@
     "shares": 0
    },
    {
+    "post": "2026-12-29-talk-photo",
+    "style": "T",
+    "views": 4,
+    "likes": 0,
+    "replies": 0,
+    "reposts": 0,
+    "quotes": 0,
+    "shares": 0
+   },
+   {
     "post": "2026-12-29-talk-sink",
     "style": "T",
-    "views": 6,
+    "views": 8,
     "likes": 0,
     "replies": 0,
     "reposts": 0,
@@ -1378,7 +1388,7 @@
     "shares": 0
    }
   ],
-  "at_kst": "2026-12-29 13:13"
+  "at_kst": "2026-12-30 08:44"
  },
  "yt": {
   "posts": [
