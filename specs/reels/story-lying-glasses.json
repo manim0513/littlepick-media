@@ -1,0 +1,116 @@
+{
+ "note": "소리는 모두 Veo 클립의 패드·움직임 소리와 실내음, 외부 음원 없음. -clean = TV 속 뜻 없는 글자 무늬를 지운 것. glasses-c.mp4 는 고양이가 몸을 낮춰 TV가 보여서 안 씀",
+ "fps": 24,
+ "cuts": [
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/glasses-a.mp4",
+   "start": 0.3,
+   "dur": 3.5
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/glasses-b-clean.mp4",
+   "start": 3.4,
+   "dur": 2.25
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/glasses-c2-clean.mp4",
+   "start": 0.5,
+   "dur": 2.75
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/glasses-c2-clean.mp4",
+   "start": 5.9,
+   "dur": 1.4,
+   "crop": [
+    0.05,
+    0.05,
+    0.94
+   ]
+  }
+ ],
+ "story": [
+  {
+   "at": 0,
+   "until": 1.75,
+   "text": "누워서 천장 보고\n*게임하는 사람*"
+  },
+  {
+   "at": 1.85,
+   "until": 3.5,
+   "text": "천장에 *뭐 있어?*"
+  },
+  {
+   "at": 3.5,
+   "until": 5.75,
+   "text": "발밑 *TV*를\n보는 중이었음"
+  },
+  {
+   "at": 5.75,
+   "until": 9.9,
+   "text": "*누워서 보는 안경*도\n고양이는 못 피함"
+  }
+ ],
+ "sfx": [
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/glasses-a.mp4",
+   "start": 2.0,
+   "dur": 5.0,
+   "to": 0,
+   "gain": 6,
+   "af": "lowpass=f=700",
+   "loop": true,
+   "in": 0.05,
+   "out": 0.2
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/glasses-a.mp4",
+   "start": 0.3,
+   "dur": 3.5,
+   "to": 0,
+   "gain": 22,
+   "af": "highpass=f=1200,highpass=f=1200,afftdn=nr=12:nf=-60,lowpass=f=8000",
+   "in": 0.01,
+   "out": 0.05
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/glasses-a.mp4",
+   "start": 0.9,
+   "dur": 2.25,
+   "to": 3.5,
+   "gain": 21,
+   "af": "highpass=f=1200,highpass=f=1200,afftdn=nr=12:nf=-60,lowpass=f=8000",
+   "in": 0.03,
+   "out": 0.05
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/glasses-a.mp4",
+   "start": 4.4,
+   "dur": 2.2,
+   "to": 6.3,
+   "gain": 21,
+   "af": "highpass=f=1200,highpass=f=1200,afftdn=nr=12:nf=-60,lowpass=f=8000",
+   "in": 0.05,
+   "out": 0.15
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/glasses-c2-clean.mp4",
+   "start": 0.5,
+   "dur": 2.75,
+   "to": 5.75,
+   "gain": 6,
+   "af": "highpass=f=700,highpass=f=700,afftdn=nr=20:nf=-45,agate=threshold=0.02:ratio=6:attack=5:release=120",
+   "in": 0.05,
+   "out": 0.2
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/glasses-a.mp4",
+   "start": 6.62,
+   "dur": 1.35,
+   "to": 8.55,
+   "gain": 19,
+   "af": "highpass=f=1200,highpass=f=1200,afftdn=nr=12:nf=-60,lowpass=f=8000",
+   "in": 0.03,
+   "out": 0.15
+  }
+ ]
+}
