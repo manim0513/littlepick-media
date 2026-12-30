@@ -1,0 +1,136 @@
+{
+ "note": "소리는 모두 Veo 클립 자체 소리(발 톡, 동전 딸그랑, 끄는 소리), 동전 딸그랑은 직접 만든 합성음(atm-dog-coin.wav)을 겹침, 외부 음원 없음. -clean = 금액 글자 뭉갬을 흐리게 하고, 다이얼 오른쪽(번호판 자리)에 드러난 가짜 무늬를 같은 클립의 강아지 털로 가린 것. a2 1.45~2.6초와 c2 1.0~2.55초는 번호판 자리가 드러나 안 씀. b 1.7초 뒤엔 손에 동전이 다시 생겨 안 씀",
+ "fps": 24,
+ "cuts": [
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/atm-dog-a2-clean.mp4",
+   "start": 0.5,
+   "dur": 0.9167
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/atm-dog-a2-clean.mp4",
+   "start": 2.625,
+   "dur": 1.9583
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/atm-dog-b-clean.mp4",
+   "start": 0.0,
+   "dur": 1.6667
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/atm-dog-b-clean.mp4",
+   "start": 4.95,
+   "dur": 0.8333,
+   "crop": [
+    0.1,
+    0.045,
+    0.82
+   ]
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/atm-dog-c2.mp4",
+   "start": 0.0,
+   "dur": 0.9167
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/atm-dog-c2.mp4",
+   "start": 2.5833,
+   "dur": 2.4167
+  }
+ ],
+ "story": [
+  {
+   "at": 0,
+   "until": 2.875,
+   "text": "저금통에 손만 대면\n*강아지가 막음*"
+  },
+  {
+   "at": 2.875,
+   "until": 5.375,
+   "text": "돈 넣을 땐\n*가만히 보고 있음*"
+  },
+  {
+   "at": 5.375,
+   "until": 8.7,
+   "text": "*금고 모양 저금통*\n경비까지 있음"
+  }
+ ],
+ "sfx": [
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/atm-dog-a2.mp4",
+   "start": 6.05,
+   "dur": 1.85,
+   "to": 0,
+   "gain": 3,
+   "loop": true,
+   "af": "lowpass=f=900",
+   "in": 0.05,
+   "out": 0.1
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/atm-dog-a2.mp4",
+   "start": 1.05,
+   "dur": 0.3,
+   "to": 0.55,
+   "gain": 1,
+   "in": 0.02,
+   "out": 0.06
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/atm-dog-a.mp4",
+   "start": 1.83,
+   "dur": 0.3,
+   "to": 1.06,
+   "gain": 0,
+   "af": "lowpass=f=6000",
+   "in": 0.005,
+   "out": 0.1
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/atm-dog-b.mp4",
+   "start": 1.05,
+   "dur": 0.75,
+   "to": 3.925,
+   "gain": -3,
+   "in": 0.03,
+   "out": 0.15,
+   "af": "highpass=f=500"
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/atm-dog-coin.wav",
+   "start": 0,
+   "dur": 0.85,
+   "to": 4.2,
+   "gain": -4,
+   "in": 0.001,
+   "out": 0.2
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/atm-dog-c2.mp4",
+   "start": 1.37,
+   "dur": 0.35,
+   "to": 5.5,
+   "gain": 9,
+   "in": 0.03,
+   "out": 0.08
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/atm-dog-c.mp4",
+   "start": 1.42,
+   "dur": 0.45,
+   "to": 5.85,
+   "gain": 11,
+   "in": 0.03,
+   "out": 0.1
+  },
+  {
+   "clip": "/mnt/project-files/reels-clips/flow-all/atm-dog-c2.mp4",
+   "start": 2.12,
+   "dur": 0.3,
+   "to": 6.32,
+   "gain": -4,
+   "in": 0.01,
+   "out": 0.1
+  }
+ ]
+}
