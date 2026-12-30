@@ -8,7 +8,7 @@
 
 ## 점검(하루 1번, 노트북 켜져 있을 때)
 1. 최근 14일 영상 id 모으기: `yt/posts/*/result.json`, `kitchen/yt/posts/*/result.json`, `home/yt/posts/*/result.json` 의 `video_id`.
-2. 내장 브라우저로 `https://www.youtube.com/` 아무 페이지를 연 뒤 아래 JS 실행(ids 배열만 바꿈). 결과가 `OFF` 인 영상만 고칩니다.
+2. 내장 브라우저로 `https://www.youtube.com/feed/history` 를 연 뒤(/about/ 은 about.youtube 로 넘어가 전부 OFF 로 잘못 나옴) 아래 JS 실행(ids 배열만 바꿈). 결과가 `OFF` 인 영상만 고칩니다.
 ```js
 const ids=[/* video_id 들 */];const o={};
 for(const v of ids){const h=await fetch('/watch?v='+v).then(r=>r.text());
@@ -39,3 +39,4 @@ const b=[...document.querySelectorAll('#save')].find(e=>e.offsetParent); b.click
 - 2026-12-26: 최근 영상 65개(육아 23·키친 21·홈 21) 점검, 육아 2개(12/24 미끄럼방지 컵, 12/25 토끼 카레 틀) 꺼짐 → 다시 켬, 공개 페이지에서 켜짐 확인.
 - 2026-12-28: 12/13~12/26 영상 48개(채널마다 16개) 점검, 육아 1개(12/26 꿀벌 쿠션) 꺼짐 → 다시 켬, 공개 페이지에서 켜짐 확인.
 - 2026-12-29: 12/15~12/28 영상 40개 점검, 육아 1개(12/28 고양이 발 비누) 꺼짐 → 다시 켬, 공개 페이지에서 켜짐 확인. 아이가 나오지 않는 영상도 육아 채널에서는 꺼질 수 있음.
+- 2026-12-30: 12/16~12/29 영상 41개 점검, 모두 켜짐.
