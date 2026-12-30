@@ -38,7 +38,7 @@ threads,2026-12-14-spice-jar-set,47,,0,,2,,0,,A
 threads,2026-12-14-talk-tool-pick,17,,0,,0,,0,,T
 threads,2026-12-16-kitchen-scale,15,,0,,0,,0,,E
 threads,2026-12-16-sink-splash-guard,20,,0,,0,,0,,A
-threads,2026-12-16-sponge-shelf,22,,0,,3,,0,,C
+threads,2026-12-16-sponge-shelf,22,,1,,3,,0,,C
 threads,2026-12-16-talk-dish-time,28,,0,,0,,0,,T
 threads,2026-12-16-talk-rice-side,142,,1,,3,,0,,T
 threads,2026-12-17-multi-steamer,22,,0,,0,,0,,B
@@ -75,10 +75,10 @@ threads,2026-12-27-talk-ice,4,,0,,0,,0,,T
 threads,2026-12-27-talk-tool,16,,0,,4,,0,,T
 threads,2026-12-28-talk-music,8,,0,,0,,0,,T
 threads,2026-12-28-talk-winter-ice,3,,0,,0,,0,,T
-threads,2026-12-29-croc-pot-holder,17,,0,,0,,0,,C
+threads,2026-12-29-croc-pot-holder,18,,0,,0,,0,,C
 threads,2026-12-29-talk-hot-pot,1,,0,,0,,0,,T
-threads,2026-12-29-talk-tteokguk,136,,0,,12,,0,,T
-threads,2026-12-30-talk-egg-crack,0,,0,,0,,0,,T
+threads,2026-12-29-talk-tteokguk,137,,0,,13,,0,,T
+threads,2026-12-30-talk-egg-crack,22,,0,,0,,0,,T
 yt,2026-12-09-dashi-pack,1079,,3,1,,,,,
 yt,2026-12-10-electric-chopper,785,,4,1,,,,,
 yt,2026-12-11-egg-steamer,1221,,8,1,,,,,
