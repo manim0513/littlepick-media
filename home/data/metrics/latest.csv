@@ -21,6 +21,7 @@ ig,2026-12-23-multitap-box,110,102,0,0,,0,0,3395,
 ig,2026-12-24-hanger-cover,103,97,1,0,,0,0,2572,
 ig,2026-12-25-moai-tissue,113,104,0,0,,0,0,3344,
 ig,2026-12-26-fish-slippers,113,104,0,0,,0,0,3519,
+ig,2026-12-30-lying-glasses,127,108,1,0,,0,0,5009,
 threads,2026-12-09-window-bubble-wrap,2,,0,,0,,0,,E
 threads,2026-12-10-talk-cold-spot,11,,0,,0,,0,,T
 threads,2026-12-11-condensation-tape,2,,0,,0,,0,,A
@@ -74,7 +75,10 @@ threads,2026-12-28-talk-old-book,23,,0,,0,,0,,T
 threads,2026-12-28-talk-throwaway,10,,0,,3,,0,,T
 threads,2026-12-29-talk-routine,1,,0,,0,,0,,T
 threads,2026-12-29-talk-wet-umbrella,0,,0,,0,,0,,T
+threads,2026-12-30-lying-glasses,0,,0,,0,,0,,B
 threads,2026-12-30-talk-lying-tv,0,,0,,0,,0,,T
+threads,2026-12-30-talk-newyear,0,,0,,0,,0,,T
+threads,2026-12-31-talk-drawer,0,,0,,0,,0,,T
 yt,2026-12-09-window-bubble-wrap,2,,0,1,,,,,
 yt,2026-12-10-door-draft-seal,731,,7,1,,,,,
 yt,2026-12-11-condensation-tape,50,,0,1,,,,,
@@ -96,4 +100,5 @@ yt,2026-12-23-magic-block,41,,0,1,,,,,
 yt,2026-12-23-multitap-box,40,,1,1,,,,,
 yt,2026-12-24-hanger-cover,491,,0,1,,,,,
 yt,2026-12-25-moai-tissue,147,,4,1,,,,,
-yt,2026-12-26-fish-slippers,70,,0,1,,,,,
+yt,2026-12-26-fish-slippers,84,,1,1,,,,,
+yt,2026-12-30-lying-glasses,7,,0,1,,,,,
