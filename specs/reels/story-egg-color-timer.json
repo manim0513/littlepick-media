@@ -1,0 +1,28 @@
+{
+ "note": "톡톡 소리는 Veo 클립(eggt-a) 자체 소리, 물 끓는 소리는 클립 b 소리에 직접 만든 물방울 합성음을 겹침, 소매 스치는 소리도 직접 만든 합성음, 외부 음원 없음. eggt-c2.mp4 원본 소리에는 알람·음악이 섞여 있어 쓰지 않음. b2-clean = b2(상품 글자가 멀쩡하지만 물이 거의 멈춤)에 같은 냄비의 b 앞 0.7초 끓는 물을 합친 것. c2-clean = c 앞 0.29초(집는 순간, 이후 투명 바닥이 껍데기로 변해 안 씀)와 c2(가져가기)를 이은 뒤 깜박이는 반짝이를 첫 프레임 상태로 고정. c 3.0~4.7초 = 진짜 달걀을 내미는 부분",
+ "fps": 24,
+ "lufs": -13.8,
+ "cuts": [
+  {"clip": "/mnt/project-files/reels-clips/flow-all/eggt-a.mp4", "start": 4.375, "dur": 1.625, "crop": [0.03, 0.04, 0.92]},
+  {"clip": "/mnt/project-files/reels-clips/flow-all/eggt-a.mp4", "start": 1.5833, "dur": 0.625, "crop": [0.03, 0.04, 0.92]},
+  {"clip": "/mnt/project-files/reels-clips/flow-all/eggt-a.mp4", "start": 2.5, "dur": 1.6667, "crop": [0.08, 0.12, 0.76]},
+  {"clip": "/mnt/project-files/reels-clips/flow-all/eggt-b2-clean.mp4", "start": 0.0, "dur": 2.0833, "crop": [0.07, 0.11, 0.84]},
+  {"clip": "/mnt/project-files/reels-clips/flow-all/eggt-c2-clean.mp4", "start": 0.0, "dur": 2.0},
+  {"clip": "/mnt/project-files/reels-clips/flow-all/eggt-c.mp4", "start": 3.0, "dur": 1.7083}
+ ],
+ "story": [
+  {"at": 0, "until": 2.25, "text": "삶은 달걀 까는데\n*하나만 안 깨짐*"},
+  {"at": 2.25, "until": 3.9167, "text": "더 세게 쳐도\n*멀쩡함*"},
+  {"at": 3.9167, "until": 6.0, "text": "냄비에 달걀이랑\n*같이 넣는 물건*"},
+  {"at": 6.0, "until": 9.8, "text": "달걀 아니고\n*달걀 타이머*"}
+ ],
+ "sfx": [
+  {"clip": "/mnt/project-files/reels-clips/flow-all/eggt-c.mp4", "start": 3.2, "dur": 1.6, "to": 0, "gain": 4, "af": "highpass=f=80,lowpass=f=1500", "loop": true, "in": 0.05, "out": 0.3},
+  {"clip": "/mnt/project-files/reels-clips/flow-all/eggt-a.mp4", "start": 4.375, "dur": 1.625, "to": 0, "gain": 0, "in": 0.005, "out": 0.06},
+  {"clip": "/mnt/project-files/reels-clips/flow-all/eggt-a.mp4", "start": 2.5, "dur": 1.6667, "to": 2.25, "gain": 3, "in": 0.02, "out": 0.08},
+  {"clip": "/mnt/project-files/reels-clips/flow-all/eggt-b.mp4", "start": 4.0, "dur": 2.6, "to": 3.75, "gain": -4, "af": "highpass=f=500,highpass=f=500", "in": 0.2, "out": 0.4},
+  {"clip": "/mnt/project-files/reels-clips/flow-all/eggt-boil.wav", "start": 0, "dur": 2.6, "to": 3.75, "gain": -23, "in": 0.2, "out": 0.4},
+  {"clip": "/mnt/project-files/reels-clips/flow-all/eggt-rustle.wav", "start": 0, "dur": 0.32, "to": 6.45, "gain": -22, "in": 0.01, "out": 0.1},
+  {"clip": "/mnt/project-files/reels-clips/flow-all/eggt-rustle.wav", "start": 0, "dur": 0.32, "to": 8.0, "gain": -26, "in": 0.01, "out": 0.1}
+ ]
+}
