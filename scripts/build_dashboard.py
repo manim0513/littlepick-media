@@ -18,14 +18,14 @@ NOW = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + dateti
 TODAY = NOW.strftime("%Y-%m-%d")
 ACC = json.load(open(f"{REPO}/accounts/accounts.json"))
 ORDER = ["life", "kitchen", "home"]
-SHORT = {"life": "리틀픽", "kitchen": "옛 키친", "home": "옛 홈"}  # 키친·홈은 지난 성과만 보여줌
+SHORT = {"life": "리틀픽", "kitchen": "옛 키친(숨김)", "home": "옛 홈(숨김)"}  # 키친·홈은 지난 성과만 보여줌
 
 # 고정 시간표(KST). kind: reel=영상(인스타·Threads·쇼츠), talk=Threads 대화형 글, job=작업
 SCHEDULE = [  # 2027-01-02 통합: 라이프 계정 하나만 게시(영상 1 + 대화형 2). 18:07 은 옛 계정 영상을 옮기는 동안만
     ("07:07", "all", "job", "성과 수집(인스타·Threads·유튜브 조회·반응)", "매일"),
     ("12:17", "life", "talk", "Threads 대화형 글 1", "매일"),
     ("17:36", "all", "job", "영상 제작(하루 최대 1편, 노트북 켜 두기)", "매일"),
-    ("18:07", "life", "reel", "옛 계정에서 옮기는 영상(Threads·유튜브)", "매일"),
+    ("18:07", "life", "reel", "옛 계정에서 옮기는 영상", "매일"),
     ("21:17", "life", "reel", "오늘 제작 영상", "매일"),
     ("21:17", "life", "talk", "Threads 대화형 글 2", "매일"),
     ("08:43", "all", "job", "주간 성과 분석·수정안 제안", "수요일"),

@@ -130,6 +130,7 @@ def keep_insights(new, old):
 def main():
     args = sys.argv[1:]
     A = accounts.from_args(args)
+    accounts.exit_if_hidden(A)
     only = args[args.index("--only") + 1] if "--only" in args else None
     kst = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=9)
     out_dir = f"{A['root']}/data/metrics"

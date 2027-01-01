@@ -46,6 +46,7 @@ def main(acc=None):
   <i>보기 →</i></a>''')
     moved = ('<p class="sub"><a href="../" style="color:inherit;font-weight:700">새 영상과 전체 상품은 리틀픽 모음에서 볼 수 있어요 →</a></p>'
              if acc.get("moved_to") else "")
+    soc = accounts.get(acc["moved_to"]) if acc.get("moved_to") else acc  # 숨긴 계정 대신 새 계정으로 연결
     page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{acc["page_title"]}</title>
@@ -69,7 +70,7 @@ footer{{margin-top:24px;font-size:13px;color:var(--sub)}}footer a{{color:inherit
 <p class="ad">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
 {moved}
 {chr(10).join(cards)}
-<footer><a href="https://www.instagram.com/{acc["ig_user"]}/">Instagram</a> · <a href="https://www.threads.com/@{acc["threads_user"]}">Threads</a> · <a href="https://www.youtube.com/{acc["youtube"]}">YouTube</a> @{acc["ig_user"]}</footer>
+<footer><a href="https://www.instagram.com/{soc["ig_user"]}/">Instagram</a> · <a href="https://www.threads.com/@{soc["threads_user"]}">Threads</a> · <a href="https://www.youtube.com/{soc["youtube"]}">YouTube</a> @{soc["ig_user"]}</footer>
 </main></body></html>'''
     open(f"{ROOT}/index.html", "w").write(page)
     print(f"{acc['rel']}index.html: {len(cards)}개")

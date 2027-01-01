@@ -22,10 +22,9 @@ const IG_ID = "17841415991773293"; // @littlepicks.life
 const DEFAULT_VERIFY = "littlepick-dm-verify";
 const PAGES = "https://manim0513.github.io/littlepick-media";
 // 계정별 상품 지도와 토큰(accounts/accounts.json 과 같은 이름). 토큰이 없는 계정은 건너뜀.
+// 키친·홈은 2027-01-02 숨김(인스타 비활성화)이라 뺌. 다시 켜면 두 줄을 되살림(git 기록 참고).
 const ACCOUNTS = [
   { id: "life", map: `${PAGES}/ig/dm_map.json`, token: (env) => env.IG_TOKEN, sender: IG_ID, user: "littlepicks.life" },
-  { id: "kitchen", map: `${PAGES}/kitchen/ig/dm_map.json`, token: (env) => env.IG_TOKEN_KITCHEN, user: "littlepicks.kitchen" },
-  { id: "home", map: `${PAGES}/home/ig/dm_map.json`, token: (env) => env.IG_TOKEN_HOME, user: "littlepicks.home" },
 ];
 const DISCLOSURE = "쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다";
 // DM 보낸 뒤 댓글에 다는 공개 답글(같은 문장 반복을 피하려고 돌려 씀). 링크·광고 문구 없음.

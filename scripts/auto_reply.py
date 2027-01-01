@@ -184,6 +184,7 @@ def yt_send(A, item):
 def main():
     args = sys.argv[1:]
     A = accounts.from_args(args)
+    accounts.exit_if_hidden(A)
     only = args[args.index("--only") + 1] if "--only" in args else None
     kinds = [k for k in ("threads", "yt") if not only or only == k]
     if "threads" in kinds and A["secret"] and not os.environ.get("THREADS_TOKEN"):

@@ -27,6 +27,13 @@ def get(name=None):
     return a
 
 
+def exit_if_hidden(a):
+    """숨긴 계정(accounts.json hidden)은 수집·답글을 하지 않음. 지난 기록은 그대로 둠."""
+    if a.get("hidden"):
+        print(f"[{a['id']}] 숨긴 계정이라 건너뜀")
+        raise SystemExit(0)
+
+
 def from_args(args):
     """--account <이름> 을 읽고 args 에서 뺌."""
     if "--account" in args:
