@@ -1,4 +1,4 @@
-name: 키친·홈 게시
+name: 리틀픽 게시
 # (2026-12-18~ 육아 게시 회차도 여기서: 12:17 대화형+수집, 21:17 영상+대화형. 시크릿 THREADS_TOKEN_LIFE 가 있을 때만)
 
 # 클라우드 세션의 post_both.py --account kitchen|home 이 <계정>/outbox/ 에 게시 요청을 남기고 main 에 push 하면,
@@ -7,8 +7,7 @@ name: 키친·홈 게시
 
 # 정해진 시간에는 <계정>/specs/both/ready/ 맨 앞 영상을 꺼내 게시(클라우드 세션 없이).
 #   (수동 실행 때 보낼 게 없으면 계정별 토큰 점검만: 연결된 계정 이름 출력)
-#   영상은 계정당 저녁 1개: 키친 20:27, 육아 21:17, 홈 22:07 KST
-#   Threads 대화형 글(<계정>/threads/talk/ready/): 키친 08:37·13:47, 홈 09:17·20:27(키친 영상 회차에 같이) KST (scripts/post_talk.py) (GitHub 예약 실행은 몇 분~수십 분 늦을 수 있음)
+#   2027-01-02 통합: 라이프 계정 하나만 게시. 대화형 12:17·21:17, 영상 21:17, 옮기는 영상 18:07(KST)
 on:
   push:
     branches: [main]
@@ -16,9 +15,7 @@ on:
   # 2026-12-10: GitHub 예약(schedule)은 몇 시간씩 늦어 뺌(늦게 돌면 다음 회차 영상을 미리 꺼냄).
   #   2026-12-18~: Cloudflare 워커(worker/littlepick-dm.js scheduled, 정시)가 회차마다 수동 실행(slot=아래 cron 문자열).
   #   (그 전엔 Claude 예약이 돌렸는데 회차마다 사용량이 커서 옮김)
-  #   육아 대화형 12:17 "17 3 * * *" · 영상 21:17 "17 12 * * *"
-  #   키친 영상 20:27 "27 11 * * *" / 홈 영상 22:07 "7 13 * * *" / 키친 대화형 2번째 13:47 "47 4 * * *"
-  #   대화형 글 키친 08:37 "37 23 * * *" · 홈 09:17 "17 0 * * *"
+  #   12:17 "17 3 * * *" · 18:07 "7 9 * * *" · 21:17 "17 12 * * *" · 토큰 점검 08:37 "37 23 * * *"
   workflow_dispatch:
     inputs:
       slot:
@@ -59,15 +56,10 @@ jobs:
           SCHEDULE: ${{ github.event.schedule || inputs.slot }}
         run: |
           case "$SCHEDULE" in
-            "7 2 * * *") echo "키친 11:07 영상 회차는 없앰(영상은 20:27 하루 1개)" ;;
-            "27 11 * * *") r=0; python3 scripts/post_outbox.py --take kitchen || r=1
-                           THREADS_TOKEN="$THREADS_TOKEN_HOME" python3 scripts/post_talk.py --account home || r=1; exit $r ;;  # 홈 대화형 2번째(20:27)
-            # 13:47 은 영상을 꺼내지 않음: 영상은 계정당 저녁 1개(미리 만든 홈 영상이 12/25 낮에 먼저 나간 일)
-            "47 4 * * *") THREADS_TOKEN="$THREADS_TOKEN_KITCHEN" python3 scripts/post_talk.py --account kitchen ;;  # 키친 대화형 2번째(13:47)
-            "7 13 * * *") python3 scripts/post_outbox.py --take home ;;
-            "37 23 * * *"|"37 3 * * *") THREADS_TOKEN="$THREADS_TOKEN_KITCHEN" python3 scripts/post_talk.py --account kitchen
-                           python3 scripts/post_outbox.py --check-all ;;  # 매일 아침 토큰 점검(실패하면 08:37 예약이 알림)
-            "17 0 * * *"|"17 6 * * *") THREADS_TOKEN="$THREADS_TOKEN_HOME" python3 scripts/post_talk.py --account home ;;
+            # 2027-01-02 통합: 키친·홈 게시 회차 없앰(라이프 계정 하나만 게시). 워커 배포 전 옛 시각이 와도 아무것도 안 올림
+            "7 2 * * *"|"27 11 * * *"|"47 4 * * *"|"7 13 * * *"|"17 0 * * *") echo "통합으로 없앤 회차" ;;
+            "37 23 * * *") python3 scripts/post_outbox.py --check-all ;;  # 매일 아침 토큰 점검(키친·홈은 DM 유지용)
+            "7 9 * * *") python3 scripts/post_outbox.py --take life --moved ;;  # 옛 계정에서 옮기는 영상(18:07)
             # 육아(life): THREADS_TOKEN_LIFE 시크릿이 없으면 건너뜀(그동안은 클라우드 세션이 게시)
             "17 3 * * *") test -n "$THREADS_TOKEN_LIFE" || { echo "THREADS_TOKEN_LIFE 없음: 육아 회차 건너뜀"; exit 0; }
                            THREADS_TOKEN="$THREADS_TOKEN_LIFE" python3 scripts/post_talk.py --account life ;;  # 육아 대화형 1번째(12:17). 성과 수집은 metrics.yml(07:07)이 세 계정 모두

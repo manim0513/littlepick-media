@@ -18,23 +18,18 @@ NOW = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + dateti
 TODAY = NOW.strftime("%Y-%m-%d")
 ACC = json.load(open(f"{REPO}/accounts/accounts.json"))
 ORDER = ["life", "kitchen", "home"]
-SHORT = {"life": "육아", "kitchen": "키친", "home": "홈"}
+SHORT = {"life": "리틀픽", "kitchen": "옛 키친", "home": "옛 홈"}  # 키친·홈은 지난 성과만 보여줌
 
 # 고정 시간표(KST). kind: reel=영상(인스타·Threads·쇼츠), talk=Threads 대화형 글, job=작업
-SCHEDULE = [  # 2026-12-17 룰북(#42): 계정당 영상 하루 1개 + Threads 대화형 글 하루 2개
+SCHEDULE = [  # 2027-01-02 통합: 라이프 계정 하나만 게시(영상 1 + 대화형 2). 18:07 은 옛 계정 영상을 옮기는 동안만
     ("07:07", "all", "job", "성과 수집(인스타·Threads·유튜브 조회·반응)", "매일"),
-    ("08:37", "kitchen", "talk", "Threads 대화형 글 1", "매일"),
-    ("09:17", "home", "talk", "Threads 대화형 글 1", "매일"),
     ("12:17", "life", "talk", "Threads 대화형 글 1", "매일"),
-    ("13:47", "kitchen", "talk", "Threads 대화형 글 2", "매일"),
-    ("17:36", "all", "job", "영상 제작(계정당 1개·장면 3개, 노트북 켜 두기)", "매일"),
-    ("20:27", "kitchen", "reel", "오늘 제작 영상", "매일"),
-    ("20:27", "home", "talk", "Threads 대화형 글 2", "매일"),
+    ("17:36", "all", "job", "영상 제작(하루 최대 1편, 노트북 켜 두기)", "매일"),
+    ("18:07", "life", "reel", "옛 계정에서 옮기는 영상", "매일"),
     ("21:17", "life", "reel", "오늘 제작 영상", "매일"),
     ("21:17", "life", "talk", "Threads 대화형 글 2", "매일"),
-    ("22:07", "home", "reel", "오늘 제작 영상", "매일"),
     ("08:43", "all", "job", "주간 성과 분석·수정안 제안", "수요일"),
-    ("10:07", "all", "job", "다음 주 상품 준비(계정당 7개)", "수요일"),
+    ("10:07", "all", "job", "다음 주 상품 준비", "수요일"),
 ]
 
 
@@ -116,9 +111,12 @@ def records(a):
     return reels, talks
 
 
-def ready(a):
+MOVE_SLOT = "18:07"
+
+
+def ready(a, folder="ready"):
     out = []
-    for f in sorted(glob.glob(f"{root(a)}/specs/both/ready/*.json")):
+    for f in sorted(glob.glob(f"{root(a)}/specs/both/{folder}/*.json")):
         s = jl(f, {}); base = os.path.basename(f)[:-5]
         m = re.match(r"(\d{8})-(\d+)-(.+)", base)
         date = f"{m.group(1)[:4]}-{m.group(1)[4:6]}-{m.group(1)[6:]}" if m else ""
@@ -190,12 +188,20 @@ def build_today(a, reels, talks, rq, tq):
         target.update(status="posted", at=hm(r["at"]), slug=r["slug"], name=name_of(a, r["slug"]),
                       links=r["links"], key=r["key"], lk=link_state(r["slug"]))
     talk_today = [x for x in talks if x["date"] == TODAY]
+    moving = ready(a, "moved")
+    move_today = [q for q in moving if q["date"] <= TODAY]
     pend = [x for x in tq if x["date"] <= TODAY]  # 대화형 글이 하루 2개라 슬롯마다 다음 글을 차례로
     for s in sorted(slots, key=lambda s: s["time"]):
         if s.get("status"):
             continue
         past = s["time"] < now
-        if s["kind"] == "reel":
+        if s["kind"] == "reel" and s["time"] == MOVE_SLOT:
+            if move_today:
+                q = move_today.pop(0)
+                s.update(status="missed" if past else "waiting", slug=q["slug"], name=q["name"], ready=True, lk=q["lk"])
+            else:
+                s["status"] = "drop"  # 오늘 옮길 영상이 없으면 편성표에서 뺌
+        elif s["kind"] == "reel":
             if past:
                 s["status"] = "missed" if reels else "none"  # 첫 게시 전 계정은 '오늘 없음'
             elif queue:
@@ -218,7 +224,7 @@ def build_today(a, reels, talks, rq, tq):
                 s.update(status="none", text=f"오늘은 예정 없음 · 다음 글 {later['date'][5:].replace('-', '/')}")
             else:
                 s.update(status="empty", text="대화형 글 대기열이 비어 있어요")
-    return sorted(slots, key=lambda s: s["time"])
+    return sorted([s for s in slots if s.get("status") != "drop"], key=lambda s: s["time"])
 
 
 def ensure_media(slugs_video, slugs_thumb):
