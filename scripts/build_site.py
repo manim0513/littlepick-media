@@ -35,7 +35,8 @@ def main(acc=None):
             cat[slug]["no"] = nxt; nxt += 1
     json.dump(cat, open(f"{ROOT}/data/catalog.json", "w"), ensure_ascii=False, indent=1)
     # 번호 큰 순(= 새로 소개한 순). 같은 상품을 다시 올려도 자리가 바뀌지 않아 번호 순서가 항상 일정함
-    posted = sorted({d[11:] for d in dirs if d[11:] in cat}, key=lambda s: -cat[s]["no"])
+    # "from": 2027-01-02 통합 때 옛 계정(키친·홈)에서 옮겨 온 상품(게시 기록은 옛 계정 폴더에 있음)
+    posted = sorted({d[11:] for d in dirs if d[11:] in cat} | {s for s, c in cat.items() if c.get("from")}, key=lambda s: -cat[s]["no"])
     cards = []
     for s in posted:
         c = cat[s]; thumb = f"thumbs/{s}.jpg" if os.path.exists(f"{ROOT}/thumbs/{s}.jpg") else ""
@@ -43,6 +44,8 @@ def main(acc=None):
   <em class="no">{c["no"]}번</em><img src="{thumb}" alt="" loading="lazy" width="96" height="96">
   <div class="txt"><b>{html.escape(c["name"])}</b><span>{html.escape(c["desc"])}</span></div>
   <i>보기 →</i></a>''')
+    moved = ('<p class="sub"><a href="../" style="color:inherit;font-weight:700">새 영상과 전체 상품은 리틀픽 모음에서 볼 수 있어요 →</a></p>'
+             if acc.get("moved_to") else "")
     page = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{acc["page_title"]}</title>
@@ -64,6 +67,7 @@ footer{{margin-top:24px;font-size:13px;color:var(--sub)}}footer a{{color:inherit
 <h1>{acc["name"]} <em>추천템 모음</em></h1>
 <p class="sub">{acc["page_desc"]} 새로 소개한 순서(번호 큰 순)로 모았어요. 게시물에 적힌 번호로 찾아보세요.</p>
 <p class="ad">이 페이지는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+{moved}
 {chr(10).join(cards)}
 <footer><a href="https://www.instagram.com/{acc["ig_user"]}/">Instagram</a> · <a href="https://www.threads.com/@{acc["threads_user"]}">Threads</a> · <a href="https://www.youtube.com/{acc["youtube"]}">YouTube</a> @{acc["ig_user"]}</footer>
 </main></body></html>'''

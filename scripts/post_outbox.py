@@ -3,6 +3,7 @@
 키친·홈 + 육아(life, 2026-12-18~ 게시 회차를 Actions 로 옮김, 시크릿 THREADS_TOKEN_LIFE·IG_TOKEN·YT_CREDENTIALS).
 육아 요청 파일은 저장소 맨 위 outbox/ 에 둠.
 
+--take <계정> --moved: 통합(2027-01-02) 때 옛 계정에서 옮기는 영상 대기열 specs/both/moved/ 에서 꺼냄.
 --take <계정>: 예약 시간에 <계정>/specs/both/ready/ 의 맨 앞 spec(이름순, <YYYYMMDD>-<n>-<slug>.json)을
   <계정>/specs/both/<slug>.json 으로 옮기고 요청 파일을 만든 뒤 바로 처리. 오늘 날짜보다 미래인 spec 은 꺼내지 않음.
 요청 파일: {"spec": "kitchen/specs/both/<slug>.json", "only": null|"ig"|"threads"|"yt"}
@@ -71,12 +72,12 @@ def check(name, env):
     return ok
 
 
-def take(name):
-    """대기열 맨 앞 spec 을 꺼내 outbox 요청으로 만듦. 꺼낼 게 없으면 False."""
+def take(name, folder="ready"):
+    """대기열(specs/both/<folder>) 맨 앞 spec 을 꺼내 outbox 요청으로 만듦. 꺼낼 게 없으면 False."""
     import datetime
     acc = accounts.get(name)
     kst = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None) + datetime.timedelta(hours=9)
-    ready = sorted(glob.glob(f"{acc['root']}/specs/both/ready/*.json"))
+    ready = sorted(glob.glob(f"{acc['root']}/specs/both/{folder}/*.json"))
     ready = [f for f in ready if os.path.basename(f)[:8] <= f"{kst:%Y%m%d}"]
     if not ready:
         print(f"[{name}] 게시할 영상이 대기열에 없어요"); return False
@@ -106,7 +107,7 @@ def main():
         print("토큰 점검: 모두 정상")
         return
     if "--take" in args:
-        take(args[args.index("--take") + 1])
+        take(args[args.index("--take") + 1], "moved" if "--moved" in args else "ready")
     fails = 0
     for name in ("life", "kitchen", "home"):
         acc = accounts.get(name)

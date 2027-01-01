@@ -11,6 +11,8 @@
 
 쇼츠 댓글(yt)은 꺼져 있어 따로 만들지 않고 page 링크를 씁니다.
 
+2027-01-02 통합: 새 링크는 life 아이디로만 만듭니다. 이미 만든 kitchen·home 링크는 그대로 쓰고, 리포트에서는 합산해서 봅니다.
+
 ## 저장 위치
 - `products/<slug>.json` → `"links": {"ig": "...", "threads": "...", "page": "..."}` (원본)
 - `post_both.py` 가 게시할 때 `<계정>/data/catalog.json` 에 복사. `build_site`(모음 페이지)·`build_dm_map`(DM)은 products 에 링크가 생기면 이미 게시된 상품도 다음 빌드부터 새 링크를 씀.
