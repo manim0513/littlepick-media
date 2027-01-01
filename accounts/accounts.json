@@ -32,7 +32,8 @@
   "page_title": "리틀픽 키친 주방템 모음",
   "page_desc": "스레드·인스타·유튜브에서 소개한 주방템을",
   "secret": "KITCHEN",
-  "moved_to": "life"
+  "moved_to": "life",
+  "hidden": true
  },
  "home": {
   "dir": "home",
@@ -50,6 +51,7 @@
   "page_title": "리틀픽 홈 생활템 모음",
   "page_desc": "스레드·인스타·유튜브에서 소개한 생활·살림템을",
   "secret": "HOME",
-  "moved_to": "life"
+  "moved_to": "life",
+  "hidden": true
  }
 }

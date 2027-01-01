@@ -4,7 +4,7 @@
 육아 요청 파일은 저장소 맨 위 outbox/ 에 둠.
 
 --take <계정> --moved: 통합(2027-01-02) 때 옛 계정에서 옮기는 영상 대기열 specs/both/moved/ 에서 꺼냄.
-  인스타는 옛 릴스에 라이프가 공동 작업자로 들어가 이미 프로필에 보이므로 Threads·유튜브에만 올림.
+  옛 계정을 숨겨 옛 릴스가 안 보이므로 인스타·Threads·유튜브 모두 올림.
 --take <계정>: 예약 시간에 <계정>/specs/both/ready/ 의 맨 앞 spec(이름순, <YYYYMMDD>-<n>-<slug>.json)을
   <계정>/specs/both/<slug>.json 으로 옮기고 요청 파일을 만든 뒤 바로 처리. 오늘 날짜보다 미래인 spec 은 꺼내지 않음.
 요청 파일: {"spec": "kitchen/specs/both/<slug>.json", "only": null|"ig"|"threads"|"yt"}
@@ -17,6 +17,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 import accounts
 
 ROOT = accounts.REPO
+# 숨긴 계정(accounts.json hidden, 2027-01-02 키친·홈)은 게시·토큰 점검에서 뺌
+ACTIVE = [n for n in ("life", "kitchen", "home") if not accounts.get(n).get("hidden")]
 
 
 def secret_env(name):
@@ -87,8 +89,7 @@ def take(name, folder="ready"):
     dst = f"{acc['root']}/specs/both/{slug}.json"
     subprocess.run(["git", "-C", ROOT, "mv", "-f", src, dst], check=True)
     os.makedirs(f"{acc['root']}/outbox", exist_ok=True)
-    only = ["threads", "yt"] if folder == "moved" else None
-    json.dump({"spec": os.path.relpath(dst, ROOT), "only": only},
+    json.dump({"spec": os.path.relpath(dst, ROOT), "only": None},
               open(f"{acc['root']}/outbox/{kst:%Y-%m-%d-%H%M}-{slug}.json", "w"), ensure_ascii=False, indent=1)
     print(f"[{name}] 대기열에서 꺼냄: {os.path.basename(src)}")
     return True
@@ -99,7 +100,7 @@ def main():
     if "--check-all" in args:
         # 매일 아침 토큰 점검: 시크릿이 있는 계정·채널을 조회해서 하나라도 끊겼으면 실패로 끝냄
         bad = []
-        for name in ("life", "kitchen", "home"):
+        for name in ACTIVE:
             env = secret_env(name)
             if env and not check(name, env):
                 bad.append(name)
@@ -111,7 +112,7 @@ def main():
     if "--take" in args:
         take(args[args.index("--take") + 1], "moved" if "--moved" in args else "ready")
     fails = 0
-    for name in ("life", "kitchen", "home"):
+    for name in ACTIVE:
         acc = accounts.get(name)
         boxes = sorted(glob.glob(f"{acc['root']}/outbox/*.json"))
         env = dict(os.environ, LP_ACCOUNT=name)
