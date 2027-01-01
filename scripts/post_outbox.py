@@ -4,6 +4,7 @@
 육아 요청 파일은 저장소 맨 위 outbox/ 에 둠.
 
 --take <계정> --moved: 통합(2027-01-02) 때 옛 계정에서 옮기는 영상 대기열 specs/both/moved/ 에서 꺼냄.
+  인스타는 옛 릴스에 라이프가 공동 작업자로 들어가 이미 프로필에 보이므로 Threads·유튜브에만 올림.
 --take <계정>: 예약 시간에 <계정>/specs/both/ready/ 의 맨 앞 spec(이름순, <YYYYMMDD>-<n>-<slug>.json)을
   <계정>/specs/both/<slug>.json 으로 옮기고 요청 파일을 만든 뒤 바로 처리. 오늘 날짜보다 미래인 spec 은 꺼내지 않음.
 요청 파일: {"spec": "kitchen/specs/both/<slug>.json", "only": null|"ig"|"threads"|"yt"}
@@ -86,7 +87,8 @@ def take(name, folder="ready"):
     dst = f"{acc['root']}/specs/both/{slug}.json"
     subprocess.run(["git", "-C", ROOT, "mv", "-f", src, dst], check=True)
     os.makedirs(f"{acc['root']}/outbox", exist_ok=True)
-    json.dump({"spec": os.path.relpath(dst, ROOT), "only": None},
+    only = ["threads", "yt"] if folder == "moved" else None
+    json.dump({"spec": os.path.relpath(dst, ROOT), "only": only},
               open(f"{acc['root']}/outbox/{kst:%Y-%m-%d-%H%M}-{slug}.json", "w"), ensure_ascii=False, indent=1)
     print(f"[{name}] 대기열에서 꺼냄: {os.path.basename(src)}")
     return True
