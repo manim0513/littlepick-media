@@ -556,15 +556,15 @@
     "media_id": "18033677375698283",
     "likes": 0,
     "comments": 0,
-    "views": 132,
-    "reach": 117,
+    "views": 133,
+    "reach": 118,
     "saved": 0,
     "shares": 0,
     "total_interactions": 0,
-    "ig_reels_avg_watch_time": 3190
+    "ig_reels_avg_watch_time": 3196
    }
   ],
-  "at_kst": "2027-01-01 11:38"
+  "at_kst": "2027-01-02 11:37"
  },
  "threads": {
   "followers": 8,
@@ -1657,7 +1657,7 @@
    {
     "post": "2026-12-14-kids-tent",
     "video_id": "RYOKZ1vQWmY",
-    "views": 2,
+    "views": 3,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
@@ -1673,7 +1673,7 @@
    {
     "post": "2026-12-16-bath-thermometer",
     "video_id": "BRMXo9FqixQ",
-    "views": 910,
+    "views": 911,
     "likes": 2,
     "comments": 1,
     "privacy": "public"
@@ -1681,7 +1681,7 @@
    {
     "post": "2026-12-16-food-jar",
     "video_id": "q-gcSJVntgo",
-    "views": 840,
+    "views": 841,
     "likes": 4,
     "comments": 1,
     "privacy": "public"
@@ -1777,7 +1777,7 @@
    {
     "post": "2026-12-28-cat-paw-soap",
     "video_id": "IA1RJOTfd7c",
-    "views": 1221,
+    "views": 1225,
     "likes": 8,
     "comments": 1,
     "privacy": "public"
@@ -1785,12 +1785,12 @@
    {
     "post": "2026-12-31-atm-piggy-bank",
     "video_id": "9cLxuRsr6Fk",
-    "views": 0,
+    "views": 2,
     "likes": 0,
     "comments": 1,
     "privacy": "public"
    }
   ],
-  "at_kst": "2027-01-01 11:38"
+  "at_kst": "2027-01-02 11:37"
  }
 }
